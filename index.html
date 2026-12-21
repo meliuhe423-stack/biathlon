@@ -2278,7 +2278,14 @@
     }
 
     function getTransferFee(ath) {
+      ensureSeasonBase(ath);
       const ovr = getOvr(ath);
+      const ovrDelta = ovr - (ath.seasonBase?.ovr ?? ovr);
+      const deltaBadge = (d) => {
+        if (!d) return '';
+        if (d > 0) return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-extrabold tabular-nums">+${d}</span>`;
+        return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/35 text-[10px] font-extrabold tabular-nums">${d}</span>`;
+      };
       const scoutDisc = Math.max(0.60, 1 - ((state.staff.scout || 1) - 1) * 0.08);
       let base = ovr * 2000 + (ath.points || 0) * 150;
       if (ovr >= 90) base *= 3.2;
@@ -3115,6 +3122,25 @@
       }
     }
 
+    function resetSeasonBase(ath) {
+      if (!ath) return;
+      ath.seasonBase = {
+        speed: ath.speed,
+        prone: ath.prone,
+        standing: ath.standing,
+        stamina: ath.stamina,
+        composure: ath.composure || 75,
+        ovr: getOvr(ath)
+      };
+    }
+
+    function ensureSeasonBase(ath) {
+      if (!ath) return;
+      if (!ath.seasonBase || typeof ath.seasonBase.ovr !== 'number') {
+        resetSeasonBase(ath);
+      }
+    }
+
     function openAthleteProfileModal(ath) {
       if (!ath) return;
       const nation = NATIONS[ath.nation] || { flag: '🏁', name: ath.nation };
@@ -3133,13 +3159,14 @@
         ? { card: 'from-emerald-500/20 via-teal-500/10 to-slate-900 border-emerald-400/35', badge: 'bg-emerald-400 text-slate-950', ring: 'border-emerald-400/50', text: 'text-emerald-300' }
         : { card: 'from-slate-800 via-slate-900 to-slate-950 border-slate-700', badge: 'bg-slate-600 text-white', ring: 'border-slate-600', text: 'text-slate-200' };
 
-      const statBar = (label, value, colorCls) => {
+      const statBar = (label, value, colorCls, baseVal = null) => {
         const v = Math.max(0, Math.min(99, Math.round(value || 0)));
+        const d = baseVal !== null ? v - Math.round(baseVal) : 0;
         return `
           <div class="space-y-1">
             <div class="flex items-center justify-between text-[11px]">
               <span class="text-slate-300 font-semibold">${label}</span>
-              <span class="font-black text-white tabular-nums">${v}</span>
+              <span class="inline-flex items-center font-black text-white tabular-nums">${v}${deltaBadge(d)}</span>
             </div>
             <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
               <div class="h-full rounded-full ${colorCls} transition-all" style="width:${Math.max(8, Math.round((v / 99) * 100))}%"></div>
@@ -3185,7 +3212,7 @@
 
               <div class="shrink-0 text-center">
                 <div class="px-2.5 py-1.5 rounded-xl ${ovrTheme.badge} font-black text-lg leading-none shadow">${ovr}</div>
-                <div class="text-[9px] font-extrabold tracking-wider text-slate-300/90 mt-1">OVR</div>
+                <div class="text-[9px] font-extrabold tracking-wider text-slate-300/90 mt-1 flex items-center justify-center">OVR${ovrDelta ? `<span class="ml-0.5 ${ovrDelta > 0 ? 'text-emerald-300' : 'text-rose-300'}">${ovrDelta > 0 ? '+' + ovrDelta : ovrDelta}</span>` : ''}</div>
               </div>
             </div>
           </div>
@@ -3210,11 +3237,11 @@
           </div>
 
           <div class="p-3 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-2.5">
-            ${statBar('⛷️ Лижний хід', ath.speed, 'bg-gradient-to-r from-sky-500 to-cyan-300')}
-            ${statBar('🎯 Стрільба лежачи', ath.prone, 'bg-gradient-to-r from-emerald-500 to-teal-300')}
-            ${statBar('🎯 Стрільба стоячи', ath.standing, 'bg-gradient-to-r from-indigo-500 to-sky-400')}
-            ${statBar('🫁 Витривалість', ath.stamina, 'bg-gradient-to-r from-amber-500 to-yellow-300')}
-            ${statBar('🧠 Холоднокровність', ath.composure || 75, 'bg-gradient-to-r from-fuchsia-500 to-pink-400')}
+            ${statBar('⛷️ Лижний хід', ath.speed, 'bg-gradient-to-r from-sky-500 to-cyan-300', ath.seasonBase?.speed ?? ath.speed)}
+            ${statBar('🎯 Стрільба лежачи', ath.prone, 'bg-gradient-to-r from-emerald-500 to-teal-300', ath.seasonBase?.prone ?? ath.prone)}
+            ${statBar('🎯 Стрільба стоячи', ath.standing, 'bg-gradient-to-r from-indigo-500 to-sky-400', ath.seasonBase?.standing ?? ath.standing)}
+            ${statBar('🫁 Витривалість', ath.stamina, 'bg-gradient-to-r from-amber-500 to-yellow-300', ath.seasonBase?.stamina ?? ath.stamina)}
+            ${statBar('🧠 Холоднокровність', ath.composure || 75, 'bg-gradient-to-r from-fuchsia-500 to-pink-400', ath.seasonBase?.composure ?? (ath.composure || 75))}
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 text-center">
@@ -3773,6 +3800,7 @@
         a.points = 0; a.ptsSprint = 0; a.ptsPursuit = 0; a.ptsIndividual = 0; a.ptsMass = 0;
         a.wins = 0; a.podiums = 0; a.shotsTotal = 0; a.shotsHit = 0; a.races = 0;
         a.fatigue = 0; a.form = 0; a.rested = false; a.seasonTrains = 0;
+        resetSeasonBase(a);
         return a;
       });
     }
@@ -3850,7 +3878,13 @@
       state.womenAthletes = processOffseasonList(state.womenAthletes, 'women', retiredLog, regensLog, progressedLog, state.gender === 'women');
 
       const developReserve = (resList, genderKey) => {
+        const collectResLogs = genderKey === state.gender;
         resList.forEach(r => {
+          const oldOvr = getOvr(r);
+          const ibuPts = r.ibuPoints || 0;
+          const ibuRaces = r.ibuRaces || 0;
+          const ibuPodiums = r.ibuPodiums || 0;
+
           r.age += 1;
           r.u23 = r.age <= 23;
           r.seasonTrains = 0;
@@ -3859,14 +3893,38 @@
           r.ibuRaces = 0;
           r.ibuWins = 0;
           r.ibuPodiums = 0;
-          const room = Math.max(0, r.pot - getOvr(r));
-          const gain = room >= 10 ? 3 : room > 0 ? 1 : 0;
-          r.speed = Math.min(99, r.speed + gain);
-          r.prone = Math.min(99, r.prone + gain);
-          r.standing = Math.min(99, r.standing + gain);
-          r.stamina = Math.min(99, r.stamina + gain);
+
+          const room = Math.max(0, (r.pot || oldOvr + 6) - oldOvr);
+          let gain = 0;
+          if (room >= 20) gain = 4 + Math.floor(Math.random() * 4);      // +4..+7
+          else if (room >= 12) gain = 3 + Math.floor(Math.random() * 3); // +3..+5
+          else if (room >= 5) gain = 2 + Math.floor(Math.random() * 2);  // +2..+3
+          else if (room > 0) gain = Math.random() < 0.65 ? 2 : 1;
+
+          // Bonus for active IBU Cup season & podiums
+          if (room > 0 && (ibuPodiums > 0 || ibuPts >= 200)) gain += 2;
+          else if (room > 0 && (ibuRaces >= 5 || ibuPts >= 80)) gain += 1;
+
+          // Small bonus from shooting/coaching staff
+          if (room > 0 && ((state.staff?.shooting || 1) >= 4 || (state.staff?.wax || 1) >= 4) && Math.random() < 0.5) gain += 1;
+
+          gain = Math.min(gain, Math.max(0, room));
+          if (gain > 0) {
+            r.speed = Math.min(99, r.speed + gain);
+            r.prone = Math.min(99, r.prone + gain);
+            r.standing = Math.min(99, r.standing + Math.max(1, Math.round(gain * 0.9)));
+            r.stamina = Math.min(99, r.stamina + gain);
+            r.composure = Math.min(99, (r.composure || 70) + Math.max(1, Math.round(gain * 0.7)));
+          }
+
+          const newOvr = getOvr(r);
+          if (collectResLogs && newOvr !== oldOvr) {
+            const diff = newOvr - oldOvr;
+            progressedLog.push(`🎓 ${r.name} (${r.age} р.): ${oldOvr} → ${newOvr} (${diff > 0 ? '+' + diff : diff})`);
+          }
+          resetSeasonBase(r);
         });
-        const filtered = resList.filter(r => r.age <= 24);
+        const filtered = resList.filter(r => r.age <= 25);
         const targetMin = 6;
         let added = 0;
         while (filtered.length < targetMin && added < 2) {
@@ -6346,6 +6404,7 @@
             return;
           }
           if (state.trainingPoints >= cost && ath[stat] < 99) {
+            ensureSeasonBase(ath);
             ath[stat] += 1;
             ath.seasonTrains = trainsUsed + 1;
             ath.fatigue = Math.min(95, ath.fatigue + 8);
@@ -6516,6 +6575,7 @@
             return;
           }
           if (state.trainingPoints >= cost && jr[stat] < 99) {
+            ensureSeasonBase(jr);
             jr[stat] += 1;
             jr.seasonTrains = trainsUsed + 1;
             state.trainingPoints -= cost;
