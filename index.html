@@ -183,6 +183,18 @@
         </div>
       </div>
 
+      <!-- Preseason Control Camp Banner (before Race 1) -->
+      <div id="preseasonCampBanner" class="hidden panel rounded-2xl p-3.5 border-2 border-emerald-500/50 bg-emerald-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-lg shrink-0">🏕️</div>
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-extrabold text-emerald-300">Передсезонний збір</h4>
+            <p class="text-[11px] text-slate-300">Проведіть контрольні старти (спринт, персьют, індивідуальна) для оцінки основи й академії.</p>
+          </div>
+        </div>
+        <button type="button" id="openPreseasonBannerBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Провести старти</button>
+      </div>
+
       <!-- Pending Manager Dilemma Banner -->
       <div id="dilemmaBanner" class="hidden panel rounded-2xl p-4 border-2 border-purple-500/60 bg-purple-950/30 space-y-2.5">
         <div class="flex items-start gap-3">
@@ -317,38 +329,58 @@
     </section>
 
     <!-- TAB: STANDINGS -->
-    <section id="tab-standings" class="hidden space-y-4">
-      <div class="panel rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-black text-white">Рейтинги Кубка Світу IBU</h2>
-          <p class="text-xs sm:text-sm text-slate-400">🟡 Жовта майка • 🔴 Лідер дисципліни • 🔵 U23 • Вказано вік, рейтинг (OVR) та потенціал</p>
+    <section id="tab-standings" class="hidden space-y-3">
+      <div class="panel rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white leading-tight">Рейтинги</h2>
+          <details class="group relative">
+            <summary class="list-none cursor-pointer text-[11px] font-bold text-slate-400 hover:text-slate-200 px-2 py-1 rounded-lg bg-slate-950/70 border border-slate-800 select-none">ℹ️ Позначення</summary>
+            <div class="absolute right-0 top-8 z-30 w-60 p-2.5 rounded-xl bg-slate-950 border border-slate-700 shadow-xl text-[10px] text-slate-300 space-y-1">
+              <div>🟡 Жовта майка • 🔴 Лідер дисципліни • 🔵 U23</div>
+              <div><strong class="text-white">OVR</strong> — рейтинг • <strong class="text-white">Пот.</strong> — потенціал</div>
+              <div><strong class="text-amber-300">ОІ</strong> — Олімпіада • <strong class="text-white">Е1–Е4</strong> — естафета</div>
+            </div>
+          </details>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button data-stview="overall" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white">Загальний</button>
-          <button data-stview="sprint" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Спринт</button>
-          <button data-stview="pursuit" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Персьют</button>
-          <button data-stview="individual" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Інд. гонка</button>
-          <button data-stview="mass" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Мас-старт</button>
-          <button data-stview="u23" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">U23 🔵</button>
-          <button data-stview="nations" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">Кубок націй</button>
-          <button data-stview="medals" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">🏅 Медалі</button>
-          <button data-stview="hof" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">🏆 Зал слави</button>
-          <button data-stview="records" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">🏅 Рекорди</button>
-          <button data-stview="analytics" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">📊 Аналітика</button>
-          <button data-stview="ibucup" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">🎓 Кубок IBU</button>
-          <button data-stview="career" class="st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">🎖️ Тренер</button>
+
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+          <button type="button" data-stgroup="wc" class="st-group-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition bg-sky-600 text-white whitespace-nowrap">Кубок світу</button>
+          <button type="button" data-stgroup="ibu" class="st-group-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white whitespace-nowrap">Кубок IBU</button>
+          <button type="button" data-stgroup="stats" class="st-group-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white whitespace-nowrap">Статистика</button>
+          <button type="button" data-stgroup="career" class="st-group-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white whitespace-nowrap">Кар’єра</button>
+        </div>
+
+        <div id="stSubWc" class="st-sub-group flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-thin">
+          <button type="button" data-stview="overall" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 text-white">Загальний</button>
+          <button type="button" data-stview="sprint" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Спринт</button>
+          <button type="button" data-stview="pursuit" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Персьют</button>
+          <button type="button" data-stview="individual" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Інд. гонка</button>
+          <button type="button" data-stview="mass" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Мас-старт</button>
+          <button type="button" data-stview="u23" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">U23 🔵</button>
+          <button type="button" data-stview="nations" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Кубок націй</button>
+          <button type="button" data-stview="medals" class="st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">🏅 Медалі</button>
+        </div>
+
+        <div id="stSubIbu" class="st-sub-group hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-thin">
+          <button type="button" data-ibumode="overall" class="ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Загальний</button>
+          <button type="button" data-ibumode="sprint" class="ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Спринт</button>
+          <button type="button" data-ibumode="pursuit" class="ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Персьют</button>
+          <button type="button" data-ibumode="individual" class="ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Інд. гонка</button>
+          <button type="button" data-ibumode="mass" class="ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">Мас-старт</button>
+        </div>
+
+        <div id="stSubStats" class="st-sub-group hidden grid grid-cols-2 gap-1.5">
+          <button type="button" data-stview="records" class="st-view-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">🏅 Рекорди</button>
+          <button type="button" data-stview="analytics" class="st-view-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">📊 Аналітика</button>
+        </div>
+
+        <div id="stSubCareer" class="st-sub-group hidden grid grid-cols-2 gap-1.5">
+          <button type="button" data-stview="hof" class="st-view-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">🏆 Зал слави</button>
+          <button type="button" data-stview="career" class="st-view-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-300 hover:text-white">🎖️ Тренер</button>
         </div>
       </div>
 
       <div id="analyticsPanel" class="hidden space-y-4"></div>
-
-      <div class="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[10px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span><strong class="text-slate-200">OVR</strong> — загальний рейтинг</span>
-        <span><strong class="text-slate-200">Пот.</strong> — потенціал росту</span>
-        <span><strong class="text-sky-300">U23</strong> — до 23 років</span>
-        <span><strong class="text-amber-300">ОІ</strong> — Олімпійські ігри</span>
-        <span><strong class="text-slate-200">Е1–Е4</strong> — етапи естафети</span>
-      </div>
 
       <div id="ibuControlsBar" class="hidden panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-bold text-emerald-300">🎓 Кубок IBU — Резервний тур</span>
@@ -366,51 +398,65 @@
     </section>
 
     <!-- TAB: TEAM, STAFF & TRANSFERS -->
-    <section id="tab-team" class="hidden space-y-5">
-      <div class="panel-accent rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-xl font-black text-white">Штаб, склад та трансфери</h2>
-            <p class="text-xs sm:text-sm text-slate-400">Прокачуйте атлетів, стежте за віком/потенціалом та переманюйте молодих регенів</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <div id="userTeamBadge" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm font-bold text-white"></div>
-            <div class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-extrabold">
-              Бюджет: €<span id="teamBudgetDisplay">250 000</span>
-            </div>
-            <div class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-extrabold">
-              Тренування: <span id="trainingPointsDisplay">6</span> оч.
-            </div>
-          </div>
-        </div>
-        <div id="staffGrid" class="grid grid-cols-2 gap-2"></div>
-      </div>
-
-      <div id="trainingCampSection" class="hidden panel-accent rounded-2xl p-4 sm:p-5 space-y-3"></div>
-
-      <div id="sponsorSection" class="panel rounded-2xl p-4 sm:p-5 space-y-3"></div>
-
-      <div id="equipmentSection" class="panel rounded-2xl p-4 sm:p-5 space-y-3"></div>
-
-      <div class="space-y-2">
-        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-300">Склад вашої збірної</h3>
-        <div id="teamRosterGrid" class="grid grid-cols-1 gap-3"></div>
-      </div>
-
-      <div id="reserveSection" class="panel rounded-2xl p-4 sm:p-5 space-y-3"></div>
-
-      <div class="panel rounded-2xl p-4 sm:p-5 space-y-3">
+    <section id="tab-team" class="hidden space-y-3.5">
+      <div class="panel-accent rounded-2xl p-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
-              <i data-lucide="arrow-left-right" class="w-4 h-4 text-sky-400"></i>
-              <span>Трансферний ринок</span>
-            </h3>
-            <p class="text-xs text-slate-400">Переманюйте зірок або молодих регенів (16–20 р.) з інших збірних</p>
+          <div id="userTeamBadge" class="px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-white"></div>
+          <div class="flex items-center gap-1.5">
+            <div class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold tabular-nums">
+              €<span id="teamBudgetDisplay">250 000</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-extrabold tabular-nums">
+              🎯 <span id="trainingPointsDisplay">6</span> оч.
+            </div>
           </div>
-          <input id="transferSearchInput" type="text" placeholder="Пошук за ім'ям або країною..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500 w-full sm:w-60" />
         </div>
-        <div id="transferMarketGrid" class="grid grid-cols-1 gap-2 max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
+        <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+          <button type="button" data-teamsub="roster" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition bg-sky-600 text-white truncate">Склад</button>
+          <button type="button" data-teamsub="quotas" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Квоти</button>
+          <button type="button" data-teamsub="staff" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Штаб<span id="staffSubDot" class="hidden absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400"></span></button>
+          <button type="button" data-teamsub="market" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Ринок</button>
+        </div>
+      </div>
+
+      <div id="teamSubRoster" class="team-sub-panel space-y-3">
+        <div id="rosterQuickCampBar" class="panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2"></div>
+        <div class="flex items-center justify-between px-1">
+          <h3 id="mainSquadHeader" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Основний склад</h3>
+          <span id="mainSquadCounter" class="text-[11px] font-bold text-slate-400"></span>
+        </div>
+        <div id="teamRosterGrid" class="grid grid-cols-1 gap-3"></div>
+        <div id="reserveSection" class="panel rounded-2xl p-4 space-y-3"></div>
+      </div>
+
+      <div id="teamSubQuotas" class="team-sub-panel hidden space-y-3">
+        <div id="quotasSection" class="space-y-3"></div>
+      </div>
+
+      <div id="teamSubStaff" class="team-sub-panel hidden space-y-3">
+        <div id="trainingCampSection" class="hidden panel-accent rounded-2xl p-4 space-y-3"></div>
+        <div id="sponsorSection" class="panel rounded-2xl p-4 space-y-3"></div>
+        <div id="equipmentSection" class="panel rounded-2xl p-4 space-y-3"></div>
+        <div class="panel rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-white">Тренерський штаб</h3>
+          <div id="staffGrid" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <div id="teamSubMarket" class="team-sub-panel hidden space-y-3">
+        <div class="panel rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i data-lucide="arrow-left-right" class="w-4 h-4 text-sky-400"></i>
+                <span>Трансферний ринок</span>
+              </h3>
+              <p class="text-xs text-slate-400">Переманюйте зірок або молодих регенів (16–20 р.) з інших збірних</p>
+            </div>
+            <input id="transferSearchInput" type="text" placeholder="Пошук за ім'ям або країною..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500 w-full" />
+          </div>
+          <div id="transferMarketGrid" class="grid grid-cols-1 gap-2 max-h-[60vh] overflow-y-auto scrollbar-thin pr-1"></div>
+        </div>
       </div>
     </section>
 
@@ -834,7 +880,19 @@
         ['svk1', 'Якуб Боргула', 'SVK', 22, 64, 72, 69, 67, 70, 79],
         ['svk2', 'Томаш Скленарік', 'SVK', 27, 61, 69, 66, 64, 67, 70],
         ['mda1', 'Павел Магазєєв', 'MDA', 38, 60, 68, 65, 64, 66, 66],
-        ['chn1', 'Янь Сін’юань', 'CHN', 30, 56, 64, 61, 60, 62, 63]
+        ['chn1', 'Янь Сін’юань', 'CHN', 30, 56, 64, 61, 60, 62, 63],
+        ['chn2', 'Чен Сун', 'CHN', 26, 55, 62, 60, 59, 60, 66],
+        ['sui5', 'Сандро Бовізі', 'SUI', 29, 71, 74, 72, 72, 71, 75],
+        ['usa5', 'Джейк Браун', 'USA', 34, 73, 73, 71, 74, 72, 74],
+        ['lat4', 'Едгарс Місе', 'LAT', 28, 67, 72, 69, 69, 68, 72],
+        ['pol4', 'Марцін Завул', 'POL', 24, 68, 71, 68, 69, 68, 75],
+        ['ltu4', 'Нікіта Романов', 'LTU', 24, 64, 70, 67, 67, 66, 72],
+        ['bel4', 'Марек Мацкелс', 'BEL', 26, 65, 70, 67, 67, 67, 72],
+        ['can3', 'Захарі Коннеллі', 'CAN', 24, 67, 69, 66, 68, 67, 74],
+        ['svk3', 'Шимон Адамов', 'SVK', 22, 63, 68, 65, 65, 65, 75],
+        ['kaz3', 'Олександр Мухін', 'KAZ', 28, 64, 69, 67, 67, 67, 71],
+        ['mda2', 'Максим Макаров', 'MDA', 31, 65, 71, 68, 68, 68, 71],
+        ['mda3', 'Михайло Усов', 'MDA', 30, 62, 67, 65, 65, 65, 68]
       ];
 
       return raw.map(([id, name, nation, age, speed, prone, standing, stamina, composure, pot]) => ({
@@ -981,7 +1039,25 @@
         ['wltu1', 'Юдіта Траубайте', 'LTU', 26, 68, 72, 69, 70, 70, 74],
         ['wrou1', 'Анастасія Толмачева', 'ROU', 31, 64, 72, 69, 67, 70, 70],
         ['wkaz1', 'Айша Ракішева', 'KAZ', 24, 57, 65, 62, 61, 63, 66],
-        ['wchn1', 'Мен Фанці', 'CHN', 28, 62, 71, 68, 66, 69, 70]
+        ['wkaz2', 'Ольга Полтораніна', 'KAZ', 39, 58, 69, 65, 62, 67, 64],
+        ['wsui5', 'Лідія Хірнікель', 'SUI', 30, 74, 75, 73, 74, 73, 76],
+        ['wbel3', 'Ев Бувар', 'BEL', 26, 67, 72, 69, 69, 68, 74],
+        ['wbel4', 'Маріон Дежан', 'BEL', 25, 64, 70, 67, 66, 66, 72],
+        ['wslo4', 'Жива Клеменчич', 'SLO', 25, 66, 71, 68, 68, 67, 73],
+        ['west4', 'Ханна-Бріта Каасік', 'EST', 29, 65, 70, 68, 68, 67, 71],
+        ['wmda2', 'Алла Гіленко', 'MDA', 34, 62, 70, 67, 65, 67, 67],
+        ['wmda3', 'Дарія Стремоус', 'MDA', 23, 59, 66, 63, 62, 63, 70],
+        ['wmda4', 'Олена Гордєєва', 'MDA', 25, 58, 65, 62, 61, 62, 67],
+        ['wlat3', 'Саніта Буліня', 'LAT', 25, 66, 70, 67, 67, 66, 73],
+        ['wlat4', 'Сандра Буліня', 'LAT', 25, 65, 69, 66, 66, 65, 72],
+        ['wltu2', 'Лідія Жураускайте', 'LTU', 27, 63, 70, 67, 66, 66, 71],
+        ['wltu3', 'Наталія Кочергіна', 'LTU', 41, 61, 68, 65, 62, 66, 65],
+        ['wrou2', 'Олена Чиркова', 'ROU', 32, 62, 69, 66, 64, 66, 67],
+        ['wrou3', 'Андреа Мезей', 'ROU', 25, 60, 66, 63, 63, 63, 69],
+        ['wchn2', 'Чу Юаньмен', 'CHN', 27, 62, 71, 68, 65, 67, 70],
+        ['wchn3', 'Тан Цзялінь', 'CHN', 35, 60, 72, 69, 63, 68, 66],
+        ['wchn1', 'Мен Фанці', 'CHN', 28, 62, 71, 68, 66, 69, 70],
+        ['wbul4', 'Марія Здравкова', 'BUL', 27, 66, 71, 68, 68, 67, 73]
       ];
 
       return raw.map(([id, name, nation, age, speed, prone, standing, stamina, composure, pot]) => ({
@@ -1203,32 +1279,60 @@
 
     function clampStat(v) { return Math.max(42, Math.min(99, v)); }
 
+    function makeIbuCupAthlete(nation, seed, genderKey, rank) {
+      const a = createRegen(nation, seed, genderKey);
+      a.age = 18 + (seed % 7);
+      a.u23 = a.age <= 23;
+      const tierBase = rank <= 5 ? 64 : rank <= 10 ? 60 : rank <= 17 ? 56 : 52;
+      const spread = rank <= 5 ? 11 : 10;
+      a.speed = clampStat(tierBase + Math.floor(Math.random() * spread));
+      a.prone = clampStat(tierBase + 2 + Math.floor(Math.random() * spread));
+      a.standing = clampStat(tierBase - 1 + Math.floor(Math.random() * (spread + 1)));
+      a.stamina = clampStat(tierBase + 1 + Math.floor(Math.random() * spread));
+      const potBase = rank <= 5 ? 81 : rank <= 10 ? 77 : rank <= 17 ? 74 : 70;
+      a.pot = Math.max(getOvr(a) + 4, Math.min(93, potBase + Math.floor(Math.random() * 11)));
+      a.ibuPoints = 0;
+      a.ibuRaces = 0;
+      a.ibuWins = 0;
+      a.ibuPodiums = 0;
+      return a;
+    }
+
     function createInitialIbuCupPool(genderKey) {
       const codes = Object.keys(NATIONS).filter(c => c !== state?.userNation);
       const pool = [];
-      for (let i = 0; i < 24; i++) {
-        const nation = codes[i % codes.length];
-        const a = createRegen(nation, 500 + i, genderKey);
-        a.age = 18 + (i % 5);
-        a.u23 = a.age <= 23;
-        a.speed = clampStat(56 + Math.floor(Math.random() * 15));
-        a.prone = clampStat(58 + Math.floor(Math.random() * 15));
-        a.standing = clampStat(55 + Math.floor(Math.random() * 16));
-        a.stamina = clampStat(57 + Math.floor(Math.random() * 15));
-        a.pot = Math.max(getOvr(a) + 4, Math.min(92, 79 + Math.floor(Math.random() * 13)));
-        a.ibuPoints = 0;
-        a.ibuRaces = 0;
-        a.ibuWins = 0;
-        a.ibuPodiums = 0;
-        pool.push(a);
-      }
+      let seed = genderKey === 'women' ? 2000 : 1000;
+      codes.forEach(nation => {
+        const q = (typeof getNationQuota === 'function')
+          ? getNationQuota(nation, genderKey)
+          : { rank: 12, ibuStart: 4 };
+        const count = q.ibuStart || 4;
+        for (let i = 0; i < count; i++) {
+          pool.push(makeIbuCupAthlete(nation, seed++, genderKey, q.rank || 12));
+        }
+      });
       return pool;
     }
 
     function ensureIbuCupPools() {
-      if (!Array.isArray(state.ibuCupMen) || !state.ibuCupMen.length) state.ibuCupMen = createInitialIbuCupPool('men');
-      if (!Array.isArray(state.ibuCupWomen) || !state.ibuCupWomen.length) state.ibuCupWomen = createInitialIbuCupPool('women');
+      if (!Array.isArray(state.ibuCupMen)) state.ibuCupMen = [];
+      if (!Array.isArray(state.ibuCupWomen)) state.ibuCupWomen = [];
       if (!state.ibuCupResults) state.ibuCupResults = {};
+
+      const topUpPool = (pool, genderKey) => {
+        const codes = Object.keys(NATIONS).filter(c => c !== state.userNation);
+        let seed = (genderKey === 'women' ? 4000 : 3000) + pool.length;
+        codes.forEach(nation => {
+          const q = getNationQuota(nation, genderKey);
+          const have = pool.filter(a => a.nation === nation).length;
+          for (let i = have; i < q.ibuStart; i++) {
+            pool.push(makeIbuCupAthlete(nation, seed++, genderKey, q.rank));
+          }
+        });
+        return pool;
+      };
+      state.ibuCupMen = topUpPool(state.ibuCupMen, 'men');
+      state.ibuCupWomen = topUpPool(state.ibuCupWomen, 'women');
     }
 
     function defaultManagerCareer() {
@@ -1249,6 +1353,8 @@
       get athletes() { return this.gender === 'women' ? this.womenAthletes : this.menAthletes; },
       set athletes(val) { if (this.gender === 'women') this.womenAthletes = val; else this.menAthletes = val; },
       nationsPoints: {},
+      prevNationsRanks: { men: null, women: null },
+      defendingWorldChamps: { men: {}, women: {} },
       raceResults: {},
       lastSprintResults: null,
       focusAthleteId: 'ukr1',
@@ -1261,6 +1367,7 @@
       nextRaceSpeedBoost: 0,
       managerCareer: defaultManagerCareer(),
       campCompleted: false,
+      preseasonCamp: null,
       stage6Medals: {},
       reserveMen: [],
       reserveWomen: [],
@@ -1281,8 +1388,12 @@
       unreadNews: 0,
       newsFilter: 'all',
       standingsView: 'overall',
-      activeTab: 'race'
+      activeTab: 'race',
+      teamSubTab: 'roster'
     };
+
+    const MAX_MAIN_SQUAD = 10;
+    const MAX_RESERVE_ACADEMY = 12;
 
     function getActiveAthletes() {
       return state.gender === 'women' ? state.womenAthletes : state.menAthletes;
@@ -1324,6 +1435,8 @@
         menAthletes: state.menAthletes,
         womenAthletes: state.womenAthletes,
         nationsPoints: state.nationsPoints,
+        prevNationsRanks: state.prevNationsRanks,
+        defendingWorldChamps: state.defendingWorldChamps,
         raceResults: state.raceResults,
         lastSprintResults: state.lastSprintResults,
         focusAthleteId: state.focusAthleteId,
@@ -1336,6 +1449,7 @@
         nextRaceSpeedBoost: state.nextRaceSpeedBoost,
         managerCareer: state.managerCareer,
         campCompleted: state.campCompleted,
+        preseasonCamp: state.preseasonCamp,
         stage6Medals: state.stage6Medals,
         reserveMen: state.reserveMen,
         reserveWomen: state.reserveWomen,
@@ -1364,6 +1478,8 @@
       state.menAthletes = parsed.menAthletes;
       state.womenAthletes = parsed.womenAthletes;
       state.nationsPoints = parsed.nationsPoints || {};
+      state.prevNationsRanks = parsed.prevNationsRanks || { men: null, women: null };
+      state.defendingWorldChamps = parsed.defendingWorldChamps || { men: {}, women: {} };
       state.raceResults = parsed.raceResults || {};
       state.lastSprintResults = parsed.lastSprintResults || null;
       state.focusAthleteId = parsed.focusAthleteId || getActiveAthletes().find(a => a.nation === state.userNation)?.id;
@@ -1376,6 +1492,7 @@
       state.nextRaceSpeedBoost = Number(parsed.nextRaceSpeedBoost) || 0;
       state.managerCareer = { ...defaultManagerCareer(), ...(parsed.managerCareer || {}) };
       state.campCompleted = Boolean(parsed.campCompleted);
+      state.preseasonCamp = parsed.preseasonCamp || null;
       state.stage6Medals = parsed.stage6Medals || {};
       state.reserveMen = Array.isArray(parsed.reserveMen) ? parsed.reserveMen : [];
       state.reserveWomen = Array.isArray(parsed.reserveWomen) ? parsed.reserveWomen : [];
@@ -1610,18 +1727,554 @@
       }
     }
 
+    function renderPreseasonBanner() {
+      const banner = document.getElementById('preseasonCampBanner');
+      if (banner) {
+        const showBanner = state.currentRaceIdx === 0 && (!state.preseasonCamp || state.preseasonCamp.season !== getSeasonLabel());
+        banner.classList.toggle('hidden', !showBanner);
+      }
+      const qBar = document.getElementById('rosterQuickCampBar');
+      if (!qBar) return;
+      const done = Boolean(state.preseasonCamp && state.preseasonCamp.season === getSeasonLabel());
+      if (done) {
+        const topRes = (state.preseasonCamp.overall || []).find(r => r.isReserve && r.rank <= MAX_MAIN_SQUAD);
+        qBar.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-emerald-300">🏁 Контрольні старти ${state.preseasonCamp.season}</div>
+            <div class="text-[11px] text-slate-400 truncate">${topRes ? `Топ-юніор: ${topRes.name} (#${topRes.rank} у зборі)` : 'Спринт, переслідування та індивідуальна завершені.'}</div>
+          </div>
+          <button type="button" id="viewPreseasonBtn" class="shrink-0 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Результати</button>
+        `;
+      } else {
+        qBar.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white">🏕️ Передсезонні контрольні старти</div>
+            <div class="text-[11px] text-slate-400">Основа й академія біжать спринт, персьют та індивідуальну.</div>
+          </div>
+          <button type="button" id="runPreseasonFromRosterBtn" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Провести</button>
+        `;
+      }
+    }
+
+    function simulatePreseasonControlRace(pool, cfg, startGaps = null) {
+      const distKm = cfg.distKm;
+      const shots = cfg.shots;
+      const penaltySec = cfg.penaltySec;
+      const wind = Number((0.6 + Math.random() * 2.8).toFixed(1));
+      const baseSecPerKm = cfg.gender === 'women' ? 168 : 148;
+
+      const results = pool.map(a => {
+        const startGap = startGaps ? (startGaps[a.id] || 0) : 0;
+        const speedNorm = (a.speed - 75) * 0.0085;
+        const staminaNorm = (a.stamina - 75) * 0.0028;
+        const formMod = ((a.form || 0) * 0.009) + ((Math.random() - 0.5) * 0.022);
+        const skiTime = distKm * baseSecPerKm * Math.max(0.84, 1 - speedNorm - staminaNorm - formMod);
+
+        const boutMisses = [];
+        let totalMisses = 0;
+        let rangeTime = 0;
+        const compBonus = (a.composure - 75) * 0.0025;
+        shots.forEach(st => {
+          const accStat = st === 'P' ? a.prone : a.standing;
+          let hitProb = 0.66 + ((accStat - 60) * 0.0082) + compBonus - wind * (st === 'S' ? 0.014 : 0.007);
+          hitProb = Math.max(0.45, Math.min(0.97, hitProb));
+          let misses = 0;
+          for (let i = 0; i < 5; i++) {
+            if (Math.random() > hitProb) misses++;
+          }
+          boutMisses.push(misses);
+          totalMisses += misses;
+          rangeTime += (st === 'P' ? 27 : 25) + Math.max(0, (82 - accStat) * 0.14) + Math.random() * 3.5;
+        });
+
+        const totalTime = startGap + skiTime + rangeTime + totalMisses * penaltySec;
+        return {
+          id: a.id,
+          name: a.name,
+          age: a.age,
+          ovr: getOvr(a),
+          pot: a.pot,
+          isReserve: Boolean(a.isReserve),
+          startGap,
+          skiTime,
+          rangeTime,
+          totalTime,
+          misses: totalMisses,
+          boutMisses,
+          shotsCount: shots.length * 5,
+          accPct: Math.round(((shots.length * 5 - totalMisses) / (shots.length * 5)) * 100)
+        };
+      });
+
+      results.sort((x, y) => x.totalTime - y.totalTime);
+      const leaderTime = results[0]?.totalTime || 0;
+      const bestSki = Math.min(...results.map(r => r.skiTime));
+      results.forEach((r, idx) => {
+        r.rank = idx + 1;
+        r.gap = r.totalTime - leaderTime;
+        r.skiGap = r.skiTime - bestSki;
+      });
+      return { wind, results };
+    }
+
+    function runPreseasonTrials(openAfter = true) {
+      const mainPool = state.athletes
+        .filter(a => a.nation === state.userNation)
+        .map(a => ({ ...a, isReserve: false }));
+      const resPool = (state.reserveAthletes || []).map(r => ({ ...r, isReserve: true }));
+      const pool = [...mainPool, ...resPool];
+      if (!pool.length) return;
+
+      const isW = state.gender === 'women';
+      const sprint = simulatePreseasonControlRace(pool, {
+        distKm: isW ? 7.5 : 10,
+        shots: ['P', 'S'],
+        penaltySec: 22,
+        gender: state.gender
+      });
+      const sprintGaps = {};
+      sprint.results.forEach(r => { sprintGaps[r.id] = Math.min(180, Math.round(r.gap)); });
+
+      const pursuit = simulatePreseasonControlRace(pool, {
+        distKm: isW ? 10 : 12.5,
+        shots: ['P', 'P', 'S', 'S'],
+        penaltySec: 22,
+        gender: state.gender
+      }, sprintGaps);
+
+      const individual = simulatePreseasonControlRace(pool, {
+        distKm: isW ? 15 : 20,
+        shots: ['P', 'S', 'P', 'S'],
+        penaltySec: 60,
+        gender: state.gender
+      });
+
+      const byId = {};
+      pool.forEach(a => {
+        byId[a.id] = {
+          id: a.id, name: a.name, age: a.age, ovr: getOvr(a), pot: a.pot,
+          isReserve: Boolean(a.isReserve),
+          sprintRank: 0, pursuitRank: 0, indRank: 0,
+          totalMisses: 0, totalShots: 0, pts: 0
+        };
+      });
+      const n = pool.length;
+      const addRes = (list, key) => {
+        list.forEach(r => {
+          const row = byId[r.id];
+          row[key] = r.rank;
+          row.totalMisses += r.misses;
+          row.totalShots += r.shotsCount;
+          row.pts += (n - r.rank + 1);
+        });
+      };
+      addRes(sprint.results, 'sprintRank');
+      addRes(pursuit.results, 'pursuitRank');
+      addRes(individual.results, 'indRank');
+
+      const overall = Object.values(byId)
+        .map(row => ({
+          ...row,
+          accPct: row.totalShots ? Math.round(((row.totalShots - row.totalMisses) / row.totalShots) * 100) : 0,
+          avgRank: Number(((row.sprintRank + row.pursuitRank + row.indRank) / 3).toFixed(1))
+        }))
+        .sort((a, b) => b.pts - a.pts || a.avgRank - b.avgRank);
+      overall.forEach((r, idx) => { r.rank = idx + 1; });
+
+      state.preseasonCamp = {
+        season: getSeasonLabel(),
+        sprint,
+        pursuit,
+        individual,
+        overall
+      };
+      addNews(
+        'event',
+        `Передсезонний збір ${getSeasonLabel()}: контрольні старти`,
+        `Переможець збору — ${overall[0].name} (${overall[0].isReserve ? 'Академія' : 'Основа'}, сер. місце ${overall[0].avgRank}, стрільба ${overall[0].accPct}%).`,
+        true
+      );
+      saveState();
+      renderPreseasonBanner();
+      if (openAfter) openPreseasonCampModal('overall');
+    }
+
+    let preseasonModalTab = 'overall';
+    function openPreseasonCampModal(tab = 'overall') {
+      if (!state.preseasonCamp || state.preseasonCamp.season !== getSeasonLabel()) {
+        runPreseasonTrials(false);
+      }
+      preseasonModalTab = tab;
+      openModal(`Передсезонний збір ${state.preseasonCamp.season}`, '');
+      renderPreseasonCampModalBody();
+    }
+
+    function renderPreseasonCampModalBody() {
+      const camp = state.preseasonCamp;
+      if (!camp) return;
+      const body = document.getElementById('modalBody');
+      if (!body) return;
+      const tabs = [
+        { id: 'overall', label: 'Зведений' },
+        { id: 'sprint', label: 'Спринт' },
+        { id: 'pursuit', label: 'Персьют' },
+        { id: 'individual', label: 'Індивід.' }
+      ];
+      const badgeHtml = (isRes) => isRes
+        ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">Академія</span>'
+        : '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[9px] font-bold">Основа</span>';
+
+      let contentHtml = '';
+      if (preseasonModalTab === 'overall') {
+        contentHtml = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-left">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-800">
+                  <th class="py-1.5 pr-1">#</th>
+                  <th class="py-1.5 px-1">Спортсмен</th>
+                  <th class="py-1.5 px-1 text-center">С/П/І</th>
+                  <th class="py-1.5 px-1 text-center">Стр.</th>
+                  <th class="py-1.5 pl-1 text-right">Оч.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${camp.overall.map(r => {
+                  const readyTag = r.isReserve && r.rank <= MAX_MAIN_SQUAD ? '<span class="ml-1 text-amber-300" title="Готовий до основи">★</span>' : '';
+                  const demoteWarn = !r.isReserve && r.rank > MAX_MAIN_SQUAD ? '<span class="ml-1 text-rose-400" title="Ризик вильоту в академію">↓</span>' : '';
+                  return `
+                    <tr class="${r.rank <= MAX_MAIN_SQUAD ? 'bg-slate-900/40' : ''}">
+                      <td class="py-1.5 pr-1 font-extrabold tabular-nums ${r.rank <= 3 ? 'text-amber-300' : 'text-slate-400'}">${r.rank}</td>
+                      <td class="py-1.5 px-1">
+                        <div class="font-bold text-white leading-tight">${r.name}${readyTag}${demoteWarn}</div>
+                        <div class="flex items-center gap-1 mt-0.5">${badgeHtml(r.isReserve)}<span class="text-[9px] text-slate-400">OVR ${r.ovr} • ${r.age}р</span></div>
+                      </td>
+                      <td class="py-1.5 px-1 text-center tabular-nums text-slate-200 font-semibold">${r.sprintRank}/${r.pursuitRank}/${r.indRank}</td>
+                      <td class="py-1.5 px-1 text-center tabular-nums ${r.accPct >= 88 ? 'text-emerald-300' : r.accPct < 75 ? 'text-rose-300' : 'text-slate-300'}">${r.accPct}%</td>
+                      <td class="py-1.5 pl-1 text-right font-extrabold text-sky-300 tabular-nums">${r.pts}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-400">★ — юніор з академії в топ-${MAX_MAIN_SQUAD} збору • ↓ — гравець основи поза топ-${MAX_MAIN_SQUAD}. Використовуйте це, щоб сформувати оптимальну основу!</p>
+        `;
+      } else {
+        const raceObj = camp[preseasonModalTab];
+        contentHtml = `
+          <div class="text-[11px] text-slate-400 mb-1">Вітер: ${raceObj.wind} м/с • ${preseasonModalTab === 'individual' ? 'Штраф +1 хв за промах' : 'Штрафне коло за промах'}</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] text-left">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-800">
+                  <th class="py-1.5 pr-1">#</th>
+                  <th class="py-1.5 px-1">Спортсмен</th>
+                  <th class="py-1.5 px-1 text-center">Промахи</th>
+                  <th class="py-1.5 px-1 text-right">Хід</th>
+                  <th class="py-1.5 pl-1 text-right">Відст.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${raceObj.results.map(r => `
+                  <tr>
+                    <td class="py-1.5 pr-1 font-extrabold tabular-nums ${r.rank <= 3 ? 'text-amber-300' : 'text-slate-400'}">${r.rank}</td>
+                    <td class="py-1.5 px-1">
+                      <div class="font-bold text-white leading-tight">${r.name}</div>
+                      <div class="flex items-center gap-1 mt-0.5">${badgeHtml(r.isReserve)}${preseasonModalTab === 'pursuit' && r.startGap > 0 ? `<span class="text-[9px] text-slate-400">старт +${Math.round(r.startGap)}с</span>` : `<span class="text-[9px] text-slate-400">OVR ${r.ovr}</span>`}</div>
+                    </td>
+                    <td class="py-1.5 px-1 text-center tabular-nums text-slate-200">${r.misses} <span class="text-[9px] text-slate-400">(${r.boutMisses.join('+')})</span></td>
+                    <td class="py-1.5 px-1 text-right tabular-nums text-slate-300">${r.skiGap < 0.5 ? 'Лідер' : '+' + formatGap(r.skiGap)}</td>
+                    <td class="py-1.5 pl-1 text-right font-extrabold tabular-nums ${r.rank === 1 ? 'text-emerald-300' : 'text-sky-300'}">${r.rank === 1 ? formatTime(r.totalTime) : formatGap(r.gap)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+            ${tabs.map(t => `<button type="button" data-ps-tab="${t.id}" class="ps-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition ${preseasonModalTab === t.id ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">${t.label}</button>`).join('')}
+          </div>
+          <div class="max-h-[58vh] overflow-y-auto scrollbar-thin pr-0.5">${contentHtml}</div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800">
+            <button type="button" id="rerunPreseasonBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">↻ Перепровести</button>
+            <button type="button" id="closePreseasonBtn" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Готово</button>
+          </div>
+        </div>
+      `;
+      body.querySelectorAll('.ps-tab-btn').forEach(b => {
+        b.onclick = () => { preseasonModalTab = b.dataset.psTab; renderPreseasonCampModalBody(); };
+      });
+      const rerun = document.getElementById('rerunPreseasonBtn');
+      if (rerun) rerun.onclick = () => { runPreseasonTrials(false); renderPreseasonCampModalBody(); };
+      const cls = document.getElementById('closePreseasonBtn');
+      if (cls) cls.onclick = closeModal;
+    }
+
     function renderTeamActionDot() {
       const dot = document.getElementById('teamActionDot');
       if (!dot) return;
       const needsAttention = !state.sponsor || state.trainingPoints >= 3 || (!state.campCompleted && state.currentRaceIdx <= 2);
       dot.classList.toggle('hidden', !needsAttention);
+      const staffDot = document.getElementById('staffSubDot');
+      const staffAttention = !state.sponsor || (!state.campCompleted && state.currentRaceIdx <= 2);
+      if (staffDot) staffDot.classList.toggle('hidden', !staffAttention);
     }
 
-    function getNationStrength(nationCode) {
-      const members = state.athletes.filter(a => a.nation === nationCode).sort((a, b) => getOvr(b) - getOvr(a));
+    function getNationStrength(nationCode, genderKey = null) {
+      const pool = genderKey === 'women' ? state.womenAthletes : genderKey === 'men' ? state.menAthletes : state.athletes;
+      const members = pool.filter(a => a.nation === nationCode).sort((a, b) => getOvr(b) - getOvr(a));
       if (!members.length) return 60;
       const top = members.slice(0, 4);
       return top.reduce((s, a) => s + getOvr(a), 0) / top.length;
+    }
+
+    function getQuotaByRank(rank) {
+      const r = Number(rank) || 99;
+      if (r <= 5) return { wc: 6, ibuReg: 7, ibuStart: 6, tier: '1–5 місце' };
+      if (r <= 10) return { wc: 5, ibuReg: 6, ibuStart: 5, tier: '6–10 місце' };
+      if (r <= 17) return { wc: 4, ibuReg: 5, ibuStart: 4, tier: '11–17 місце' };
+      if (r <= 23) return { wc: 3, ibuReg: 5, ibuStart: 4, tier: '18–23 місце' };
+      if (r <= 25) return { wc: 2, ibuReg: 4, ibuStart: 3, tier: '24–25 місце' };
+      return { wc: 1, ibuReg: 4, ibuStart: 3, tier: '26+ (wildcard)' };
+    }
+
+    function ensurePrevNationsRanks(genderKey = state.gender) {
+      if (!state.prevNationsRanks) state.prevNationsRanks = { men: null, women: null };
+      if (!state.prevNationsRanks[genderKey]) {
+        const sorted = Object.keys(NATIONS).sort((a, b) => getNationStrength(b, genderKey) - getNationStrength(a, genderKey));
+        const map = {};
+        sorted.forEach((code, idx) => { map[code] = idx + 1; });
+        state.prevNationsRanks[genderKey] = map;
+      }
+      return state.prevNationsRanks[genderKey];
+    }
+
+    function isFinalSeasonStage() {
+      const cur = RACES_CALENDAR[state.currentRaceIdx];
+      const maxStage = Math.max(...RACES_CALENDAR.map(r => r.stageNum || 1));
+      return Boolean(cur && cur.stageNum === maxStage);
+    }
+
+    function getFinalStageBonusQuota(nationCode, genderKey = state.gender) {
+      if (!isFinalSeasonStage()) return { bonus: 0, reasons: [] };
+      const resPool = (genderKey === 'women' ? state.reserveWomen : state.reserveMen) || [];
+      const ibuPool = (genderKey === 'women' ? state.ibuCupWomen : state.ibuCupMen) || [];
+      const combined = [
+        ...resPool.map(a => ({ ...a, nation: state.userNation })),
+        ...ibuPool
+      ].filter(a => (a.ibuPoints || 0) > 0).sort((a, b) => (b.ibuPoints || 0) - (a.ibuPoints || 0));
+
+      let bonus = 0;
+      const usedIds = new Set();
+      const reasons = [];
+
+      // Top 3 overall IBU Cup medalists
+      combined.slice(0, 3).forEach((a, idx) => {
+        if (a.nation === nationCode && !usedIds.has(a.id)) {
+          usedIds.add(a.id);
+          bonus += 1;
+          reasons.push(`Призер Кубка IBU (#${idx + 1}): ${a.name}`);
+        }
+      });
+
+      // Top 3 U20/junior standouts (Junior World Championship bonus equivalent)
+      combined.filter(a => a.age <= 20).slice(0, 3).forEach((a, idx) => {
+        if (a.nation === nationCode && !usedIds.has(a.id)) {
+          usedIds.add(a.id);
+          bonus += 1;
+          reasons.push(`Юніорський подіум (#${idx + 1}): ${a.name}`);
+        }
+      });
+
+      const capped = Math.min(2, bonus);
+      return { bonus: capped, reasons: reasons.slice(0, 2) };
+    }
+
+    function getCurrentStageScores(stageNum) {
+      const ptsById = {};
+      const medalists = new Set();
+      RACES_CALENDAR.forEach(r => {
+        if (r.stageNum !== stageNum || isRelayDiscipline(r.discipline)) return;
+        const res = state.raceResults[r.id];
+        if (!Array.isArray(res)) return;
+        const ptsTable = r.discipline === 'mass' ? IBU_POINTS_30 : IBU_POINTS_40;
+        res.forEach((row, idx) => {
+          if (!row || !row.id) return;
+          const pts = ptsTable[idx] || 0;
+          ptsById[row.id] = (ptsById[row.id] || 0) + pts;
+          if (idx < 3) medalists.add(row.id);
+        });
+      });
+      return { ptsById, medalists };
+    }
+
+    function getNationQuota(nationCode, genderKey = state.gender) {
+      const ranks = ensurePrevNationsRanks(genderKey);
+      const rank = ranks[nationCode] || 18;
+      const curCfg = RACES_CALENDAR[state.currentRaceIdx];
+      if (curCfg && curCfg.isOlympic) {
+        const olySquad = rank <= 3 ? 6 : rank <= 10 ? 5 : rank <= 20 ? 4 : 2;
+        const wc = Math.min(4, olySquad);
+        const ibuBase = getQuotaByRank(rank);
+        return {
+          rank,
+          ...ibuBase,
+          tier: rank <= 3 ? 'ОІ: 1–3 місце (заявка 6)' : rank <= 10 ? 'ОІ: 4–10 місце (заявка 5)' : rank <= 20 ? 'ОІ: 11–20 місце (заявка 4)' : 'ОІ: 21+ (кваліфікація IBU, макс. 2)',
+          olySquad,
+          baseWc: wc,
+          bonusWc: 0,
+          bonusReasons: [],
+          wc
+        };
+      }
+      if (curCfg && curCfg.isWorldChamp) {
+        const baseWc = rank <= 25 ? 4 : 3;
+        const defId = state.defendingWorldChamps?.[genderKey]?.[curCfg.discipline];
+        const pool = genderKey === 'women' ? state.womenAthletes : state.menAthletes;
+        const hasDef = Boolean(defId && pool.some(a => a.id === defId && a.nation === nationCode));
+        const bonusWc = hasDef ? 1 : 0;
+        const wc = Math.min(5, baseWc + bonusWc);
+        const ibuBase = getQuotaByRank(rank);
+        return {
+          rank,
+          ...ibuBase,
+          tier: rank <= 25 ? 'ЧС: 1–25 місце' : 'ЧС: 26+ місце',
+          baseWc,
+          bonusWc,
+          bonusReasons: hasDef ? ['Чинний чемпіон світу'] : [],
+          wc
+        };
+      }
+      const base = getQuotaByRank(rank);
+      const fin = getFinalStageBonusQuota(nationCode, genderKey);
+      return { rank, ...base, baseWc: base.wc, bonusWc: fin.bonus, bonusReasons: fin.reasons, wc: base.wc + fin.bonus };
+    }
+
+    function enforceUserQuotaRest() {
+      const quota = getNationQuota(state.userNation);
+      const userMembers = state.athletes.filter(a => a.nation === state.userNation);
+      const active = userMembers.filter(a => !a.rested);
+      if (active.length > quota.wc) {
+        active.sort((a, b) => getOvr(b) - getOvr(a));
+        active.slice(quota.wc).forEach(a => { a.rested = true; });
+      }
+    }
+
+    function renderQuotasSection() {
+      const box = document.getElementById('quotasSection');
+      if (!box) return;
+      const ranks = ensurePrevNationsRanks(state.gender);
+      const uq = getNationQuota(state.userNation);
+      const userMembers = state.athletes.filter(a => a.nation === state.userNation).sort((a, b) => getOvr(b) - getOvr(a));
+      const activeCount = userMembers.filter(a => !a.rested).length;
+      const nextTierMsg = uq.rank <= 5
+        ? 'Максимальна квота IBU!'
+        : uq.rank <= 10
+          ? 'До +1 квоти КС (6): увійти в топ-5 Кубка націй'
+          : uq.rank <= 17
+            ? 'До +1 квоти КС (5): увійти в топ-10 Кубка націй'
+            : 'До +1 квоти КС (4): увійти в топ-17 Кубка націй';
+
+      const allSorted = Object.keys(NATIONS).sort((a, b) => (ranks[a] || 99) - (ranks[b] || 99));
+
+      box.innerHTML = `
+        <div class="panel-accent rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">${NATIONS[state.userNation].flag} Квоти ${NATIONS[state.userNation].name}</h3>
+              <p class="text-[11px] text-slate-400">За підсумком минулого Кубка націй: <strong class="text-white">#${uq.rank}</strong> (${uq.tier})</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/30 text-center">
+                <div class="text-[9px] font-bold text-sky-300 uppercase">КС старт</div>
+                <div class="text-sm font-black text-white tabular-nums">${activeCount}/${uq.wc}</div>
+              </div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-center">
+                <div class="text-[9px] font-bold text-emerald-300 uppercase">IBU</div>
+                <div class="text-sm font-black text-white tabular-nums">${uq.ibuStart} <span class="text-[10px] text-slate-400">(${uq.ibuReg})</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-amber-300 font-semibold">${nextTierMsg}</div>
+          ${uq.bonusWc > 0 ? `
+            <div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 font-semibold">
+              🎁 Фінал сезону: <strong>+${uq.bonusWc}</strong> дод. ${uq.bonusWc === 1 ? 'квота' : 'квоти'} (${uq.bonusReasons.join(', ')})
+            </div>
+          ` : isFinalSeasonStage() ? `
+            <div class="text-[11px] px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-400">
+              Фінал сезону: додаткових місць за Кубок IBU / ЮЧС немає (макс. +2 на країну).
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="panel rounded-2xl p-3.5 space-y-2.5">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Старт на гонку (квота КС)</h4>
+              <span class="text-[11px] font-bold ${activeCount === uq.wc ? 'text-emerald-300' : activeCount > uq.wc ? 'text-rose-400' : 'text-amber-300'}">${activeCount}/${uq.wc} на старт</span>
+            </div>
+            <p class="text-[10px] text-slate-400">В основі зараз ${userMembers.length}/${MAX_MAIN_SQUAD} спортсменів — але на саму гонку можна заявити максимум <strong class="text-white">${uq.wc}</strong>.</p>
+          </div>
+          <div class="divide-y divide-slate-800/70">
+            ${userMembers.map(a => `
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">${a.name} <span class="text-sky-300">(${getOvr(a)})</span></div>
+                  <div class="text-[10px] text-slate-400">Втома ${Math.round(a.fatigue)}% • ${a.form > 0 ? '🔥 Пік' : a.form < 0 ? '🥶 Спад' : '😐 Норма'}</div>
+                </div>
+                <button type="button" data-quota-rest="${a.id}" class="quota-rest-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                  a.rested ? 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white' : 'bg-emerald-600/90 border-emerald-500 text-white'
+                }">${a.rested ? 'Запас' : 'У старті'}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-3.5 space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Квоти всіх націй</h4>
+          <div class="divide-y divide-slate-800/60 max-h-72 overflow-y-auto scrollbar-thin">
+            ${allSorted.map((code, idx) => {
+              const q = getNationQuota(code);
+              const isU = code === state.userNation;
+              return `
+                <div class="py-1.5 px-2 flex items-center justify-between text-xs ${isU ? 'bg-sky-500/20 rounded-lg border-l-2 border-l-sky-400 font-bold' : ''}">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-5 text-[11px] font-extrabold text-slate-400 tabular-nums">${q.rank}</span>
+                    <span>${NATIONS[code].flag}</span>
+                    <span class="text-white truncate">${NATIONS[code].name}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0 tabular-nums text-[11px]">
+                    <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-extrabold">КС ${q.wc}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold">IBU ${q.ibuStart}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-3.5 space-y-1.5 text-[11px] text-slate-300">
+          <div class="font-extrabold text-white text-xs mb-1">Регламент квот IBU (Кубок націй)</div>
+          <div class="flex justify-between"><span>1–5 місце</span><span class="text-sky-300 font-bold">КС: 6 • IBU: 6 (заявка 7)</span></div>
+          <div class="flex justify-between"><span>6–10 місце</span><span class="text-sky-300 font-bold">КС: 5 • IBU: 5 (заявка 6)</span></div>
+          <div class="flex justify-between"><span>11–17 місце</span><span class="text-sky-300 font-bold">КС: 4 • IBU: 4 (заявка 5)</span></div>
+          <div class="flex justify-between"><span>18–23 місце</span><span class="text-sky-300 font-bold">КС: 3 • IBU: 4 (заявка 5)</span></div>
+          <div class="flex justify-between"><span>24–25 місце</span><span class="text-sky-300 font-bold">КС: 2 • IBU: 3 (заявка 4)</span></div>
+          <div class="flex justify-between"><span>26+ місце</span><span class="text-amber-300 font-bold">КС: 1 (wildcard) • IBU: 3</span></div>
+          <div class="pt-1.5 mt-1.5 border-t border-slate-800 space-y-1 text-[10px] text-slate-400">
+            <div>• <strong class="text-amber-300">Wildcard:</strong> для країн поза топ-25 — обмежені персональні запрошення на етапи КС за кваліфікаційними очками IBU.</div>
+            <div>• <strong class="text-emerald-300">Фінал сезону:</strong> додаткові квоти для призерів загального заліку Кубка IBU та юніорського ЧС (не більше <strong>+2</strong> на країну).</div>
+            <div>• <strong class="text-sky-300">Мас-старт КС (2026/27 «20+10»):</strong> топ-20 загального заліку + 10 найкращих за очками поточного етапу.</div>
+            <div>• <strong class="text-amber-300">Чемпіонат світу:</strong> 1–25 місце — по <strong>4</strong>, 26+ — до <strong>3</strong>; чинний чемпіон світу отримує +1 персональну квоту (макс. <strong>5</strong>). Мас-старт ЧС — призери ЧС + топ-15 КС + добір за очками ЧС.</div>
+            <div>• <strong class="text-purple-300">Олімпійські ігри (210 місць: 105 Ч + 105 Ж):</strong> 1–3 місце — заявка <strong>6</strong> (на старт макс. <strong>4</strong>), 4–10 — заявка <strong>5</strong> (старт до 4), 11–20 — заявка <strong>4</strong>, 21+ — до <strong>2</strong> ліцензій за очками IBU (решта 12 місць).</div>
+          </div>
+        </div>
+      `;
     }
 
     function getTransferFee(ath) {
@@ -1819,6 +2472,7 @@
       renderTransferOfferBanner();
       renderCoachOfferBanner();
       renderDilemmaBanner();
+      renderPreseasonBanner();
       renderStageHeader();
       renderCheckpointTabs();
       renderLiveLeaderboard();
@@ -1836,9 +2490,41 @@
     }
 
     function initIndividualParticipants(cfg) {
-      let pool = state.athletes.filter(a => !(a.nation === state.userNation && a.rested));
+      enforceUserQuotaRest();
+      let pool = [];
+      const byNation = {};
+      state.athletes.forEach(a => {
+        if (a.nation === state.userNation && a.rested) return;
+        if (!byNation[a.nation]) byNation[a.nation] = [];
+        byNation[a.nation].push(a);
+      });
+      Object.keys(byNation).forEach(nCode => {
+        const q = getNationQuota(nCode).wc;
+        const list = byNation[nCode].sort((a, b) => getOvr(b) - getOvr(a));
+        pool.push(...list.slice(0, q));
+      });
       if (cfg.discipline === 'mass') {
-        pool = pool.sort((a, b) => b.points - a.points || getOvr(b) - getOvr(a)).slice(0, 30);
+        const overallSorted = [...pool].sort((a, b) => b.points - a.points || getOvr(b) - getOvr(a));
+        const { ptsById, medalists } = getCurrentStageScores(cfg.stageNum);
+        const picked = new Set();
+        const massPool = [];
+        const addAth = (a) => {
+          if (a && !picked.has(a.id) && massPool.length < 30) {
+            picked.add(a.id);
+            massPool.push(a);
+          }
+        };
+        if (cfg.isWorldChamp || cfg.isOlympic) {
+          // Classic WCH/OG rule: current WCH medalists + top 15 WC overall + remaining by stage points
+          overallSorted.filter(a => medalists.has(a.id)).forEach(addAth);
+          overallSorted.slice(0, 15).forEach(addAth);
+          [...pool].sort((a, b) => (ptsById[b.id] || 0) - (ptsById[a.id] || 0) || b.points - a.points || getOvr(b) - getOvr(a)).forEach(addAth);
+        } else {
+          // 2026/27 IBU World Cup rule: 20 overall + 10 best of current stage
+          overallSorted.slice(0, 20).forEach(addAth);
+          [...pool].filter(a => !picked.has(a.id)).sort((a, b) => (ptsById[b.id] || 0) - (ptsById[a.id] || 0) || b.points - a.points || getOvr(b) - getOvr(a)).slice(0, 10).forEach(addAth);
+        }
+        pool = massPool;
       } else if (cfg.discipline === 'pursuit' && state.lastSprintResults) {
         const orderMap = new Map();
         state.lastSprintResults.slice(0, 60).forEach((r, i) => orderMap.set(r.id, i));
@@ -2341,37 +3027,263 @@
       if (ath.careerHistory.length > 20) ath.careerHistory.pop();
     }
 
+    const NATION_SUIT_COLORS = {
+      NOR: ['#dc2626', '#1e3a8a', '#f8fafc'],
+      FRA: ['#2563eb', '#1e3a8a', '#ef4444'],
+      GER: ['#18181b', '#eab308', '#dc2626'],
+      SWE: ['#0284c7', '#facc15', '#0ea5e9'],
+      UKR: ['#2563eb', '#facc15', '#60a5fa'],
+      ITA: ['#0ea5e9', '#1d4ed8', '#f8fafc'],
+      AUT: ['#dc2626', '#f8fafc', '#991b1b'],
+      SUI: ['#dc2626', '#f8fafc', '#ef4444'],
+      CZE: ['#1d4ed8', '#dc2626', '#f8fafc'],
+      FIN: ['#1d4ed8', '#f8fafc', '#38bdf8'],
+      SLO: ['#0ea5e9', '#f8fafc', '#22c55e'],
+      USA: ['#1e3a8a', '#dc2626', '#f8fafc'],
+      CAN: ['#dc2626', '#f8fafc', '#18181b'],
+      POL: ['#dc2626', '#f8fafc', '#ef4444'],
+      EST: ['#0284c7', '#18181b', '#f8fafc'],
+      LAT: ['#881337', '#f8fafc', '#be123c'],
+      LTU: ['#facc15', '#15803d', '#dc2626'],
+      SVK: ['#1d4ed8', '#dc2626', '#f8fafc'],
+      KAZ: ['#06b6d4', '#facc15', '#0891b2'],
+      BUL: ['#16a34a', '#dc2626', '#f8fafc'],
+      ROU: ['#1d4ed8', '#facc15', '#dc2626'],
+      BEL: ['#18181b', '#facc15', '#dc2626'],
+      MDA: ['#1d4ed8', '#facc15', '#dc2626'],
+      CHN: ['#dc2626', '#facc15', '#991b1b']
+    };
+
+    function buildBiathletePortraitSvg(ath) {
+      const [c1, c2, c3] = NATION_SUIT_COLORS[ath.nation] || ['#0284c7', '#0f172a', '#38bdf8'];
+      const isWoman = String(ath.id || '').startsWith('w') || state.womenAthletes.some(w => w.id === ath.id) || (state.reserveWomen || []).some(w => w.id === ath.id) || (state.ibuCupWomen || []).some(w => w.id === ath.id);
+      const skinTones = ['#f1c7a5', '#e8b996', '#f4d1b6', '#dfb08c'];
+      const hairTones = ['#3b2a1a', '#1e1b18', '#7c552d', '#b88644', '#5c3c24'];
+      const hash = Array.from(String(ath.id || ath.name)).reduce((s, ch) => s + ch.charCodeAt(0), 0);
+      const skin = skinTones[hash % skinTones.length];
+      const hair = hairTones[(hash * 7) % hairTones.length];
+      const bib = (hash % 89) + 1;
+      const goggles = (hash % 3 === 0) ? '#38bdf8' : (hash % 3 === 1 ? '#f59e0b' : '#a855f7');
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg_${hash}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#bg_${hash})"/>
+          <circle cx="80" cy="20" r="24" fill="${c1}" opacity="0.22"/>
+          <path d="M12 100 C15 74, 30 68, 50 68 C70 68, 85 74, 88 100 Z" fill="${c1}"/>
+          <path d="M28 74 L50 96 L72 74" fill="none" stroke="${c3}" stroke-width="5" opacity="0.85"/>
+          <rect x="34" y="80" width="32" height="16" rx="3" fill="#f8fafc" opacity="0.95"/>
+          <text x="50" y="92" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a" font-family="system-ui, sans-serif">${bib}</text>
+          <rect x="42" y="59" width="16" height="13" rx="6" fill="${skin}"/>
+          ${isWoman ? `<path d="M29 44 C26 60, 28 70, 34 73 L38 56 Z M71 44 C74 60, 72 70, 66 73 L62 56 Z" fill="${hair}"/>` : ''}
+          <ellipse cx="50" cy="46" rx="17" ry="19" fill="${skin}"/>
+          <path d="M31 41 C31 24, 69 24, 69 41 L66 44 C56 39, 44 39, 34 44 Z" fill="${c1}"/>
+          <rect x="31" y="36" width="38" height="7" rx="3.5" fill="${c2}"/>
+          <circle cx="50" cy="20" r="5" fill="${c3}"/>
+          <rect x="35" y="42" width="13" height="8" rx="3.5" fill="${goggles}" opacity="0.9" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="52" y="42" width="13" height="8" rx="3.5" fill="${goggles}" opacity="0.9" stroke="#0f172a" stroke-width="1.5"/>
+          <line x1="48" y1="46" x2="52" y2="46" stroke="#0f172a" stroke-width="2"/>
+          <path d="M44 57 Q50 61 56 57" fill="none" stroke="#9a5c43" stroke-width="2" stroke-linecap="round"/>
+          <line x1="18" y1="68" x2="29" y2="100" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    const ATHLETE_PHOTOS_KEY = 'biathlon_pro_photos_v1';
+    function getAthletePhoto(athId) {
+      try {
+        const map = JSON.parse(localStorage.getItem(ATHLETE_PHOTOS_KEY) || '{}');
+        return map[athId] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function setAthletePhoto(athId, dataUrl) {
+      try {
+        const map = JSON.parse(localStorage.getItem(ATHLETE_PHOTOS_KEY) || '{}');
+        if (dataUrl) map[athId] = dataUrl;
+        else delete map[athId];
+        localStorage.setItem(ATHLETE_PHOTOS_KEY, JSON.stringify(map));
+        return true;
+      } catch (e) {
+        showToast('Не вистачає пам’яті для збереження фото.', 'warn');
+        return false;
+      }
+    }
+
     function openAthleteProfileModal(ath) {
       if (!ath) return;
+      const nation = NATIONS[ath.nation] || { flag: '🏁', name: ath.nation };
+      const ovr = getOvr(ath);
       const acc = ath.shotsTotal > 0 ? Math.round((ath.shotsHit / ath.shotsTotal) * 100) + '%' : '—';
+      const fatigue = Math.max(0, Math.min(100, Math.round(ath.fatigue || 0)));
       const hist = Array.isArray(ath.careerHistory) ? ath.careerHistory : [];
-      openModal(`${NATIONS[ath.nation].flag} ${ath.name} (${getOvr(ath)})`, `
-        <div class="space-y-3">
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-slate-900">Вік: <strong class="text-white">${ath.age} р.</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Потенціал: <strong class="text-emerald-300">${ath.pot}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Лижний хід: <strong class="text-white">${ath.speed}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Лежачи / Стоячи: <strong class="text-white">${ath.prone} / ${ath.standing}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Витривалість: <strong class="text-white">${ath.stamina}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Влучність: <strong class="text-sky-300">${acc}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Очки Кубка: <strong class="text-amber-300">${ath.points}</strong></div>
-            <div class="p-2.5 rounded-xl bg-slate-900">Втома: <strong class="text-rose-300">${Math.round(ath.fatigue)}%</strong></div>
+      const photo = getAthletePhoto(ath.id);
+      const initials = (ath.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+      const ovrTheme = ovr >= 90
+        ? { card: 'from-amber-500/25 via-yellow-500/10 to-slate-900 border-amber-400/45', badge: 'bg-amber-400 text-slate-950', ring: 'border-amber-400/60', text: 'text-amber-300' }
+        : ovr >= 83
+        ? { card: 'from-sky-500/25 via-cyan-500/10 to-slate-900 border-sky-400/45', badge: 'bg-sky-400 text-slate-950', ring: 'border-sky-400/60', text: 'text-sky-300' }
+        : ovr >= 75
+        ? { card: 'from-emerald-500/20 via-teal-500/10 to-slate-900 border-emerald-400/35', badge: 'bg-emerald-400 text-slate-950', ring: 'border-emerald-400/50', text: 'text-emerald-300' }
+        : { card: 'from-slate-800 via-slate-900 to-slate-950 border-slate-700', badge: 'bg-slate-600 text-white', ring: 'border-slate-600', text: 'text-slate-200' };
+
+      const statBar = (label, value, colorCls) => {
+        const v = Math.max(0, Math.min(99, Math.round(value || 0)));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-300 font-semibold">${label}</span>
+              <span class="font-black text-white tabular-nums">${v}</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${colorCls} transition-all" style="width:${Math.max(8, Math.round((v / 99) * 100))}%"></div>
+            </div>
           </div>
-          <div class="grid grid-cols-4 gap-1.5 text-center text-[11px]">
-            <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-slate-400">Перемоги</div><div class="font-black text-white">${ath.wins || 0}</div></div>
-            <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-slate-400">Подіуми</div><div class="font-black text-sky-300">${ath.podiums || 0}</div></div>
-            <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-slate-400">ЧС медалі</div><div class="font-black text-amber-300">${ath.wcMedals || 0}</div></div>
-            <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-800"><div class="text-slate-400">ОІ медалі</div><div class="font-black text-emerald-300">${ath.olympicMedals || 0}</div></div>
+        `;
+      };
+
+      const fatColor = fatigue >= 65 ? 'text-rose-300' : fatigue >= 35 ? 'text-amber-300' : 'text-emerald-300';
+      const fatBar = fatigue >= 65 ? 'bg-rose-500' : fatigue >= 35 ? 'bg-amber-400' : 'bg-emerald-400';
+
+      openModal('Картка біатлоніста', `
+        <div class="space-y-3 text-xs">
+          <div class="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br ${ovrTheme.card} border shadow-lg">
+            <div class="flex items-center gap-3">
+              <div class="relative shrink-0">
+                <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl overflow-hidden border-2 ${ovrTheme.ring} bg-slate-950/90 flex items-center justify-center shadow-md">
+                  ${photo
+                    ? `<img src="${photo}" alt="${ath.name}" class="w-full h-full object-cover object-top" />`
+                    : buildBiathletePortraitSvg(ath)
+                  }
+                </div>
+                <label title="Додати фото спортсмена" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 border border-slate-600 hover:border-sky-400 flex items-center justify-center text-[11px] cursor-pointer shadow transition">
+                  📷
+                  <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                ${photo ? `<button type="button" id="profilePhotoRemoveBtn" title="Прибрати фото" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">×</button>` : ''}
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-black text-white leading-tight truncate">${ath.name}</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                  <span>${nation.flag} ${nation.name}</span>
+                  <span class="text-slate-500">•</span>
+                  <span>${ath.age} р.</span>
+                  ${ath.u23 ? '<span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] font-extrabold">U23</span>' : ''}
+                  ${ath.isRegen ? '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-extrabold">РЕГЕН</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 mt-1">Потенціал: <strong class="text-emerald-300">${ath.pot}</strong></div>
+              </div>
+
+              <div class="shrink-0 text-center">
+                <div class="px-2.5 py-1.5 rounded-xl ${ovrTheme.badge} font-black text-lg leading-none shadow">${ovr}</div>
+                <div class="text-[9px] font-extrabold tracking-wider text-slate-300/90 mt-1">OVR</div>
+              </div>
+            </div>
           </div>
-          <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
-            <h4 class="text-xs font-extrabold text-sky-300">📜 Історія кар’єри (медалі та трансфери)</h4>
+
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Перемоги</div>
+              <div class="text-sm font-black text-white mt-0.5 tabular-nums">${ath.wins || 0}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Подіуми</div>
+              <div class="text-sm font-black text-sky-300 mt-0.5 tabular-nums">${ath.podiums || 0}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">ЧС</div>
+              <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${ath.wcMedals || 0}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">ОІ</div>
+              <div class="text-sm font-black text-emerald-300 mt-0.5 tabular-nums">${ath.olympicMedals || 0}</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-2.5">
+            ${statBar('⛷️ Лижний хід', ath.speed, 'bg-gradient-to-r from-sky-500 to-cyan-300')}
+            ${statBar('🎯 Стрільба лежачи', ath.prone, 'bg-gradient-to-r from-emerald-500 to-teal-300')}
+            ${statBar('🎯 Стрільба стоячи', ath.standing, 'bg-gradient-to-r from-indigo-500 to-sky-400')}
+            ${statBar('🫁 Витривалість', ath.stamina, 'bg-gradient-to-r from-amber-500 to-yellow-300')}
+            ${statBar('🧠 Холоднокровність', ath.composure || 75, 'bg-gradient-to-r from-fuchsia-500 to-pink-400')}
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold">Очки КС</div>
+              <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${ath.points || 0}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold">Влучність</div>
+              <div class="text-sm font-black text-sky-300 mt-0.5 tabular-nums">${acc}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold">Втома</div>
+              <div class="text-sm font-black ${fatColor} mt-0.5 tabular-nums">${fatigue}%</div>
+              <div class="h-1 w-full rounded-full bg-slate-800 overflow-hidden mt-1">
+                <div class="h-full ${fatBar}" style="width:${fatigue}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold text-sky-300">📜 Історія кар’єри</h4>
+              <span class="text-[10px] text-slate-500 font-semibold">${hist.length} под.</span>
+            </div>
             ${hist.length
-              ? `<div class="space-y-1 max-h-36 overflow-y-auto scrollbar-thin text-xs">${hist.map(h => `<div class="flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/60 last:border-0"><span class="text-slate-200">${h.text}</span><span class="text-[10px] text-slate-400 shrink-0">${h.season}</span></div>`).join('')}</div>`
-              : '<p class="text-xs text-slate-500">Поки що без визначних подій у кар’єрі.</p>'
+              ? `<div class="space-y-1 max-h-36 overflow-y-auto scrollbar-thin text-xs">${hist.map(h => `<div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800/70 last:border-0"><span class="text-slate-200">${h.text}</span><span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 shrink-0">${h.season}</span></div>`).join('')}</div>`
+              : '<p class="text-[11px] text-slate-500">Поки що без визначних подій у кар’єрі.</p>'
             }
           </div>
         </div>
       `);
+
+      const fileInput = document.getElementById('profilePhotoInput');
+      if (fileInput) {
+        fileInput.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const size = 180;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 4;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+              if (setAthletePhoto(ath.id, dataUrl)) {
+                openAthleteProfileModal(ath);
+                showToast(`Фото для ${ath.name} збережено!`, 'success');
+              }
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      const removeBtn = document.getElementById('profilePhotoRemoveBtn');
+      if (removeBtn) {
+        removeBtn.addEventListener('click', () => {
+          setAthletePhoto(ath.id, null);
+          openAthleteProfileModal(ath);
+        });
+      }
     }
 
     function checkAndUpdateRecord(key, label, value, athName, nation, city, extra = '') {
@@ -2407,6 +3319,11 @@
       let earnedBudget = 0;
 
       const wcMult = cfg.isOlympic ? 2.0 : cfg.isWorldChamp ? 1.5 : 1.0;
+      if (cfg.isWorldChamp && ranked[0] && !isRelayDiscipline(cfg.discipline)) {
+        if (!state.defendingWorldChamps) state.defendingWorldChamps = { men: {}, women: {} };
+        if (!state.defendingWorldChamps[state.gender]) state.defendingWorldChamps[state.gender] = {};
+        state.defendingWorldChamps[state.gender][cfg.discipline] = ranked[0].id;
+      }
       if (cfg.isOlympic || cfg.isWorldChamp) {
         [0, 1, 2].forEach(posIdx => {
           const pMed = ranked[posIdx];
@@ -2568,7 +3485,19 @@
 
       // Simulate full IBU Cup race (user's reserve juniors + rival talents & demoted AI players)
       ensureIbuCupPools();
-      const ibuParticipants = [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])];
+      const userIbuQuota = getNationQuota(state.userNation).ibuStart;
+      const userIbuList = [...(state.reserveAthletes || [])].sort((a, b) => getOvr(b) - getOvr(a)).slice(0, userIbuQuota);
+      const aiIbuByNat = {};
+      (state.ibuCupAthletes || []).forEach(a => {
+        if (!aiIbuByNat[a.nation]) aiIbuByNat[a.nation] = [];
+        aiIbuByNat[a.nation].push(a);
+      });
+      const aiIbuList = [];
+      Object.keys(aiIbuByNat).forEach(nCode => {
+        const qIbu = getNationQuota(nCode).ibuStart;
+        aiIbuList.push(...aiIbuByNat[nCode].sort((a, b) => getOvr(b) - getOvr(a)).slice(0, qIbu));
+      });
+      const ibuParticipants = [...userIbuList, ...aiIbuList];
       const ibuBouts = isRelayDiscipline(cfg.discipline) ? ['prone', 'standing'] : cfg.bouts;
       const ibuDistKm = isRelayDiscipline(cfg.discipline) ? (state.gender === 'women' ? 7.5 : 10) : ((cfg.distanceM || 10000) / 1000);
       const ibuCupPts = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
@@ -2595,7 +3524,7 @@
         if (idx < 3) a.ibuPodiums = (a.ibuPodiums || 0) + 1;
       });
 
-      state.ibuCupResults[cfg.id] = ibuFinishers.slice(0, 30).map((row, idx) => ({
+      state.ibuCupResults[cfg.id] = ibuFinishers.map((row, idx) => ({
         rank: idx + 1,
         id: row.ath.id,
         name: row.ath.name,
@@ -2852,6 +3781,11 @@
       const oldSeasonLabel = getSeasonLabel();
       const sortedOverall = [...state.athletes].sort((a, b) => b.points - a.points);
       const champion = sortedOverall[0];
+      const champSnapshot = {
+        nation: champion?.nation,
+        name: champion?.name || '—',
+        points: champion?.points ?? 0
+      };
 
       if (state.sponsor && !state.sponsor.bonusPaid && state.sponsor.targetType === 'top5_nations') {
         const sortedN = Object.keys(NATIONS).sort((a, b) => (state.nationsPoints[b] || 0) - (state.nationsPoints[a] || 0));
@@ -2933,9 +3867,12 @@
           r.stamina = Math.min(99, r.stamina + gain);
         });
         const filtered = resList.filter(r => r.age <= 24);
-        if (filtered.length < 4) {
-          const jr = createRegen(state.userNation, 90 + filtered.length, genderKey);
+        const targetMin = 6;
+        let added = 0;
+        while (filtered.length < targetMin && added < 2) {
+          const jr = createRegen(state.userNation, 90 + filtered.length + Math.floor(Math.random() * 900), genderKey);
           filtered.push(jr);
+          added++;
         }
         return filtered;
       };
@@ -2986,11 +3923,19 @@
       state.ibuCupWomen = developAiIbuCup(state.womenAthletes, state.ibuCupWomen, 'women');
       state.ibuCupResults = {};
 
+      // Snapshot actual Nations Cup standings for next season quotas
+      const rankedNations = Object.keys(NATIONS).sort((a, b) => (state.nationsPoints[b] || 0) - (state.nationsPoints[a] || 0) || getNationStrength(b, state.gender) - getNationStrength(a, state.gender));
+      if (!state.prevNationsRanks) state.prevNationsRanks = { men: null, women: null };
+      const newRankMap = {};
+      rankedNations.forEach((code, idx) => { newRankMap[code] = idx + 1; });
+      state.prevNationsRanks[state.gender] = newRankMap;
+
       state.seasonStartYear += 1;
       state.currentRaceIdx = 0;
       state.nationsPoints = {};
       state.stage6Medals = {};
       state.campCompleted = false;
+      state.preseasonCamp = null;
       state.raceResults = {};
       state.lastSprintResults = null;
       state.pendingOffer = null;
@@ -3014,8 +3959,8 @@
       addNews(
         'career',
         `Міжсезоння ${oldSeasonLabel} → ${getSeasonLabel()}`,
-        `Чемпіон: ${NATIONS[champion.nation].flag} ${champion.name} (${champion.points} оч.). Завершили кар'єру: ${retiredLog.length}, нових юніорів-регенів: ${regensLog.length}.`,
-        champion.nation === state.userNation
+        `Чемпіон: ${(NATIONS[champSnapshot.nation]?.flag || '🏁')} ${champSnapshot.name} (${champSnapshot.points} оч.). Завершили кар'єру: ${retiredLog.length}, нових юніорів-регенів: ${regensLog.length}.`,
+        champSnapshot.nation === state.userNation
       );
       retiredLog.slice(0, 5).forEach(line => {
         addNews('career', 'Завершення кар’єри', line, false);
@@ -3031,34 +3976,161 @@
       renderTeamActionDot();
 
       const newLabel = getSeasonLabel();
+      const champFlag = (NATIONS[champSnapshot.nation]?.flag) || '🏁';
+      const champName = champSnapshot.name;
+      const champPts = champSnapshot.points;
+      const isUserChamp = champSnapshot.nation === state.userNation;
+
+      const renderProgCard = (line) => {
+        const m = String(line).match(/^(.+?)\s*\((\d+)\s*р\.\):\s*(\d+)\s*→\s*(\d+)\s*\(([+-]?\d+)\)$/);
+        if (!m) {
+          return `<div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 text-xs">${line}</div>`;
+        }
+        const [, name, age, oldOvr, newOvr, diffStr] = m;
+        const diff = parseInt(diffStr, 10);
+        const up = diff > 0;
+        const badgeCls = up
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+          : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        const arrowCls = up ? 'text-emerald-400' : 'text-rose-400';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 text-xs truncate">${name}</div>
+              <div class="text-[11px] text-slate-400">${age} р. • OVR ${oldOvr} <span class="${arrowCls} font-bold">→ ${newOvr}</span></div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${badgeCls}">${up ? '+' + diff : diff}</span>
+          </div>
+        `;
+      };
+
+      const renderRetiredCard = (line) => {
+        const m = String(line).match(/^(\S+)\s+(.+?)\s*\((\d+)\s*р\.,\s*OVR\s*(\d+)\)\s*—\s*(.+)$/);
+        if (!m) {
+          return `<div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 text-xs">${line}</div>`;
+        }
+        const [, flag, name, age, ovr, reason] = m;
+        const isInjury = reason.toLowerCase().includes('травм');
+        const tagText = isInjury ? '🩹 Травма' : '👋 Вік';
+        const tagCls = isInjury
+          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+          : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 text-xs truncate">${flag} ${name}</div>
+              <div class="text-[11px] text-slate-400 truncate">${age} р. • OVR ${ovr} • ${reason}</div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg border text-[10px] font-extrabold ${tagCls}">${tagText}</span>
+          </div>
+        `;
+      };
+
+      const renderRegenCard = (line) => {
+        const m = String(line).match(/^(\S+)\s+(.+?)\s*\((\d+)\s*р\.,\s*OVR\s*(\d+),\s*Потенціал\s*(\d+)\)$/);
+        if (!m) {
+          return `<div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 text-xs">${line}</div>`;
+        }
+        const [, flag, name, age, ovr, pot] = m;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="min-w-0">
+              <div class="font-bold text-slate-100 text-xs truncate">${flag} ${name}</div>
+              <div class="text-[11px] text-slate-400">${age} р. • OVR <span class="text-sky-300 font-bold">${ovr}</span></div>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-lg border bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-[10px] font-extrabold">Пот. ${pot}</span>
+          </div>
+        `;
+      };
+
+      const defaultOffTab = progressedLog.length ? 'squad' : (retiredLog.length ? 'retired' : 'regens');
+      const offTabBtnCls = (tab) => tab === defaultOffTab
+        ? 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-sky-500 text-slate-950 shadow transition'
+        : 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition';
+
       openModal(`Міжсезоння: ${oldSeasonLabel} → ${newLabel}`, `
         <div class="space-y-3 text-xs">
-          <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 font-bold">
-            🏆 Чемпіон сезону ${oldSeasonLabel}: ${NATIONS[champion.nation].flag} ${champion.name} (${champion.points} оч.)
-          </div>
-
-          ${progressedLog.length ? `
-            <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
-              <h4 class="font-extrabold text-sky-400 mb-1.5">📈 Зміни рейтингу у вашій збірній</h4>
-              <div class="space-y-1">${progressedLog.map(s => `<div>${s}</div>`).join('')}</div>
+          <div class="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/25 via-yellow-500/10 to-slate-900 border border-amber-400/40 shadow-lg">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300/90 mb-0.5">Чемпіон сезону ${oldSeasonLabel}</div>
+                <div class="text-sm sm:text-base font-black text-white truncate">${champFlag} ${champName}</div>
+                <div class="text-[11px] text-amber-100/80 mt-0.5">${isUserChamp ? '✨ Тріумф вашої збірної!' : 'Великий кришталевий глобус'}</div>
+              </div>
+              <div class="shrink-0 text-right bg-slate-950/60 border border-amber-400/30 rounded-xl px-2.5 py-1.5">
+                <div class="text-base font-black text-amber-300 leading-none">${champPts}</div>
+                <div class="text-[10px] text-amber-200/75 font-semibold mt-0.5">очок</div>
+              </div>
             </div>
-          ` : ''}
-
-          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
-            <h4 class="font-extrabold text-rose-400 mb-1.5">👋 Завершили кар'єру / травми (${retiredLog.length})</h4>
-            <div class="space-y-1 max-h-28 overflow-y-auto scrollbar-thin">${retiredLog.length ? retiredLog.map(s => `<div>${s}</div>`).join('') : '<div>Ніхто не завершив кар’єру.</div>'}</div>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
-            <h4 class="font-extrabold text-emerald-400 mb-1.5">🌟 Нові молоді таланти / регени (${regensLog.length})</h4>
-            <div class="space-y-1 max-h-28 overflow-y-auto scrollbar-thin">${regensLog.length ? regensLog.map(s => `<div>${s}</div>`).join('') : '<div>Немає нових регенів.</div>'}</div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-sky-500/25 text-center">
+              <div class="text-base font-black text-sky-400 leading-none">${progressedLog.length}</div>
+              <div class="text-[10px] text-slate-400 font-semibold mt-1">Змін у збірній</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-rose-500/25 text-center">
+              <div class="text-base font-black text-rose-400 leading-none">${retiredLog.length}</div>
+              <div class="text-[10px] text-slate-400 font-semibold mt-1">Завершили</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-emerald-500/25 text-center">
+              <div class="text-base font-black text-emerald-400 leading-none">${regensLog.length}</div>
+              <div class="text-[10px] text-slate-400 font-semibold mt-1">Нові таланти</div>
+            </div>
           </div>
+
+          <div class="flex gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800" id="offseasonTabBar">
+            <button type="button" data-offseason-tab="squad" class="${offTabBtnCls('squad')}">Підсумки</button>
+            <button type="button" data-offseason-tab="retired" class="${offTabBtnCls('retired')}">Завершили</button>
+            <button type="button" data-offseason-tab="regens" class="${offTabBtnCls('regens')}">Таланти</button>
+          </div>
+
+          <div data-offseason-panel="squad" class="${defaultOffTab === 'squad' ? '' : 'hidden'} space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin pr-0.5">
+            ${progressedLog.length
+              ? progressedLog.map(renderProgCard).join('')
+              : '<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-slate-400">Рейтинги спортсменів вашої збірної залишились без змін.</div>'}
+          </div>
+
+          <div data-offseason-panel="retired" class="${defaultOffTab === 'retired' ? '' : 'hidden'} space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin pr-0.5">
+            ${retiredLog.length
+              ? retiredLog.map(renderRetiredCard).join('')
+              : '<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-slate-400">Цього міжсезоння ніхто не завершив кар’єру.</div>'}
+          </div>
+
+          <div data-offseason-panel="regens" class="${defaultOffTab === 'regens' ? '' : 'hidden'} space-y-1.5 max-h-60 overflow-y-auto scrollbar-thin pr-0.5">
+            ${regensLog.length
+              ? regensLog.map(renderRegenCard).join('')
+              : '<div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center text-slate-400">Немає нових молодих талантів.</div>'}
+          </div>
+
+          <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+            Почати сезон ${newLabel}
+          </button>
         </div>
       `);
+
+      const modalBodyEl = document.getElementById('modalBody');
+      if (modalBodyEl) {
+        modalBodyEl.onclick = (e) => {
+          const btn = e.target.closest('[data-offseason-tab]');
+          if (!btn) return;
+          const target = btn.getAttribute('data-offseason-tab');
+          modalBodyEl.querySelectorAll('[data-offseason-tab]').forEach(b => {
+            const active = b.getAttribute('data-offseason-tab') === target;
+            b.className = active
+              ? 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-sky-500 text-slate-950 shadow transition'
+              : 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition';
+          });
+          modalBodyEl.querySelectorAll('[data-offseason-panel]').forEach(p => {
+            p.classList.toggle('hidden', p.getAttribute('data-offseason-panel') !== target);
+          });
+        };
+      }
     }
 
     let modalAnalysisTab = 'total';
     let modalAnalysisLapIdx = 0;
+    let modalAnalysisOnlyUser = false;
     let modalCurrentSummary = null;
     let modalCurrentCfg = null;
     let modalEarnedBudget = 0;
@@ -3073,6 +4145,7 @@
       modalEventMsg = eventMsg;
       modalAnalysisTab = 'total';
       modalAnalysisLapIdx = 0;
+      modalAnalysisOnlyUser = false;
       openModal(`Повний аналіз: ${cfg.city} (${cfg.disciplineName})`, '');
       renderPostRaceModalBody();
     }
@@ -3141,74 +4214,77 @@
             }).join('')}
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button data-anatab="total" class="ana-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold ${modalAnalysisTab === 'total' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">Фінішний протокол (${summary.length})</button>
-            <button data-anatab="ski" class="ana-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold ${modalAnalysisTab === 'ski' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">⚡ Чистий хід</button>
-            ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎿 Хід по колах</button>` : ''}
-            <button data-anatab="range" class="ana-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold ${modalAnalysisTab === 'range' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎯 На рубежі</button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
+              <button data-anatab="total" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'total' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">Фініш</button>
+              <button data-anatab="ski" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'ski' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">⚡ Хід</button>
+              ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎿 Кола</button>` : ''}
+              <button data-anatab="range" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'range' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎯 Рубіж</button>
+            </div>
+            <button type="button" id="anaFilterUserBtn" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${modalAnalysisOnlyUser ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'}">
+              ${modalAnalysisOnlyUser ? `${NATIONS[state.userNation].flag} Тільки наші` : `${NATIONS[state.userNation].flag} Наші`}
+            </button>
           </div>
           ${(modalAnalysisTab === 'laps' && lapCount > 0) ? `
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
               ${summary[0].lapSkiTimes.map((lp, li) => `
-                <button data-analap="${li}" class="ana-lap-btn px-2.5 py-1 rounded-lg text-[11px] font-bold ${modalAnalysisLapIdx === li ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${lp.label}</button>
+                <button data-analap="${li}" class="ana-lap-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold ${modalAnalysisLapIdx === li ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-300 border border-slate-700'}">${lp.label}</button>
               `).join('')}
             </div>
           ` : ''}
 
-          <div class="overflow-x-auto border border-slate-800 rounded-xl bg-slate-950/70">
-            <table class="w-full text-left text-xs border-collapse tabular-nums">
-              <thead class="bg-slate-950 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
-                <tr>
-                  <th class="px-3 py-2.5">Поз</th>
-                  <th class="px-3 py-2.5">Біатлоніст / Збірна</th>
-                  <th class="px-3 py-2.5 text-center">Стрільба</th>
-                  <th class="px-3 py-2.5 text-right">${modalAnalysisTab === 'laps' ? (summary[0]?.lapSkiTimes?.[modalAnalysisLapIdx]?.label || 'Коло') : modalAnalysisTab === 'ski' ? 'Чистий хід' : modalAnalysisTab === 'range' ? 'На рубежі' : 'Час'}</th>
-                  <th class="px-3 py-2.5 text-right">Відставання</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/60">
-                ${rows.map((r, i) => {
-                  const isUser = r.nation === state.userNation;
-                  let mainVal = '';
-                  let gapVal = '';
-                  if (modalAnalysisTab === 'total') {
-                    mainVal = formatTime(r.time);
-                    gapVal = i === 0 ? 'Лідер' : formatGap(r.time - bestTime);
-                  } else if (modalAnalysisTab === 'ski') {
-                    mainVal = formatTime(r.skiTime);
-                    gapVal = i === 0 ? 'Найшвидший' : formatGap(r.skiTime - fastestSki);
-                  } else if (modalAnalysisTab === 'laps') {
-                    const lt = r.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 0;
-                    mainVal = formatTime(lt);
-                    gapVal = i === 0 ? 'Найшвидший' : formatGap(lt - fastestLapSki);
-                  } else {
-                    mainVal = formatTime(r.rangeTime);
-                    gapVal = i === 0 ? 'Найшвидший' : formatGap(r.rangeTime - fastestRange);
-                  }
-                  const rankCls = i === 0 ? 'ibu-rank-1' : i === 1 ? 'ibu-rank-2' : i === 2 ? 'ibu-rank-3' : 'bg-slate-800/70 text-slate-400';
-                  return `
-                    <tr class="even:bg-slate-900/35 ${isUser ? 'bg-sky-500/15 border-l-2 border-l-sky-400 font-semibold' : ''}">
-                      <td class="px-3 py-2">
-                        <span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${i + 1}</span>
-                      </td>
-                      <td class="px-3 py-2 text-white whitespace-nowrap">
-                        <span class="ibu-bib mr-1.5">#${r.bib || '-'}</span>
-                        <span class="mr-1">${NATIONS[r.nation].flag}</span>
-                        <span class="text-[10px] font-extrabold text-slate-400 mr-1">${r.nation}</span>
-                        <span>${(modalAnalysisTab === 'laps' && r.lapSkiTimes?.[modalAnalysisLapIdx]?.athName) ? (r.lapSkiTimes[modalAnalysisLapIdx].athName + ' (' + r.nation + ')') : r.name}</span>
-                        <span class="text-sky-300/90 font-bold ml-1">(${r.ovr})</span>
-                      </td>
-                      <td class="px-3 py-2 text-center">
-                        <span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-200">${r.boutsStr || r.misses}</span>
-                        <span class="ml-1 text-[11px] font-bold ${r.misses === 0 ? 'text-emerald-400' : r.misses <= 2 ? 'text-amber-300' : 'text-rose-400'}">(${r.misses})</span>
-                      </td>
-                      <td class="px-3 py-2 text-right font-mono text-slate-200">${mainVal}</td>
-                      <td class="px-3 py-2 text-right font-mono ${i === 0 ? 'text-amber-400 font-extrabold' : 'text-sky-300/90'}">${gapVal}</td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
+          <div class="border border-slate-800 rounded-xl bg-slate-950/70 divide-y divide-slate-800/60 overflow-hidden">
+            ${rows.map((r, i) => ({ r, rank: i + 1 })).filter(item => !modalAnalysisOnlyUser || item.r.nation === state.userNation).map((item, visIdx) => {
+              const { r, rank } = item;
+              const isUser = r.nation === state.userNation;
+              let mainVal = '';
+              let gapVal = '';
+              if (modalAnalysisTab === 'total') {
+                mainVal = formatTime(r.time);
+                gapVal = rank === 1 ? 'Лідер' : formatGap(r.time - bestTime);
+              } else if (modalAnalysisTab === 'ski') {
+                mainVal = formatTime(r.skiTime);
+                gapVal = rank === 1 ? 'Найшвидший' : formatGap(r.skiTime - fastestSki);
+              } else if (modalAnalysisTab === 'laps') {
+                const lt = r.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 0;
+                mainVal = formatTime(lt);
+                gapVal = rank === 1 ? 'Найшвидший' : formatGap(lt - fastestLapSki);
+              } else {
+                mainVal = formatTime(r.rangeTime);
+                gapVal = rank === 1 ? 'Найшвидший' : formatGap(r.rangeTime - fastestRange);
+              }
+              const rankCls = rank === 1 ? 'ibu-rank-1' : rank === 2 ? 'ibu-rank-2' : rank === 3 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-300';
+              const rowBg = isUser
+                ? 'bg-sky-500/20 border-l-2 border-l-sky-400'
+                : (visIdx % 2 === 1 ? 'bg-slate-900/40' : '');
+              const displayName = (modalAnalysisTab === 'laps' && r.lapSkiTimes?.[modalAnalysisLapIdx]?.athName)
+                ? r.lapSkiTimes[modalAnalysisLapIdx].athName
+                : r.name;
+              const missCls = r.misses === 0 ? 'text-emerald-400' : r.misses <= 2 ? 'text-amber-300' : 'text-rose-400';
+              return `
+                <div class="px-2.5 py-2 flex items-center justify-between gap-2 ${rowBg}">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-black shrink-0 ${rankCls}">${rank}</span>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1 text-xs font-bold text-white leading-tight">
+                        <span class="shrink-0">${NATIONS[r.nation].flag}</span>
+                        <span class="truncate">${displayName}</span>
+                        <span class="text-sky-300/90 text-[10px] font-extrabold shrink-0">(${r.ovr})</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400">
+                        <span class="ibu-bib">#${r.bib || '-'}</span>
+                        <span class="font-mono text-slate-300">${r.boutsStr || r.misses}</span>
+                        <span class="font-bold ${missCls}">(${r.misses})</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 tabular-nums font-mono">
+                    <div class="text-xs font-extrabold ${rank === 1 ? 'text-amber-400' : 'text-sky-300'}">${gapVal}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">${mainVal}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -3755,8 +4831,9 @@
           body.innerHTML = raceRows.map((r, idx) => {
             const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
             const gap = idx === 0 ? formatTime(r.time) : formatGap(r.time - winTime);
+            const rowBg = r.isUser ? 'bg-emerald-500/20 border-l-2 border-l-emerald-400' : (idx % 2 === 1 ? 'bg-slate-900/35' : '');
             return `
-              <tr data-ath="${r.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition even:bg-slate-900/35 tabular-nums ${r.isUser ? 'bg-emerald-500/15 border-l-2 border-l-emerald-400' : ''}">
+              <tr data-ath="${r.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition tabular-nums ${rowBg}">
                 <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${r.rank}</span></td>
                 <td class="px-1.5 py-2">
                   <div class="text-xs font-bold text-white">${NATIONS[r.nation]?.flag || ''} ${r.name} <span class="text-emerald-300">(${r.ovr})</span></div>
@@ -3770,28 +4847,53 @@
           return;
         }
 
+        const discNames = { overall: 'Загальний', sprint: 'Спринт', pursuit: 'Персьют', individual: 'Інд. гонка', mass: 'Мас-старт' };
+        const ibuDisc = discNames[state.ibuViewMode] ? state.ibuViewMode : 'overall';
         const fullIbuPool = [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])];
+        const discStats = {};
+        if (ibuDisc !== 'overall') {
+          const ibuPtsTable = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
+          Object.keys(state.ibuCupResults || {}).forEach(cid => {
+            const c = RACES_CALENDAR.find(x => String(x.id) === String(cid));
+            if (!c) return;
+            const mapped = isRelayDiscipline(c.discipline) ? 'sprint' : c.discipline;
+            if (mapped !== ibuDisc) return;
+            (state.ibuCupResults[cid] || []).forEach((row, idx) => {
+              if (!discStats[row.id]) discStats[row.id] = { pts: 0, wins: 0, podiums: 0, races: 0 };
+              discStats[row.id].pts += ibuPtsTable[idx] || 0;
+              discStats[row.id].races += 1;
+              if (idx === 0) discStats[row.id].wins += 1;
+              if (idx < 3) discStats[row.id].podiums += 1;
+            });
+          });
+        }
         head.innerHTML = `
           <tr>
             <th class="px-2 py-2.5 w-8">#</th>
-            <th class="px-1.5 py-2.5">Спортсмен (Кубок IBU)</th>
+            <th class="px-1.5 py-2.5">Спортсмен (IBU • ${discNames[ibuDisc]})</th>
             <th class="px-1.5 py-2.5 text-center">Пер.</th>
             <th class="px-2.5 py-2.5 text-right">Очки</th>
           </tr>
         `;
-        const sortedRes = [...fullIbuPool].sort((a, b) => (b.ibuPoints || 0) - (a.ibuPoints || 0) || getOvr(b) - getOvr(a));
+        const rowsWithPts = fullIbuPool.map(r => {
+          if (ibuDisc === 'overall') return { ...r, _pts: r.ibuPoints || 0, _wins: r.ibuWins || 0, _podiums: r.ibuPodiums || 0, _races: r.ibuRaces || 0 };
+          const st = discStats[r.id] || { pts: 0, wins: 0, podiums: 0, races: 0 };
+          return { ...r, _pts: st.pts, _wins: st.wins, _podiums: st.podiums, _races: st.races };
+        });
+        const sortedRes = rowsWithPts.sort((a, b) => b._pts - a._pts || b._wins - a._wins || getOvr(b) - getOvr(a));
         body.innerHTML = sortedRes.map((r, idx) => {
           const isUser = r.nation === state.userNation;
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
+          const rowBg = isUser ? 'bg-emerald-500/20 border-l-2 border-l-emerald-400' : (idx % 2 === 1 ? 'bg-slate-900/35' : '');
           return `
-            <tr data-ath="${r.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition even:bg-slate-900/35 tabular-nums ${isUser ? 'bg-emerald-500/15 border-l-2 border-l-emerald-400' : ''}">
+            <tr data-ath="${r.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition tabular-nums ${rowBg}">
               <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
               <td class="px-1.5 py-2">
                 <div class="text-xs font-bold text-white">${NATIONS[r.nation]?.flag || ''} ${r.name} <span class="text-emerald-300">(${getOvr(r)})</span></div>
-                <div class="text-[10px] text-slate-400">${r.age} р. • Пот ${r.pot} • ${r.ibuRaces || 0} стартів • Подіуми: ${r.ibuPodiums || 0}</div>
+                <div class="text-[10px] text-slate-400">${r.age} р. • Пот ${r.pot} • ${r._races} стартів • Подіуми: ${r._podiums}</div>
               </td>
-              <td class="px-1.5 py-2 text-center text-xs font-bold text-slate-300">${r.ibuWins || 0}</td>
-              <td class="px-2.5 py-2 text-right font-mono text-xs font-extrabold text-emerald-300">${r.ibuPoints || 0}</td>
+              <td class="px-1.5 py-2 text-center text-xs font-bold text-slate-300">${r._wins || 0}</td>
+              <td class="px-2.5 py-2 text-right font-mono text-xs font-extrabold text-emerald-300">${r._pts || 0}</td>
             </tr>
           `;
         }).join('');
@@ -3859,7 +4961,7 @@
           }
           const valStr = k === 'seasonPoints' ? `${r.value} оч.` : formatTime(r.value);
           return `
-            <tr class="even:bg-slate-900/35 tabular-nums ${r.nation === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : ''}">
+            <tr class="tabular-nums ${r.nation === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
               <td class="px-2.5 py-2 font-extrabold text-white text-xs">${r.label}</td>
               <td class="px-2 py-2 text-xs">
                 <div class="font-bold text-slate-100">${NATIONS[r.nation]?.flag || ''} ${r.athlete}</div>
@@ -3929,7 +5031,7 @@
           const n = NATIONS[r.code] || { flag: '', name: r.code };
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
           return `
-            <tr class="even:bg-slate-900/35 tabular-nums ${r.code === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : ''}">
+            <tr class="tabular-nums ${r.code === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
               <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
               <td class="px-2 py-2 font-bold text-white text-xs">${n.flag} ${n.name}</td>
               <td class="px-1.5 py-2 text-center font-extrabold text-amber-300 text-xs">${r.gold}</td>
@@ -3965,7 +5067,7 @@
         body.innerHTML = nationStats.map((n, idx) => {
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
           return `
-          <tr class="even:bg-slate-900/35 tabular-nums ${n.code === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : ''}">
+          <tr class="tabular-nums ${n.code === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
             <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
             <td class="px-2 py-2 font-bold text-white text-xs">${n.flag} ${n.name}</td>
             <td class="px-1.5 py-2 text-center text-slate-300 text-xs">${n.wins}</td>
@@ -4005,7 +5107,7 @@
         }
         const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
         return `
-          <tr data-ath="${a.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition even:bg-slate-900/35 tabular-nums ${isUser ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : ''}">
+          <tr data-ath="${a.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition tabular-nums ${isUser ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
             <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
             <td class="px-1.5 py-2 min-w-0">
               <div class="flex items-center gap-1 flex-wrap text-xs font-bold text-white leading-tight">
@@ -4149,19 +5251,25 @@
 
       const grid = document.getElementById('teamRosterGrid');
       const members = state.athletes.filter(a => a.nation === state.userNation);
+      const squadCnt = document.getElementById('mainSquadCounter');
+      if (squadCnt) squadCnt.textContent = `${members.length}/${MAX_MAIN_SQUAD}`;
+      renderPreseasonBanner();
 
       grid.innerHTML = members.map(a => `
-        <div class="panel rounded-2xl p-4 space-y-3 ${a.rested ? 'opacity-75 border-amber-500/40' : ''}">
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" data-profile-ath="${a.id}" class="ath-profile-btn flex items-center gap-2.5 text-left min-w-0 group">
-              <span class="text-2xl shrink-0">${NATIONS[a.nation].flag}</span>
-              <div class="min-w-0">
-                <h3 class="text-sm font-extrabold text-white group-hover:text-sky-300 transition truncate">${a.name} <span class="text-sky-300">(${getOvr(a)})</span></h3>
-                <p class="text-[11px] text-slate-400">Вік: ${a.age} • Пот: ${a.pot} • Втома: <strong class="${a.fatigue > 60 ? 'text-rose-400' : 'text-emerald-400'}">${Math.round(a.fatigue)}%</strong> • ${a.form > 0 ? '<span class="text-emerald-300 font-bold">🔥 Пік</span>' : a.form < 0 ? '<span class="text-rose-300 font-bold">🥶 Спад</span>' : '😐 Норма'}</p>
+        <div class="panel rounded-2xl p-3.5 space-y-2.5 ${a.rested ? 'opacity-75 border-amber-500/40' : ''}">
+          <div class="space-y-2">
+            <button type="button" data-profile-ath="${a.id}" class="ath-profile-btn w-full flex items-center justify-between gap-2 text-left group">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xl shrink-0">${NATIONS[a.nation].flag}</span>
+                <div class="min-w-0">
+                  <h3 class="text-sm font-extrabold text-white group-hover:text-sky-300 transition truncate">${a.name}</h3>
+                  <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Вік ${a.age} • Пот ${a.pot} • Втома <strong class="${a.fatigue > 60 ? 'text-rose-400' : 'text-emerald-400'}">${Math.round(a.fatigue)}%</strong> • ${a.form > 0 ? '<span class="text-emerald-300 font-bold">🔥 Пік</span>' : a.form < 0 ? '<span class="text-rose-300 font-bold">🥶 Спад</span>' : '😐 Норма'}</p>
+                </div>
               </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-300 text-sm font-black tabular-nums">${getOvr(a)}</span>
             </button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              ${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
+            <div class="flex items-center justify-end gap-1.5">
+              ${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
               <button data-rest-ath="${a.id}" class="rest-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                 a.rested ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
               }">
@@ -4182,6 +5290,7 @@
       renderSponsorSection();
       renderEquipmentSection();
       renderReserveSection();
+      renderQuotasSection();
       renderTransferMarket();
       renderTeamActionDot();
       lucide.createIcons();
@@ -4190,7 +5299,7 @@
     function renderTrainingCampSection() {
       const box = document.getElementById('trainingCampSection');
       if (!box) return;
-      if (state.campCompleted || state.currentRaceIdx > 2) {
+      if (state.campCompleted && state.currentRaceIdx > 2 && !state.preseasonCamp) {
         box.classList.add('hidden');
         return;
       }
@@ -4201,9 +5310,9 @@
             <span>🏕️</span>
             <span>Передсезонний збір ${getSeasonLabel()}</span>
           </h3>
-          <p class="text-xs text-slate-400">Оберіть фокус підготовки збірної перед стартом сезону (безкоштовно, 1 раз за сезон)</p>
+          <p class="text-xs text-slate-400">${state.campCompleted ? 'Фокус підготовки вже обрано на цей сезон.' : 'Оберіть фокус підготовки збірної перед стартом сезону (безкоштовно, 1 раз за сезон)'}</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        ${state.campCompleted ? '' : `<div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button data-camp="ski" class="camp-btn p-3 rounded-xl bg-slate-950/90 border border-sky-500/30 hover:border-sky-400 text-left transition">
             <div class="text-xs font-extrabold text-sky-300">⛷️ Лижна база</div>
             <div class="text-[11px] text-slate-300 mt-0.5">+2 Хід, +1 Витривалість</div>
@@ -4216,6 +5325,14 @@
             <div class="text-xs font-extrabold text-amber-300">🔋 Тонус і психологія</div>
             <div class="text-[11px] text-slate-300 mt-0.5">+2 Стійкість, +2 Форма</div>
           </button>
+        </div>`}
+        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[11px] text-slate-300">
+            <span class="font-bold text-emerald-300">Контрольні старти:</span> спринт, персьют, індивідуальна (основа + академія).
+          </div>
+          <button type="button" id="openPreseasonFromCampBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            ${state.preseasonCamp && state.preseasonCamp.season === getSeasonLabel() ? '📊 Результати стартів' : '🏁 Провести контрольні старти'}
+          </button>
         </div>
       `;
     }
@@ -4225,14 +5342,14 @@
       if (!box) return;
       const resList = state.reserveAthletes || [];
       const userMembers = state.athletes.filter(a => a.nation === state.userNation);
-      const canScout = resList.length < 4 && state.budget >= 35000;
-      const canPromote = userMembers.length < 8;
+      const canScout = resList.length < MAX_RESERVE_ACADEMY && state.budget >= 35000;
+      const canPromote = userMembers.length < MAX_MAIN_SQUAD;
       box.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-extrabold text-white flex items-center gap-2">
               <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-400"></i>
-              <span>Кубок IBU — Резерв юніорів (${resList.length}/4)</span>
+              <span>Академія / Кубок IBU (${resList.length}/${MAX_RESERVE_ACADEMY})</span>
             </h3>
             <p class="text-xs text-slate-400">Юніори ростуть щосезону, прогресують у Кубку IBU та тренуються за очки тренувань.</p>
           </div>
@@ -4254,12 +5371,15 @@
               ];
               return `
               <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">${NATIONS[state.userNation].flag} ${r.name} <span class="text-emerald-300">(${getOvr(r)})</span></div>
-                    <div class="text-[10px] text-slate-400">Вік ${r.age} • Пот ${r.pot} • IBU ${r.ibuPoints || 0} оч. • Трен. ${trainsUsed}/5</div>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-white truncate">${NATIONS[state.userNation].flag} ${r.name}</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">Вік ${r.age} • Пот ${r.pot} • IBU ${r.ibuPoints || 0} оч. • Трен. ${trainsUsed}/5</div>
+                    </div>
+                    <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-black tabular-nums">${getOvr(r)}</span>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
+                  <div class="flex items-center justify-end gap-1.5">
                     ${canPromote
                       ? `<button data-promote-ath="${r.id}" class="promote-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white transition">↑ В основу</button>`
                       : `<button data-swap-reserve="${r.id}" class="swap-reserve-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">⇄ Обмін</button>`
@@ -4416,7 +5536,7 @@
         const fee = getTransferFee(a);
         const ovr = getOvr(a);
         const onCd = (a.transferCooldown || 0) > 0;
-        const canBuy = state.budget >= fee && !onCd && userTeamCount < 8;
+        const canBuy = state.budget >= fee && !onCd && userTeamCount < MAX_MAIN_SQUAD;
         const starTag = ovr >= 89 ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">⭐ Топ</span>' : '';
         return `
           <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
@@ -4428,7 +5548,7 @@
               class="buy-ath-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
                 canBuy ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
               }">
-              ${onCd ? 'Пауза' : userTeamCount >= 8 ? 'Склад 8/8' : `€${formatMoney(fee)}`}
+              ${onCd ? 'Пауза' : userTeamCount >= MAX_MAIN_SQUAD ? `Склад ${MAX_MAIN_SQUAD}/${MAX_MAIN_SQUAD}` : `€${formatMoney(fee)}`}
             </button>
           </div>
         `;
@@ -4722,6 +5842,7 @@
         state.menAthletes = createInitialAthletes();
         state.womenAthletes = createInitialWomenAthletes();
         state.nationsPoints = {};
+        state.prevNationsRanks = { men: null, women: null };
         state.raceResults = {};
         state.lastSprintResults = null;
         state.pendingOffer = null;
@@ -4735,9 +5856,10 @@
         state.nextRaceSpeedBoost = 0;
         state.managerCareer = defaultManagerCareer();
         state.campCompleted = false;
+        state.preseasonCamp = null;
         state.stage6Medals = {};
-        state.reserveMen = [];
-        state.reserveWomen = [];
+        state.reserveMen = [0, 1, 2].map(i => createRegen(state.userNation, 100 + i * 17 + Math.floor(Math.random() * 50), 'men'));
+        state.reserveWomen = [0, 1, 2].map(i => createRegen(state.userNation, 200 + i * 17 + Math.floor(Math.random() * 50), 'women'));
         state.ibuCupMen = createInitialIbuCupPool('men');
         state.ibuCupWomen = createInitialIbuCupPool('women');
         state.ibuCupResults = {};
@@ -4760,6 +5882,23 @@
         renderTeamActionDot();
         showToast(`Кар’єру розпочато: ${NATIONS[state.userNation].flag} ${NATIONS[state.userNation].name} (${state.gender === 'women' ? 'Жінки' : 'Чоловіки'})!`, 'success');
       });
+
+      const switchTeamSubTab = (sub) => {
+        const target = sub === 'reserve' ? 'roster' : sub;
+        state.teamSubTab = target;
+        const map = { roster: 'teamSubRoster', quotas: 'teamSubQuotas', staff: 'teamSubStaff', market: 'teamSubMarket' };
+        document.querySelectorAll('.team-sub-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById(map[target] || 'teamSubRoster');
+        if (activePanel) activePanel.classList.remove('hidden');
+        document.querySelectorAll('.team-sub-btn').forEach(b => {
+          const isAct = b.dataset.teamsub === target;
+          b.className = `team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition ${isAct ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-white'}`;
+        });
+      };
+      document.querySelectorAll('.team-sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTeamSubTab(btn.dataset.teamsub));
+      });
+      switchTeamSubTab(state.teamSubTab || 'roster');
 
       document.getElementById('saveLoadBtn').addEventListener('click', openSaveLoadModal);
 
@@ -5048,16 +6187,54 @@
         showToast('Ви відхилили пропозицію і залишились у своїй збірній.', 'info');
       });
 
-      document.querySelectorAll('.st-view-btn').forEach(btn => {
+      const ST_GROUP_MAP = {
+        overall: 'wc', sprint: 'wc', pursuit: 'wc', individual: 'wc',
+        mass: 'wc', u23: 'wc', nations: 'wc', medals: 'wc',
+        ibucup: 'ibu',
+        records: 'stats', analytics: 'stats',
+        hof: 'career', career: 'career'
+      };
+      const ST_GROUP_DEFAULT = { wc: 'overall', ibu: 'ibucup', stats: 'records', career: 'hof' };
+      const syncStandingsNav = () => {
+        const curView = state.standingsView || 'overall';
+        const grp = ST_GROUP_MAP[curView] || 'wc';
+        document.querySelectorAll('.st-group-btn').forEach(b => {
+          const act = b.dataset.stgroup === grp;
+          b.className = `st-group-btn py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition whitespace-nowrap ${act ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-white'}`;
+        });
+        document.getElementById('stSubWc')?.classList.toggle('hidden', grp !== 'wc');
+        document.getElementById('stSubIbu')?.classList.toggle('hidden', grp !== 'ibu');
+        document.getElementById('stSubStats')?.classList.toggle('hidden', grp !== 'stats');
+        document.getElementById('stSubCareer')?.classList.toggle('hidden', grp !== 'career');
+        document.querySelectorAll('.ibu-disc-btn').forEach(b => {
+          const act = b.dataset.ibumode === (state.ibuViewMode || 'overall');
+          b.className = `ibu-disc-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${act ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:text-white'}`;
+        });
+        document.querySelectorAll('.st-view-btn').forEach(b => {
+          const act = b.dataset.stview === curView;
+          const isGrid = b.closest('#stSubStats, #stSubCareer');
+          const base = isGrid
+            ? 'st-view-btn py-1.5 px-2 rounded-lg text-[11px] font-bold transition'
+            : 'st-view-btn shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold transition';
+          b.className = `${base} ${act ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:text-white'}`;
+        });
+      };
+      document.querySelectorAll('.st-group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.standingsView = btn.dataset.stview;
-          document.querySelectorAll('.st-view-btn').forEach(b => {
-            const act = b.dataset.stview === state.standingsView;
-            b.className = `st-view-btn px-3 py-1.5 rounded-xl text-xs font-bold ${act ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:text-white'}`;
-          });
+          const grp = btn.dataset.stgroup;
+          state.standingsView = ST_GROUP_DEFAULT[grp] || 'overall';
+          syncStandingsNav();
           renderStandings();
         });
       });
+      document.querySelectorAll('.st-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.standingsView = btn.dataset.stview;
+          syncStandingsNav();
+          renderStandings();
+        });
+      });
+      syncStandingsNav();
 
       document.getElementById('calModeWcBtn').addEventListener('click', () => {
         state.calendarMode = 'wc';
@@ -5067,8 +6244,16 @@
         state.calendarMode = 'ibu';
         renderCalendar();
       });
+      document.querySelectorAll('.ibu-disc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ibuViewMode = btn.dataset.ibumode;
+          syncStandingsNav();
+          renderStandings();
+        });
+      });
       document.getElementById('ibuRaceSelect').addEventListener('change', (e) => {
         state.ibuViewMode = e.target.value;
+        syncStandingsNav();
         renderStandings();
       });
 
@@ -5113,6 +6298,11 @@
         const lapBtn = e.target.closest('.ana-lap-btn');
         if (lapBtn) {
           modalAnalysisLapIdx = Number(lapBtn.dataset.analap);
+          renderPostRaceModalBody();
+          return;
+        }
+        if (e.target.closest('#anaFilterUserBtn')) {
+          modalAnalysisOnlyUser = !modalAnalysisOnlyUser;
           renderPostRaceModalBody();
           return;
         }
@@ -5181,8 +6371,8 @@
             showToast('В основі має залишатися мінімум 4 атлети!', 'warn');
             return;
           }
-          if ((state.reserveAthletes || []).length >= 4) {
-            showToast('Резерв Кубка IBU заповнений (макс. 4)!', 'warn');
+          if ((state.reserveAthletes || []).length >= MAX_RESERVE_ACADEMY) {
+            showToast(`Академія Кубка IBU заповнена (макс. ${MAX_RESERVE_ACADEMY})!`, 'warn');
             return;
           }
           const idx = state.athletes.findIndex(a => a.id === athId);
@@ -5241,6 +6431,14 @@
         if (restBtn) {
           const ath = state.athletes.find(a => a.id === restBtn.dataset.restAth);
           if (ath) {
+            if (ath.rested) {
+              const q = getNationQuota(state.userNation).wc;
+              const activeCnt = state.athletes.filter(a => a.nation === state.userNation && !a.rested).length;
+              if (activeCnt >= q) {
+                showToast(`Квота КС вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
+                return;
+              }
+            }
             ath.rested = !ath.rested;
             saveState();
             renderTeamRoster();
@@ -5249,7 +6447,22 @@
         }
       });
 
+      const psBannerBtn = document.getElementById('openPreseasonBannerBtn');
+      if (psBannerBtn) psBannerBtn.addEventListener('click', () => openPreseasonCampModal('overall'));
+      const rosterQuickBar = document.getElementById('rosterQuickCampBar');
+      if (rosterQuickBar) {
+        rosterQuickBar.addEventListener('click', (e) => {
+          if (e.target.closest('#viewPreseasonBtn') || e.target.closest('#runPreseasonFromRosterBtn')) {
+            openPreseasonCampModal('overall');
+          }
+        });
+      }
+
       document.getElementById('trainingCampSection').addEventListener('click', (e) => {
+        if (e.target.closest('#openPreseasonFromCampBtn')) {
+          openPreseasonCampModal('overall');
+          return;
+        }
         const btn = e.target.closest('.camp-btn');
         if (!btn || state.campCompleted) return;
         const type = btn.dataset.camp;
@@ -5274,7 +6487,7 @@
       document.getElementById('reserveSection').addEventListener('click', (e) => {
         const scoutBtn = e.target.closest('#scoutJuniorBtn');
         if (scoutBtn && !scoutBtn.disabled) {
-          if (state.budget >= 35000 && state.reserveAthletes.length < 4) {
+          if (state.budget >= 35000 && state.reserveAthletes.length < MAX_RESERVE_ACADEMY) {
             state.budget -= 35000;
             const jr = createRegen(state.userNation, 80 + Math.floor(Math.random() * 900), state.gender);
             state.reserveAthletes.push(jr);
@@ -5349,7 +6562,7 @@
           const userMembers = state.athletes.filter(a => a.nation === state.userNation).sort((a, b) => getOvr(a) - getOvr(b));
           openModal(`Обмін: ${jr.name} (${getOvr(jr)}) → Основа`, `
             <div class="space-y-2 text-xs">
-              <p class="text-slate-400">Основа заповнена (8/8). Оберіть, кого відправити в резерв Кубка IBU:</p>
+              <p class="text-slate-400">Основа заповнена (${MAX_MAIN_SQUAD}/${MAX_MAIN_SQUAD}). Оберіть, кого відправити в академію Кубка IBU:</p>
               <div class="space-y-1.5 max-h-72 overflow-y-auto scrollbar-thin">
                 ${userMembers.map(m => `
                   <button type="button" data-confirm-swap="${m.id}" class="confirm-swap-btn w-full p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 flex items-center justify-between gap-2 text-left transition">
@@ -5391,8 +6604,8 @@
         if (promBtn && !promBtn.disabled) {
           const rId = promBtn.dataset.promoteAth;
           const userMembers = state.athletes.filter(a => a.nation === state.userNation);
-          if (userMembers.length >= 8) {
-            showToast('В основі вже максимум 8 атлетів!', 'warn');
+          if (userMembers.length >= MAX_MAIN_SQUAD) {
+            showToast(`В основі вже максимум ${MAX_MAIN_SQUAD} атлетів!`, 'warn');
             return;
           }
           const idx = state.reserveAthletes.findIndex(r => r.id === rId);
@@ -5408,6 +6621,28 @@
         }
       });
 
+      const quotasEl = document.getElementById('quotasSection');
+      if (quotasEl) {
+        quotasEl.addEventListener('click', (e) => {
+          const qBtn = e.target.closest('.quota-rest-btn');
+          if (!qBtn) return;
+          const ath = state.athletes.find(a => a.id === qBtn.dataset.quotaRest);
+          if (!ath) return;
+          if (ath.rested) {
+            const q = getNationQuota(state.userNation).wc;
+            const activeCnt = state.athletes.filter(a => a.nation === state.userNation && !a.rested).length;
+            if (activeCnt >= q) {
+              showToast(`Квота КС вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
+              return;
+            }
+          }
+          ath.rested = !ath.rested;
+          saveState();
+          renderTeamRoster();
+          if (race.status === 'idle') initRaceForCurrentStage();
+        });
+      }
+
       document.getElementById('transferSearchInput').addEventListener('input', renderTransferMarket);
       document.getElementById('transferMarketGrid').addEventListener('click', (e) => {
         const btn = e.target.closest('.buy-ath-btn');
@@ -5416,8 +6651,8 @@
         const fee = Number(btn.dataset.buyFee);
         if (ath && state.budget >= fee) {
           const userCount = state.athletes.filter(a => a.nation === state.userNation).length;
-          if (userCount >= 8) {
-            showToast('В основі вже максимум 8 атлетів! Відправте когось у резерв.', 'warn');
+          if (userCount >= MAX_MAIN_SQUAD) {
+            showToast(`В основі вже максимум ${MAX_MAIN_SQUAD} атлетів! Відправте когось у резерв.`, 'warn');
             return;
           }
           const fromNation = ath.nation;
