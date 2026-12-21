@@ -59,6 +59,9 @@
     .ibu-rank-1 { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0f172a; }
     .ibu-rank-2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
     .ibu-rank-3 { background: linear-gradient(135deg, #fb923c, #c2410c); color: #ffffff; }
+    #appHeader {
+      padding-top: max(0.5rem, calc(env(safe-area-inset-top, 0px) + var(--tg-safe-area-top, 0px)));
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#03060d] text-slate-100 select-none">
@@ -128,8 +131,8 @@
             <i data-lucide="play" class="w-4 h-4"></i><span>Старт гонки</span>
           </button>
 
-          <button id="skipRaceBtn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-100 font-bold text-sm transition flex items-center gap-1.5">
-            <i data-lucide="fast-forward" class="w-4 h-4 text-sky-400"></i><span>Пропустити гонку</span>
+          <button id="skipRaceBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="fast-forward" class="w-4 h-4 text-sky-400"></i><span>Пропустити</span>
           </button>
 
           <button id="postRaceStatsBtn" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-1.5">
@@ -215,28 +218,28 @@
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-800/70">
-          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80">
-            <div class="flex items-center justify-between px-1 mb-0.5">
-              <span class="text-[9px] font-extrabold uppercase text-slate-400">❄️ Мазь</span>
-              <span id="waxRecBadge" class="text-[9px] font-extrabold text-emerald-400"></span>
+          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80 flex flex-col justify-between min-w-0">
+            <div class="flex items-center justify-between gap-1 px-0.5 mb-0.5">
+              <span class="text-[9px] font-extrabold uppercase text-slate-400 whitespace-nowrap">❄️ Мазь</span>
+              <span id="waxRecBadge" class="text-[9px] font-extrabold text-emerald-400 whitespace-nowrap truncate"></span>
             </div>
-            <select id="waxSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5">
-              <option value="cold" class="bg-slate-950">Холод (-10..-4°)</option>
-              <option value="universal" class="bg-slate-950">Універсал (-4..0°)</option>
-              <option value="wet" class="bg-slate-950">Волога (0..+3°)</option>
+            <select id="waxSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
+              <option value="cold" class="bg-slate-950">Холод</option>
+              <option value="universal" class="bg-slate-950">Універсал</option>
+              <option value="wet" class="bg-slate-950">Волога</option>
             </select>
           </div>
-          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80">
-            <div class="text-[9px] font-extrabold uppercase text-slate-400 px-1 mb-0.5">⚡ Темп</div>
-            <select id="initialPaceSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5">
+          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80 flex flex-col justify-between min-w-0">
+            <div class="text-[9px] font-extrabold uppercase text-slate-400 px-0.5 mb-0.5 whitespace-nowrap">⚡ Темп</div>
+            <select id="initialPaceSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
               <option value="conservative" class="bg-slate-950">Економ</option>
               <option value="balanced" selected class="bg-slate-950">Оптимум</option>
               <option value="aggressive" class="bg-slate-950">Спурт</option>
             </select>
           </div>
-          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80">
-            <div class="text-[9px] font-extrabold uppercase text-slate-400 px-1 mb-0.5">🎯 Рубіж</div>
-            <select id="shootingStrategySelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5">
+          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80 flex flex-col justify-between min-w-0">
+            <div class="text-[9px] font-extrabold uppercase text-slate-400 px-0.5 mb-0.5 whitespace-nowrap">🎯 Рубіж</div>
+            <select id="shootingStrategySelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
               <option value="careful" class="bg-slate-950">Обережно</option>
               <option value="balanced" selected class="bg-slate-950">Баланс</option>
               <option value="fast" class="bg-slate-950">Швидко</option>
@@ -3419,12 +3422,13 @@
       const recWax = cfg.tempC <= -4 ? 'cold' : cfg.tempC <= 0 ? 'universal' : 'wet';
       const waxNames = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' };
       const waxRecBadge = document.getElementById('waxRecBadge');
-      if (waxRecBadge) waxRecBadge.textContent = `✓ ${waxNames[recWax]}`;
+      if (waxRecBadge) waxRecBadge.textContent = `✓`;
+      if (waxRecBadge) waxRecBadge.title = `Рекомендовано: ${waxNames[recWax]}`;
       const waxSel = document.getElementById('waxSelect');
       if (waxSel) {
-        const labels = { cold: 'Холод (-10..-4°)', universal: 'Універсал (-4..0°)', wet: 'Волога (0..+3°)' };
+        const labels = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' };
         Array.from(waxSel.options).forEach(opt => {
-          opt.textContent = opt.value === recWax ? `${labels[opt.value]} ✓ рек.` : labels[opt.value];
+          opt.textContent = opt.value === recWax ? `${labels[opt.value]} ✓` : labels[opt.value];
         });
       }
 
@@ -5459,14 +5463,31 @@
     // =========================================================================
     window.onload = () => {
       if (window.Telegram?.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-        if (typeof window.Telegram.WebApp.disableVerticalSwipes === 'function') {
-          window.Telegram.WebApp.disableVerticalSwipes();
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        if (typeof tg.disableVerticalSwipes === 'function') {
+          tg.disableVerticalSwipes();
         }
-        if (window.Telegram.WebApp.platform && window.Telegram.WebApp.platform !== 'unknown') {
+        const applyTgSafeArea = () => {
           const hdr = document.getElementById('appHeader');
-          if (hdr) hdr.classList.add('pl-12');
+          const safeTop = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
+          document.documentElement.style.setProperty('--tg-safe-area-top', `${safeTop}px`);
+          if (hdr) {
+            if (safeTop > 0) {
+              hdr.style.paddingTop = `${safeTop + 6}px`;
+              hdr.classList.remove('pl-12');
+            } else {
+              hdr.style.paddingTop = '';
+            }
+          }
+        };
+        applyTgSafeArea();
+        if (typeof tg.onEvent === 'function') {
+          tg.onEvent('safeAreaChanged', applyTgSafeArea);
+          tg.onEvent('contentSafeAreaChanged', applyTgSafeArea);
+          tg.onEvent('fullscreenChanged', applyTgSafeArea);
+          tg.onEvent('viewportChanged', applyTgSafeArea);
         }
       }
       const hasSave = loadState();
