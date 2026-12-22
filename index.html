@@ -2689,7 +2689,7 @@
     function initRelayParticipants(cfg) {
       const isMixed = cfg && cfg.discipline === 'mixed_relay';
       const isSingleMixed = cfg && cfg.discipline === 'single_mixed';
-      const relayNations = ['NOR', 'FRA', 'SWE', 'GER', 'ITA', 'UKR', 'CZE', 'SUI', 'FIN', 'USA', 'AUT', 'SLO', 'POL', 'EST'];
+      const relayNations = Object.keys(NATIONS);
       race.participants = relayNations
         .filter(nCode => {
           if (isSingleMixed) {
@@ -2901,11 +2901,31 @@
           else continue;
         }
 
+        const recordAfterBoutCp = () => {
+          if (isRelayDiscipline(cfg.discipline)) return;
+          const isPur = cfg.discipline === 'pursuit';
+          const lbl = `Після стр. ${p.boutsDone}`;
+          if (!p.lapSkiTimes.some(x => x.label === lbl)) {
+            p.lapSkiTimes.push({
+              label: lbl,
+              athId: p.id,
+              athName: p.name,
+              skiSec: 0,
+              totalSec: (isPur ? p.startDelay : 0) + p.timeSec + p.penaltySec,
+              boutsStr: p.boutHistory.length ? p.boutHistory.map(b => b.misses).join('+') : '—',
+              misses: p.boutHistory.reduce((s, b) => s + (b.misses || 0), 0)
+            });
+          }
+        };
+
         if (p.inRange) {
           p.timeSec += simDt;
           p.rangeTimeSec += simDt;
           p.rangeTimer -= simDt;
-          if (p.rangeTimer <= 0) resolveAutoBout(p, cfg);
+          if (p.rangeTimer <= 0) {
+            resolveAutoBout(p, cfg);
+            if (p.penaltyLoopsLeft === 0) recordAfterBoutCp();
+          }
           continue;
         }
 
@@ -2915,6 +2935,7 @@
           if (p.rangeTimer <= 0) {
             p.penaltyLoopsLeft--;
             if (p.penaltyLoopsLeft > 0) p.rangeTimer = 22;
+            else recordAfterBoutCp();
           }
           continue;
         }
@@ -2992,7 +3013,17 @@
             if (!isRelayLike) {
               const lapSki = p.skiTimeSec - p.lastLapSkiMark;
               p.lastLapSkiMark = p.skiTimeSec;
-              p.lapSkiTimes.push({ label: `Коло ${p.lapSkiTimes.length + 1}`, athName: p.name, skiSec: lapSki });
+              if (p.boutsDone === 0) {
+                p.lapSkiTimes.push({
+                  label: 'До стр. 1',
+                  athId: p.id,
+                  athName: p.name,
+                  skiSec: lapSki,
+                  totalSec: (isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec,
+                  boutsStr: '—',
+                  misses: 0
+                });
+              }
             }
             p.inRange = true;
             let stratTime = 0;
@@ -3039,16 +3070,18 @@
           p.skiTimeSec = Math.max(0, p.skiTimeSec - overT);
           const finalLapSki = p.skiTimeSec - p.lastLapSkiMark;
           p.lastLapSkiMark = p.skiTimeSec;
-          const finalLegBouts = isRelayLike ? p.boutHistory.slice(p.currentLeg * 2, p.currentLeg * 2 + 2) : null;
-          p.lapSkiTimes.push({
-            label: isRelayLike ? `Етап ${p.currentLeg + 1}` : `Коло ${p.lapSkiTimes.length + 1}`,
-            athId: isRelayLike ? p.athlete.id : p.id,
-            athName: isRelayLike ? p.athlete.name : p.name,
-            skiSec: finalLapSki,
-            totalSec: isRelayLike ? ((isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec) : null,
-            boutsStr: isRelayLike ? finalLegBouts.map(b => b.misses).join('+') : null,
-            misses: isRelayLike ? finalLegBouts.reduce((s, b) => s + (b.misses || 0), 0) : null
-          });
+          if (isRelayLike) {
+            const finalLegBouts = p.boutHistory.slice(p.currentLeg * 2, p.currentLeg * 2 + 2);
+            p.lapSkiTimes.push({
+              label: `Етап ${p.currentLeg + 1}`,
+              athId: p.athlete.id,
+              athName: p.athlete.name,
+              skiSec: finalLapSki,
+              totalSec: (isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec,
+              boutsStr: finalLegBouts.map(b => b.misses).join('+'),
+              misses: finalLegBouts.reduce((s, b) => s + (b.misses || 0), 0)
+            });
+          }
           p.finished = true;
           p.finishTime = (isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec;
           p.splits['finish'] = p.finishTime;
@@ -3275,7 +3308,73 @@
       return null;
     }
 
-    function openAthleteProfileModal(ath) {
+    function getAthleteSeasonResults(ath) {
+      const out = [];
+      if (!ath || !Array.isArray(RACES_CALENDAR)) return out;
+      const wcRes = state.raceResults || {};
+      const ibuRes = state.ibuCupResults || {};
+      RACES_CALENDAR.forEach(cfg => {
+        const res = wcRes[cfg.id];
+        if (Array.isArray(res)) {
+          if (isRelayDiscipline(cfg.discipline)) {
+            for (const row of res) {
+              const laps = Array.isArray(row.lapSkiTimes) ? row.lapSkiTimes : [];
+              const matched = laps
+                .map((lp, li) => ({ lp, legNum: li + 1 }))
+                .filter(x => x.lp && x.lp.athId === ath.id);
+              if (matched.length) {
+                const shootStr = matched.map(x => x.lp.boutsStr || (x.lp.misses ?? '')).filter(Boolean).join(' / ');
+                const missesSum = matched.reduce((s, x) => s + (Number(x.lp.misses) || 0), 0);
+                out.push({
+                  cfg,
+                  series: cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС',
+                  isRelay: true,
+                  legLabel: matched.length > 1 ? `Ет. ${matched.map(x => x.legNum).join(',')}` : `Етап ${matched[0].legNum}`,
+                  pos: row.pos,
+                  shooting: shootStr || '—',
+                  misses: missesSum,
+                  pts: null
+                });
+                break;
+              }
+            }
+          } else {
+            const row = res.find(r => r && r.id === ath.id);
+            if (row) {
+              out.push({
+                cfg,
+                series: cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС',
+                isRelay: false,
+                legLabel: '',
+                pos: row.pos,
+                shooting: row.boutsStr || String(row.misses ?? 0),
+                misses: Number(row.misses) || 0,
+                pts: row.pts || 0
+              });
+            }
+          }
+        }
+        const iRes = ibuRes[cfg.id];
+        if (Array.isArray(iRes) && !isRelayDiscipline(cfg.discipline)) {
+          const iRow = iRes.find(r => r && !r.isRelay && r.id === ath.id);
+          if (iRow) {
+            out.push({
+              cfg,
+              series: 'IBU',
+              isRelay: false,
+              legLabel: '',
+              pos: iRow.rank,
+              shooting: String(iRow.misses ?? 0),
+              misses: Number(iRow.misses) || 0,
+              pts: (iRow.rank <= 40 ? (IBU_POINTS_40[iRow.rank - 1] || 0) : 0)
+            });
+          }
+        }
+      });
+      return out;
+    }
+
+    function openAthleteProfileModal(ath, activeTab = 'overview') {
       if (!ath) return;
       ensureSeasonBase(ath);
       const nation = NATIONS[ath.nation] || { flag: '🏁', name: ath.nation };
@@ -3319,45 +3418,29 @@
       const fatColor = fatigue >= 65 ? 'text-rose-300' : fatigue >= 35 ? 'text-amber-300' : 'text-emerald-300';
       const fatBar = fatigue >= 65 ? 'bg-rose-500' : fatigue >= 35 ? 'bg-amber-400' : 'bg-emerald-400';
 
-      openModal('Картка біатлоніста', `
-        <div class="space-y-3 text-xs">
-          <div class="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br ${ovrTheme.card} border shadow-lg">
-            <div class="flex items-center gap-3">
-              <div class="relative shrink-0">
-                <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl overflow-hidden border-2 ${ovrTheme.ring} bg-slate-950/90 flex items-center justify-center shadow-md">
-                  ${photo
-                    ? `<img src="${photo}" alt="${ath.name}" class="w-full h-full object-cover object-top" />`
-                    : buildBiathletePortraitSvg(ath)
-                  }
-                </div>
-                <label title="Додати фото спортсмена" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 border border-slate-600 hover:border-sky-400 flex items-center justify-center text-[11px] cursor-pointer shadow transition">
-                  📷
-                  <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
-                </label>
-                ${photo ? `<button type="button" id="profilePhotoRemoveBtn" title="Прибрати фото" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">×</button>` : ''}
-              </div>
+      const seasonResults = getAthleteSeasonResults(ath);
+      const indResults = seasonResults.filter(r => !r.isRelay);
+      const podiumCount = indResults.filter(r => r.pos <= 3).length;
+      const top10Count = indResults.filter(r => r.pos <= 10).length;
+      const bestPos = indResults.length ? Math.min(...indResults.map(r => r.pos)) : (seasonResults.length ? Math.min(...seasonResults.map(r => r.pos)) : null);
 
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-sm font-black text-white leading-tight truncate">${ath.name}</span>
-                </div>
-                <div class="text-[11px] text-slate-300 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                  <span>${nation.flag} ${nation.name}</span>
-                  <span class="text-slate-500">•</span>
-                  <span>${ath.age} р.</span>
-                  ${ath.u23 ? '<span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] font-extrabold">U23</span>' : ''}
-                  ${ath.isRegen ? '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-extrabold">РЕГЕН</span>' : ''}
-                </div>
-                <div class="text-[10px] text-slate-400 mt-1">Потенціал: <strong class="text-emerald-300">${ath.pot}</strong></div>
-              </div>
+      const posBadgeCls = (pos) => {
+        if (pos === 1) return 'bg-amber-400 text-slate-950';
+        if (pos === 2) return 'bg-slate-200 text-slate-950';
+        if (pos === 3) return 'bg-orange-400 text-slate-950';
+        if (pos <= 10) return 'bg-sky-500/25 text-sky-200 border border-sky-400/40';
+        if (pos <= 40) return 'bg-slate-800 text-slate-200 border border-slate-700';
+        return 'bg-slate-900 text-slate-400 border border-slate-800';
+      };
 
-              <div class="shrink-0 text-center">
-                <div class="px-2.5 py-1.5 rounded-xl ${ovrTheme.badge} font-black text-lg leading-none shadow">${ovr}</div>
-                <div class="text-[9px] font-extrabold tracking-wider text-slate-300/90 mt-1 flex items-center justify-center">OVR${ovrDelta ? `<span class="ml-0.5 ${ovrDelta > 0 ? 'text-emerald-300' : 'text-rose-300'}">${ovrDelta > 0 ? '+' + ovrDelta : ovrDelta}</span>` : ''}</div>
-              </div>
-            </div>
-          </div>
+      const seriesBadgeCls = (s) => {
+        if (s === 'ОІ') return 'bg-amber-500/20 text-amber-200 border-amber-400/40';
+        if (s === 'ЧС') return 'bg-amber-500/15 text-amber-300 border-amber-400/30';
+        if (s === 'IBU') return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35';
+        return 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+      };
 
+      const overviewHtml = `
           <div class="grid grid-cols-4 gap-1.5 text-center">
             <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
               <div class="text-[10px] text-slate-400 font-semibold truncate">Перемоги</div>
@@ -3413,8 +3496,112 @@
               : '<p class="text-[11px] text-slate-500">Поки що без визначних подій у кар’єрі.</p>'
             }
           </div>
+      `;
+
+      const resultsHtml = `
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Старти</div>
+              <div class="text-sm font-black text-white mt-0.5 tabular-nums">${seasonResults.length}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Топ-3</div>
+              <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${podiumCount}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Топ-10</div>
+              <div class="text-sm font-black text-sky-300 mt-0.5 tabular-nums">${top10Count}</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-900/95 border border-slate-800">
+              <div class="text-[10px] text-slate-400 font-semibold truncate">Найкр.</div>
+              <div class="text-sm font-black text-emerald-300 mt-0.5 tabular-nums">${bestPos !== null ? '#' + bestPos : '—'}</div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h4 class="text-xs font-extrabold text-sky-300">🏁 Усі гонки в сезоні</h4>
+              <span class="text-[10px] text-slate-500 font-semibold">${state.seasonLabel || ''}</span>
+            </div>
+            ${seasonResults.length
+              ? `<div class="space-y-1.5 max-h-[42vh] overflow-y-auto scrollbar-thin pr-0.5">
+                  ${seasonResults.slice().reverse().map(r => `
+                    <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-950/75 border border-slate-800/80">
+                      <div class="w-8 h-8 rounded-lg ${posBadgeCls(r.pos)} font-black text-xs flex items-center justify-center shrink-0 tabular-nums">${r.pos}</div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-[11px] font-bold text-white truncate">${r.cfg.city}</span>
+                          <span class="px-1.5 py-0.2 rounded border text-[9px] font-extrabold shrink-0 ${seriesBadgeCls(r.series)}">${r.series}</span>
+                          ${r.legLabel ? `<span class="px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 text-[9px] font-bold shrink-0">${r.legLabel}</span>` : ''}
+                        </div>
+                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${r.cfg.disciplineName}</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="text-[11px] font-bold ${r.misses === 0 ? 'text-emerald-300' : 'text-amber-300'} tabular-nums">🎯 ${r.shooting}</div>
+                        <div class="text-[10px] text-slate-400 font-semibold tabular-nums">${r.isRelay ? 'команда' : (r.pts > 0 ? `+${r.pts} оч.` : '0 оч.')}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>`
+              : '<p class="text-[11px] text-slate-500 py-4 text-center">У цьому сезоні спортсмен ще не брав участі в гонках.</p>'
+            }
+          </div>
+      `;
+
+      openModal('Картка біатлоніста', `
+        <div class="space-y-3 text-xs">
+          <div class="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br ${ovrTheme.card} border shadow-lg">
+            <div class="flex items-center gap-3">
+              <div class="relative shrink-0">
+                <div id="profileAvatarWrap" class="w-16 h-16 rounded-2xl overflow-hidden border-2 ${ovrTheme.ring} bg-slate-950/90 flex items-center justify-center shadow-md">
+                  ${photo
+                    ? `<img src="${photo}" alt="${ath.name}" class="w-full h-full object-cover object-top" />`
+                    : buildBiathletePortraitSvg(ath)
+                  }
+                </div>
+                <label title="Додати фото спортсмена" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 border border-slate-600 hover:border-sky-400 flex items-center justify-center text-[11px] cursor-pointer shadow transition">
+                  📷
+                  <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                ${photo ? `<button type="button" id="profilePhotoRemoveBtn" title="Прибрати фото" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">×</button>` : ''}
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-black text-white leading-tight truncate">${ath.name}</span>
+                </div>
+                <div class="text-[11px] text-slate-300 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                  <span>${nation.flag} ${nation.name}</span>
+                  <span class="text-slate-500">•</span>
+                  <span>${ath.age} р.</span>
+                  ${ath.u23 ? '<span class="px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] font-extrabold">U23</span>' : ''}
+                  ${ath.isRegen ? '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-extrabold">РЕГЕН</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 mt-1">Потенціал: <strong class="text-emerald-300">${ath.pot}</strong></div>
+              </div>
+
+              <div class="shrink-0 text-center">
+                <div class="px-2.5 py-1.5 rounded-xl ${ovrTheme.badge} font-black text-lg leading-none shadow">${ovr}</div>
+                <div class="text-[9px] font-extrabold tracking-wider text-slate-300/90 mt-1 flex items-center justify-center">OVR${ovrDelta ? `<span class="ml-0.5 ${ovrDelta > 0 ? 'text-emerald-300' : 'text-rose-300'}">${ovrDelta > 0 ? '+' + ovrDelta : ovrDelta}</span>` : ''}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950/90 border border-slate-800">
+            <button type="button" data-profile-tab="overview" class="profile-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition ${activeTab === 'overview' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'}">📊 Профіль</button>
+            <button type="button" data-profile-tab="results" class="profile-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition ${activeTab === 'results' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'}">🏁 Результати (${seasonResults.length})</button>
+          </div>
+
+          ${activeTab === 'results' ? resultsHtml : overviewHtml}
         </div>
       `);
+
+      document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextTab = btn.dataset.profileTab || 'overview';
+          if (nextTab !== activeTab) openAthleteProfileModal(ath, nextTab);
+        });
+      });
 
       const fileInput = document.getElementById('profilePhotoInput');
       if (fileInput) {
@@ -3436,7 +3623,7 @@
               ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
               const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
               if (setAthletePhoto(ath.id, dataUrl)) {
-                openAthleteProfileModal(ath);
+                openAthleteProfileModal(ath, activeTab);
                 showToast(`Фото для ${ath.name} збережено!`, 'success');
               }
             };
@@ -3449,7 +3636,7 @@
       if (removeBtn) {
         removeBtn.addEventListener('click', () => {
           setAthletePhoto(ath.id, null);
-          openAthleteProfileModal(ath);
+          openAthleteProfileModal(ath, activeTab);
         });
       }
     }
@@ -4442,7 +4629,7 @@
       const getLapMetric = (row) => {
         const lp = row.lapSkiTimes?.[modalAnalysisLapIdx];
         if (!lp) return 99999;
-        return (isRelayModal && typeof lp.totalSec === 'number') ? lp.totalSec : (lp.skiSec ?? 99999);
+        return (typeof lp.totalSec === 'number') ? lp.totalSec : (lp.skiSec ?? 99999);
       };
       if (modalAnalysisTab === 'laps' && lapCount > 0) {
         rows.sort((a, b) => getLapMetric(a) - getLapMetric(b));
@@ -4529,7 +4716,7 @@
                 const lt = getLapMetric(r);
                 const safeLt = lt >= 99999 ? 0 : lt;
                 mainVal = formatTime(safeLt);
-                gapVal = rank === 1 ? (isRelayModal ? 'Лідер' : 'Найшвидший') : formatGap(safeLt - fastestLapSki);
+                gapVal = rank === 1 ? 'Лідер' : formatGap(safeLt - fastestLapSki);
               } else {
                 mainVal = formatTime(r.rangeTime);
                 gapVal = rank === 1 ? 'Найшвидший' : formatGap(r.rangeTime - fastestRange);
@@ -5881,14 +6068,14 @@
 
     function showIbuRaceModal(cfg, ibuRows) {
       const winTime = ibuRows[0]?.time || 0;
-      const dName = isRelayDiscipline(cfg.discipline) ? 'Спринт Кубка IBU' : `${cfg.disciplineName} (Кубок IBU)`;
+      const dName = `${cfg.disciplineName} (Кубок IBU)`;
       openModal(`🎓 Кубок IBU: ${cfg.city} — ${dName}`, `
         <div class="space-y-2 max-h-[65vh] overflow-y-auto scrollbar-thin">
           <table class="w-full text-left text-xs">
             <thead class="text-slate-400 border-b border-slate-800">
               <tr>
                 <th class="py-1.5 pr-2">#</th>
-                <th class="py-1.5">Спортсмен</th>
+                <th class="py-1.5">${isRelayDiscipline(cfg.discipline) ? 'Команда' : 'Спортсмен'}</th>
                 <th class="py-1.5 text-center">Пром.</th>
                 <th class="py-1.5 text-right">Час</th>
               </tr>
@@ -5921,7 +6108,7 @@
         const res = isIbu ? (state.ibuCupResults || {})[st.id] : state.raceResults[st.id];
         const isCurrent = idx === state.currentRaceIdx;
         const winner = res && res[0] ? `${NATIONS[res[0].nation]?.flag || ''} ${res[0].name} (${res[0].ovr})` : null;
-        const discText = isIbu && isRelayDiscipline(st.discipline) ? 'Спринт (Кубок IBU)' : st.disciplineName;
+        const discText = st.disciplineName;
         return `
           <div ${res ? `data-cal-race="${st.id}"` : ''} class="${res ? 'cal-race-card cursor-pointer hover:border-sky-500/80 active:scale-[0.99] transition' : ''} panel rounded-2xl p-4 space-y-2 border ${isCurrent ? 'border-sky-500/70 shadow-lg shadow-sky-500/15' : st.isWorldChamp && !isIbu ? 'border-amber-500/50 bg-amber-950/10' : 'border-slate-800'}">
             <div class="flex items-center justify-between text-xs">
