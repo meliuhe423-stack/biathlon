@@ -62,6 +62,10 @@
     #appHeader {
       padding-top: max(0.5rem, calc(env(safe-area-inset-top, 0px) + var(--tg-safe-area-top, 0px)));
     }
+    #modalOverlay, #startMenuOverlay, #setupOverlay {
+      padding-top: max(3.25rem, calc(env(safe-area-inset-top, 0px) + var(--tg-safe-area-top, 0px) + 2.75rem));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#03060d] text-slate-100 select-none">
@@ -133,6 +137,10 @@
 
           <button id="skipRaceBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="fast-forward" class="w-4 h-4 text-sky-400"></i><span>Пропустити</span>
+          </button>
+
+          <button type="button" id="openStartListBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-sky-200 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>📋 Старт-лист</span>
           </button>
 
           <button id="postRaceStatsBtn" class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition flex items-center gap-1.5">
@@ -211,7 +219,15 @@
       </div>
 
       <!-- Sleek Bento Tactics Dock -->
-      <div class="panel rounded-2xl p-3 space-y-2.5">
+      <div id="tacticsDock" class="panel rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 shrink-0">⚙️ Підготовка</span>
+            <span id="tacticsSummaryLine" class="hidden text-[10px] font-bold text-sky-300 truncate"></span>
+          </div>
+          <button type="button" id="tacticsToggleBtn" class="shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Згорнути</button>
+        </div>
+        <div id="tacticsDockBody" class="space-y-2.5">
         <div class="space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <label id="focusLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1">
@@ -258,6 +274,7 @@
             </select>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Main Race Grid -->
@@ -277,6 +294,7 @@
                 <span>Стартовий №: <strong id="hudBib" class="text-sky-300">—</strong></span>
                 <span>Пульс: <strong id="hudHr" class="text-rose-400">74</strong></span>
                 <span>Штраф: <strong id="hudMisses" class="text-amber-400">0</strong></span>
+                <span id="hudTargets" class="inline-flex items-center gap-0.5 ml-0.5" title="Останній рубіж"></span>
               </div>
             </div>
 
@@ -310,20 +328,26 @@
 
         <!-- Right 5 cols: Live Protocol -->
         <div class="panel rounded-2xl p-3.5 flex flex-col h-[390px]">
-          <div class="flex items-center justify-between pb-2.5 border-b border-slate-800 gap-2">
-            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
-              <i data-lucide="list-ordered" class="w-4 h-4 text-sky-400"></i>
-              <span>Протокол гонки</span>
+          <div class="flex flex-wrap items-center justify-between pb-2 border-b border-slate-800 gap-1.5">
+            <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="list-ordered" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <span>Протокол</span>
             </h3>
-            <div class="flex items-center gap-1.5">
-              <button id="lbModeToggleBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">⏱️ Заг. час</button>
-              <span id="finishedCount" class="text-xs font-semibold text-slate-400">0 / 101 фініш</span>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="lbOnlyUserBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap">Наші</button>
+              <button id="lbModeToggleBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition whitespace-nowrap">⏱️ Заг. час</button>
+              <span id="finishedCount" class="text-[10px] font-semibold text-slate-400 whitespace-nowrap tabular-nums">0/101</span>
             </div>
           </div>
 
           <div id="checkpointTabs" class="flex items-center gap-1 overflow-x-auto scrollbar-thin py-2 border-b border-slate-800/70"></div>
 
           <div id="liveLeaderboard" class="flex-1 overflow-y-auto scrollbar-thin divide-y divide-slate-800/60 mt-1 pr-1"></div>
+
+          <div id="lbFooterActions" class="hidden pt-2 mt-2 border-t border-slate-800 flex items-center gap-2">
+            <button type="button" id="lbQuickAnalysisBtn" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition">📊 Аналіз</button>
+            <button type="button" id="lbQuickNextBtn" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-extrabold transition">➡️ Далі</button>
+          </div>
         </div>
       </div>
     </section>
@@ -333,7 +357,9 @@
       <div class="panel rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-black text-white leading-tight">Рейтинги</h2>
-          <details class="group relative">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="stOnlyUserBtn" class="hidden shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 whitespace-nowrap">Наші</button>
+            <details class="group relative">
             <summary class="list-none cursor-pointer text-[11px] font-bold text-slate-400 hover:text-slate-200 px-2 py-1 rounded-lg bg-slate-950/70 border border-slate-800 select-none">ℹ️ Позначення</summary>
             <div class="absolute right-0 top-8 z-30 w-60 p-2.5 rounded-xl bg-slate-950 border border-slate-700 shadow-xl text-[10px] text-slate-300 space-y-1">
               <div>🟡 Жовта майка • 🔴 Лідер дисципліни • 🔵 U23</div>
@@ -341,6 +367,7 @@
               <div><strong class="text-amber-300">ОІ</strong> — Олімпіада • <strong class="text-white">Е1–Е4</strong> — естафета</div>
             </div>
           </details>
+          </div>
         </div>
 
         <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
@@ -387,6 +414,8 @@
         <select id="ibuRaceSelect" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-emerald-500 max-w-full"></select>
       </div>
 
+      <div id="standingsTop3" class="hidden grid grid-cols-3 gap-2"></div>
+
       <div id="standingsTableWrap" class="panel rounded-2xl overflow-hidden">
         <div class="overflow-x-auto max-h-[65vh] overflow-y-auto scrollbar-thin">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -421,12 +450,19 @@
 
       <div id="teamSubRoster" class="team-sub-panel space-y-3">
         <div id="rosterQuickCampBar" class="panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2"></div>
-        <div class="flex items-center justify-between px-1">
-          <h3 id="mainSquadHeader" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Основний склад</h3>
-          <span id="mainSquadCounter" class="text-[11px] font-bold text-slate-400"></span>
+        <div id="rosterReadinessBar" class="flex flex-wrap items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] font-bold text-slate-300"></div>
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950/90 border border-slate-800">
+          <button type="button" data-rostertab="main" class="roster-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition bg-sky-600 text-white">🏃 Основний склад</button>
+          <button type="button" data-rostertab="academy" class="roster-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white">🎓 Академія / Резерв</button>
         </div>
-        <div id="teamRosterGrid" class="grid grid-cols-1 gap-3"></div>
-        <div id="reserveSection" class="panel rounded-2xl p-4 space-y-3"></div>
+        <div id="mainSquadWrap" class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 id="mainSquadHeader" class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Основний склад</h3>
+            <span id="mainSquadCounter" class="text-[11px] font-bold text-slate-400"></span>
+          </div>
+          <div id="teamRosterGrid" class="grid grid-cols-1 gap-3"></div>
+        </div>
+        <div id="reserveSection" class="hidden panel rounded-2xl p-4 space-y-3"></div>
       </div>
 
       <div id="teamSubQuotas" class="team-sub-panel hidden space-y-3">
@@ -439,7 +475,8 @@
         <div id="equipmentSection" class="panel rounded-2xl p-4 space-y-3"></div>
         <div class="panel rounded-2xl p-3.5 space-y-2.5">
           <h3 class="text-sm font-extrabold text-white">Тренерський штаб</h3>
-          <div id="staffGrid" class="grid grid-cols-2 gap-2"></div>
+          <div id="staffBonusSummary" class="flex flex-wrap gap-1.5"></div>
+          <div id="staffGrid" class="grid grid-cols-1 gap-2"></div>
         </div>
       </div>
 
@@ -454,6 +491,12 @@
               <p class="text-xs text-slate-400">Переманюйте зірок або молодих регенів (16–20 р.) з інших збірних</p>
             </div>
             <input id="transferSearchInput" type="text" placeholder="Пошук за ім'ям або країною..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500 w-full" />
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
+            <button type="button" data-mkt-sort="ovr" class="mkt-sort-btn shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border bg-sky-600 border-sky-500 text-white transition">OVR ↓</button>
+            <button type="button" data-mkt-sort="pot" class="mkt-sort-btn shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border bg-slate-800 border-slate-700 text-slate-300 hover:text-white transition">Пот. ↓</button>
+            <button type="button" data-mkt-sort="price" class="mkt-sort-btn shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border bg-slate-800 border-slate-700 text-slate-300 hover:text-white transition">Дешевші ↑</button>
+            <button type="button" id="mktU23ToggleBtn" class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border bg-slate-800 border-slate-700 text-slate-300 hover:text-white transition">U23</button>
           </div>
           <div id="transferMarketGrid" class="grid grid-cols-1 gap-2 max-h-[60vh] overflow-y-auto scrollbar-thin pr-1"></div>
         </div>
@@ -1335,14 +1378,14 @@
 
     const SKI_BRANDS = [
       { id: 'base_ski', name: 'Стандартні лижі', cost: 0, desc: 'Базовий комплект без бонусів' },
-      { id: 'fischer', name: 'Fischer Speedmax', cost: 45000, desc: '+1.2% до ходу в мороз (≤ -3°C)' },
-      { id: 'rossignol', name: 'Rossignol X-Ium', cost: 45000, desc: '+1.3% до ходу на теплому снігу (≥ -2°C)' },
-      { id: 'salomon', name: 'Salomon S/Lab', cost: 40000, desc: '+0.8% до ходу за будь-якої погоди' }
+      { id: 'fischer', name: 'Fischer Speedmax', cost: 45000, desc: '+0.4% до ходу в мороз (≤ -3°C)' },
+      { id: 'rossignol', name: 'Rossignol X-Ium', cost: 45000, desc: '+0.45% до ходу на теплому снігу (≥ -2°C)' },
+      { id: 'salomon', name: 'Salomon S/Lab', cost: 40000, desc: '+0.3% до ходу за будь-якої погоди' }
     ];
 
     const RIFLE_BRANDS = [
       { id: 'base_rifle', name: 'Базова гвинтівка', cost: 0, desc: 'Стандартна механіка' },
-      { id: 'anschutz', name: 'Anschütz Fortner', cost: 40000, desc: '+1.5% влучність і -0.5с на рубежі' },
+      { id: 'anschutz', name: 'Anschütz Fortner', cost: 40000, desc: '+0.6% влучність і -0.5с на рубежі' },
       { id: 'steyr', name: 'Steyr Biathlon', cost: 35000, desc: '-25% штрафу від вітру на стрільбі' }
     ];
 
@@ -2275,6 +2318,19 @@
       const ranks = ensurePrevNationsRanks(state.gender);
       const uq = getNationQuota(state.userNation);
       const userMembers = state.athletes.filter(a => a.nation === state.userNation).sort((a, b) => getOvr(b) - getOvr(a));
+      const rbEl = document.getElementById('rosterReadinessBar');
+      if (rbEl) {
+        const avgFat = userMembers.length ? Math.round(userMembers.reduce((s, a) => s + (a.fatigue || 0), 0) / userMembers.length) : 0;
+        const tiredCnt = userMembers.filter(a => (a.fatigue || 0) >= 65).length;
+        const resCnt = (state.reserveAthletes || []).length;
+        const fatTone = avgFat >= 65 ? 'text-rose-300' : avgFat >= 45 ? 'text-amber-300' : 'text-emerald-300';
+        rbEl.innerHTML = `
+          <span>Сер. втома: <strong class="${fatTone}">${avgFat}%</strong></span>
+          <span>Основа: <strong class="text-white">${userMembers.length}/${MAX_MAIN_SQUAD}</strong></span>
+          <span>Резерв: <strong class="text-emerald-300">${resCnt}</strong></span>
+          ${tiredCnt > 0 ? `<span class="text-rose-300">⚠️ ${tiredCnt}</span>` : ''}
+        `;
+      }
       const activeCount = userMembers.filter(a => !a.rested).length;
       const nextTierMsg = uq.rank <= 5
         ? 'Максимальна квота IBU!'
@@ -2318,24 +2374,32 @@
 
         <div class="panel rounded-2xl p-3.5 space-y-2.5">
           <div class="space-y-1">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Старт на гонку (квота КС)</h4>
-              <span class="text-[11px] font-bold ${activeCount === uq.wc ? 'text-emerald-300' : activeCount > uq.wc ? 'text-rose-400' : 'text-amber-300'}">${activeCount}/${uq.wc} на старт</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="quotaAutoBestBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition whitespace-nowrap">⚡ Найсвіжіші</button>
+                <span class="text-[11px] font-bold ${activeCount === uq.wc ? 'text-emerald-300' : activeCount > uq.wc ? 'text-rose-400' : 'text-amber-300'}">${activeCount}/${uq.wc}</span>
+              </div>
             </div>
-            <p class="text-[10px] text-slate-400">В основі зараз ${userMembers.length}/${MAX_MAIN_SQUAD} спортсменів — але на саму гонку можна заявити максимум <strong class="text-white">${uq.wc}</strong>.</p>
+            <p class="text-[10px] text-slate-400">В основі ${userMembers.length}/${MAX_MAIN_SQUAD} — на гонку максимум <strong class="text-white">${uq.wc}</strong>. Тап на ім’я — профіль.</p>
           </div>
           <div class="divide-y divide-slate-800/70">
-            ${userMembers.map(a => `
+            ${userMembers.map(a => {
+              const fat = Math.round(a.fatigue || 0);
+              const fatWarn = fat >= 65;
+              const fatCls = fatWarn ? 'text-rose-300 font-bold' : fat >= 45 ? 'text-amber-300' : 'text-slate-400';
+              return `
               <div class="py-2 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">${a.name} <span class="text-sky-300">(${getOvr(a)})</span></div>
-                  <div class="text-[10px] text-slate-400">Втома ${Math.round(a.fatigue)}% • ${a.form > 0 ? '🔥 Пік' : a.form < 0 ? '🥶 Спад' : '😐 Норма'}</div>
+                <div data-ath-id="${a.id}" class="min-w-0 flex-1 cursor-pointer group">
+                  <div class="text-xs font-bold text-white group-hover:text-sky-300 transition truncate">${a.name} <span class="text-sky-300">(${getOvr(a)})</span>${fatWarn ? ' <span class="text-[10px]" title="Висока втома">⚠️</span>' : ''}</div>
+                  <div class="text-[10px] ${fatCls}">Втома ${fat}% • ${a.form > 0 ? '🔥 Пік' : a.form < 0 ? '🥶 Спад' : '😐 Норма'}</div>
                 </div>
                 <button type="button" data-quota-rest="${a.id}" class="quota-rest-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                   a.rested ? 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white' : 'bg-emerald-600/90 border-emerald-500 text-white'
                 }">${a.rested ? 'Запас' : 'У старті'}</button>
               </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
 
@@ -2553,6 +2617,8 @@
         state.formRolledKey = formKey;
       }
 
+      if (typeof setTacticsCollapsed === 'function') setTacticsCollapsed(alreadyDone);
+      if (typeof updateLbFooterActions === 'function') updateLbFooterActions();
       if (isRelayDiscipline(cfg.discipline)) initRelayParticipants(cfg);
       else initIndividualParticipants(cfg);
 
@@ -2636,7 +2702,63 @@
         state.lastSprintResults.slice(0, 60).forEach((r, i) => orderMap.set(r.id, i));
         pool = pool.filter(a => orderMap.has(a.id)).sort((a, b) => orderMap.get(a.id) - orderMap.get(b.id));
       } else {
-        pool = pool.sort((a, b) => a.points - b.points);
+        // Official IBU Start Group System (Sprint & Individual)
+        const shuffleArr = (arr) => {
+          const copy = [...arr];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        };
+        const rankedByWc = [...pool].sort((a, b) => (b.points || 0) - (a.points || 0) || getOvr(b) - getOvr(a));
+        const redGroup = shuffleArr(rankedByWc.slice(0, 15));
+        const blueGroup = shuffleArr(rankedByWc.slice(15, 30));
+        const nonDesignatedRaw = rankedByWc.slice(30);
+
+        const g1 = [];
+        const g2 = [];
+        const g3 = [];
+        const nationInG1 = new Set();
+        let gToggle = 0;
+        nonDesignatedRaw.forEach(a => {
+          if (!nationInG1.has(a.nation)) {
+            nationInG1.add(a.nation);
+            g1.push(a);
+          } else {
+            if (gToggle % 2 === 0) g2.push(a);
+            else g3.push(a);
+            gToggle++;
+          }
+        });
+        const nonDesignated = [...shuffleArr(g1), ...shuffleArr(g2), ...shuffleArr(g3)];
+
+        const redIds = new Set(redGroup.map(a => a.id));
+        const blueIds = new Set(blueGroup.map(a => a.id));
+
+        const ordered = [];
+        let ndIdx = 0;
+        // Bibs 1-15: first 15 non-designated athletes
+        while (ordered.length < 15 && ndIdx < nonDesignated.length) {
+          ordered.push(nonDesignated[ndIdx++]);
+        }
+        // Blue Group (bibs 16-44): alternate Blue and non-designated
+        for (let i = 0; i < blueGroup.length; i++) {
+          ordered.push(blueGroup[i]);
+          if (ndIdx < nonDesignated.length) ordered.push(nonDesignated[ndIdx++]);
+        }
+        // Red Group (bibs 46-74): alternate Red and non-designated
+        for (let i = 0; i < redGroup.length; i++) {
+          ordered.push(redGroup[i]);
+          if (ndIdx < nonDesignated.length) ordered.push(nonDesignated[ndIdx++]);
+        }
+        // Remaining tail (bibs 75+)
+        while (ndIdx < nonDesignated.length) {
+          ordered.push(nonDesignated[ndIdx++]);
+        }
+        pool = ordered;
+        pool._redIds = redIds;
+        pool._blueIds = blueIds;
       }
 
       race.participants = pool.map((ath, idx) => {
@@ -2653,6 +2775,7 @@
         return {
           isRelay: false,
           bib: idx + 1,
+          startGroup: pool._redIds?.has(ath.id) ? 'red' : (pool._blueIds?.has(ath.id) ? 'blue' : 'normal'),
           id: ath.id,
           name: ath.name,
           nation: ath.nation,
@@ -2818,6 +2941,7 @@
         race.lastUiSyncTime = 0;
         AudioEngine.startGun();
         race.commentary = 'Постріл стартового пістолета! Гонка розпочалася!';
+        if (typeof setTacticsCollapsed === 'function') setTacticsCollapsed(true);
         updateStartPauseBtn();
         race.animFrameId = requestAnimationFrame(raceLoop);
       } else if (race.status === 'running') {
@@ -4648,49 +4772,47 @@
       const html = `
         <div class="space-y-3">
           ${(modalEarnedBudget > 0 || modalEarnedTp > 0) ? `
-            <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex flex-wrap justify-between gap-2">
-              <span>💰 Призові збірної: +€${formatMoney(modalEarnedBudget)}</span>
-              <span>🏋️ Очки підготовки: +${modalEarnedTp}</span>
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold flex items-center justify-between gap-2">
+              <span>💰 +€${formatMoney(modalEarnedBudget)}</span>
+              <span>🏋️ +${modalEarnedTp} оч. підг.</span>
             </div>
           ` : ''}
           ${modalEventMsg ? `
             <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-bold">${modalEventMsg}</div>
           ` : ''}
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="grid grid-cols-3 gap-1.5">
             ${top3.map((p, idx) => {
               const st = podiumStyles[idx];
               const gap = idx === 0 ? formatTime(p.time) : formatGap(p.time - bestTime);
+              const shortName = isRelayModal ? p.nation : (p.name.split(' ')[1] || p.name);
               return `
-                <div data-ath-id="${p.id || ''}" class="rounded-xl p-3 border ${st.ring} flex items-center justify-between gap-2 cursor-pointer hover:brightness-110 transition">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-base">${st.medal}</span>
-                      <span class="ibu-bib">#${p.bib || idx + 1}</span>
-                      <span class="text-sm">${NATIONS[p.nation].flag}</span>
-                      <span class="text-[10px] font-extrabold text-slate-400">${p.nation}</span>
-                    </div>
-                    <div class="text-xs font-black text-white truncate mt-1">${p.name} <span class="text-sky-300">(${p.ovr})</span></div>
-                    <div class="text-[10px] text-slate-400 mt-0.5">Стрільба: <strong class="text-slate-200">${p.boutsStr || p.misses}</strong></div>
+                <div data-ath-id="${p.id || ''}" class="rounded-xl p-2 border ${st.ring} text-center cursor-pointer hover:brightness-110 transition min-w-0">
+                  <div class="flex items-center justify-center gap-1 leading-none">
+                    <span class="text-xs">${st.medal}</span>
+                    <span class="text-xs">${NATIONS[p.nation].flag}</span>
                   </div>
-                  <div class="text-right shrink-0">
-                    <div class="text-xs font-mono font-black tabular-nums ${st.text}">${gap}</div>
-                  </div>
+                  <div class="text-[11px] font-black text-white truncate mt-1">${shortName}</div>
+                  <div class="text-[9px] text-slate-300 font-mono truncate">${p.boutsStr || p.misses}</div>
+                  <div class="text-[10px] font-mono font-extrabold tabular-nums mt-0.5 ${st.text}">${gap}</div>
                 </div>
               `;
             }).join('')}
           </div>
 
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
-              <button data-anatab="total" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'total' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">Фініш</button>
-              <button data-anatab="ski" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'ski' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">⚡ Хід</button>
-              ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">${isRelayModal ? '🤝 Етапи' : '🎿 Кола'}</button>` : ''}
-              <button data-anatab="range" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'range' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎯 Рубіж</button>
+          <div class="space-y-1.5">
+            <div class="grid ${lapCount > 0 ? 'grid-cols-4' : 'grid-cols-3'} gap-1">
+              <button data-anatab="total" class="ana-tab-btn py-1.5 px-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${modalAnalysisTab === 'total' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">Фініш</button>
+              <button data-anatab="ski" class="ana-tab-btn py-1.5 px-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${modalAnalysisTab === 'ski' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">⚡ Хід</button>
+              ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn py-1.5 px-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">${isRelayModal ? '🤝 Етапи' : '🎿 Кола'}</button>` : ''}
+              <button data-anatab="range" class="ana-tab-btn py-1.5 px-1 rounded-xl text-[11px] font-bold whitespace-nowrap transition ${modalAnalysisTab === 'range' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎯 Рубіж</button>
             </div>
-            <button type="button" id="anaFilterUserBtn" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${modalAnalysisOnlyUser ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'}">
-              ${modalAnalysisOnlyUser ? `${NATIONS[state.userNation].flag} Тільки наші` : `${NATIONS[state.userNation].flag} Наші`}
-            </button>
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <span class="text-[10px] text-slate-400 font-semibold">${modalAnalysisOnlyUser ? 'Фільтр: лише ваша збірна' : `Усього: ${rows.length}`}</span>
+              <button type="button" id="anaFilterUserBtn" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${modalAnalysisOnlyUser ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'}">
+                ${modalAnalysisOnlyUser ? `${NATIONS[state.userNation].flag} Наші ✓` : `${NATIONS[state.userNation].flag} Наші`}
+              </button>
+            </div>
           </div>
           ${(modalAnalysisTab === 'laps' && lapCount > 0) ? `
             <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
@@ -4745,6 +4867,7 @@
                         <span class="ibu-bib">#${r.bib || '-'}</span>
                         <span class="font-mono text-slate-300">${showBoutsStr}</span>
                         <span class="font-bold ${missCls}">(${showMisses})</span>
+                        ${modalAnalysisTab === 'total' && r.pts > 0 ? `<span class="px-1 py-0.2 rounded bg-amber-500/15 text-amber-300 border border-amber-400/25 text-[9px] font-extrabold">+${r.pts}</span>` : ''}
                       </div>
                     </div>
                   </div>
@@ -4772,43 +4895,142 @@
       canvas.height = Math.max(150, Math.floor(rect.height * dpr));
     }
 
+    const TV_SNOW = Array.from({ length: 34 }, (_, i) => ({
+      x: (i * 0.6180339) % 1,
+      y: (i * 0.3719) % 1,
+      r: 0.9 + (i % 3) * 0.65,
+      sp: 0.35 + (i % 5) * 0.14
+    }));
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
     function drawRaceCanvas() {
       const canvas = document.getElementById('raceCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const w = canvas.width;
       const h = canvas.height;
+      if (!w || !h) return;
       const dpr = window.devicePixelRatio || 1;
       const cfg = RACES_CALENDAR[state.currentRaceIdx];
+      const now = performance.now() / 1000;
 
       ctx.clearRect(0, 0, w, h);
 
+      // 1. Nordic twilight broadcast sky
       const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, '#060d1c');
-      sky.addColorStop(0.65, '#102444');
-      sky.addColorStop(1, '#1a365d');
+      sky.addColorStop(0, '#040a16');
+      sky.addColorStop(0.55, '#0c1f3d');
+      sky.addColorStop(1, '#122c50');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#0c1c36';
+      // Subtle horizon glow
+      const glow = ctx.createRadialGradient(w * 0.5, h * 0.58, 10 * dpr, w * 0.5, h * 0.58, w * 0.6);
+      glow.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+      glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Layered alpine silhouettes
+      ctx.fillStyle = '#09182e';
       ctx.beginPath();
-      ctx.moveTo(0, h * 0.65);
-      ctx.lineTo(w * 0.2, h * 0.26);
-      ctx.lineTo(w * 0.38, h * 0.54);
-      ctx.lineTo(w * 0.56, h * 0.22);
-      ctx.lineTo(w * 0.78, h * 0.52);
-      ctx.lineTo(w * 0.94, h * 0.30);
+      ctx.moveTo(0, h * 0.68);
+      ctx.lineTo(w * 0.14, h * 0.34);
+      ctx.lineTo(w * 0.28, h * 0.52);
+      ctx.lineTo(w * 0.45, h * 0.26);
+      ctx.lineTo(w * 0.63, h * 0.50);
+      ctx.lineTo(w * 0.80, h * 0.28);
+      ctx.lineTo(w * 0.92, h * 0.46);
+      ctx.lineTo(w, h * 0.38);
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#0d2240';
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.72);
+      ctx.lineTo(w * 0.22, h * 0.46);
+      ctx.lineTo(w * 0.39, h * 0.62);
+      ctx.lineTo(w * 0.58, h * 0.42);
+      ctx.lineTo(w * 0.74, h * 0.60);
+      ctx.lineTo(w * 0.91, h * 0.44);
       ctx.lineTo(w, h * 0.58);
       ctx.lineTo(w, h);
       ctx.lineTo(0, h);
       ctx.closePath();
       ctx.fill();
 
-      const padX = 28 * dpr;
-      const trackW = w - padX * 2;
-      const getTrackY = (progress) => h * 0.72 - Math.sin(progress * Math.PI * 4) * (h * 0.08) + Math.cos(progress * Math.PI * 2) * (h * 0.04);
+      // 3. Drifting snow & wind particles
+      const snowMult = race.weatherEvent === 'snow' ? 1.0 : 0.45;
+      const windPush = (race.wind || 1) * (race.windDir || 1) * 0.025;
+      ctx.fillStyle = race.weatherEvent === 'snow' ? 'rgba(226,232,240,0.55)' : 'rgba(186,230,253,0.28)';
+      const count = Math.floor(TV_SNOW.length * snowMult);
+      for (let i = 0; i < count; i++) {
+        const s = TV_SNOW[i];
+        const sx = ((s.x + now * windPush * s.sp) % 1 + 1) % 1 * w;
+        const sy = ((s.y + now * 0.09 * s.sp) % 1) * h;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-      ctx.fillStyle = '#e2e8f0';
+      // 4. Track profile geometry
+      const padX = 24 * dpr;
+      const trackW = w - padX * 2;
+      const getTrackY = (progress) => h * 0.77 - Math.sin(progress * Math.PI * 3.5) * (h * 0.065) - Math.sin(progress * Math.PI) * (h * 0.025);
+
+      // Vertical range dashed lines
+      for (const cp of race.checkpoints) {
+        if (cp.id === 'finish' || cp.id === 'l4_end') continue;
+        const pr = Math.max(0, Math.min(1, cp.distM / cfg.distanceM));
+        const rx = padX + pr * trackW;
+        const ry = getTrackY(pr);
+        const isRange = cp.id.includes('_r') || cp.id.startsWith('r');
+        if (isRange) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
+          ctx.lineWidth = 1 * dpr;
+          ctx.setLineDash([3 * dpr, 3 * dpr]);
+          ctx.beginPath();
+          ctx.moveTo(rx, h * 0.28);
+          ctx.lineTo(rx, ry);
+          ctx.stroke();
+          ctx.restore();
+
+          // Small range badge on track
+          const lbl = cp.label || 'Р';
+          ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
+          const tw = Math.max(20 * dpr, ctx.measureText(lbl).width + 8 * dpr);
+          drawRoundRect(ctx, rx - tw / 2, ry + 8 * dpr, tw, 13 * dpr, 4 * dpr);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.65)';
+          ctx.lineWidth = 0.8 * dpr;
+          ctx.stroke();
+          ctx.fillStyle = '#fecaca';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, rx, ry + 14.5 * dpr);
+        }
+      }
+
+      // Snow track body
+      const snowGrad = ctx.createLinearGradient(0, h * 0.66, 0, h);
+      snowGrad.addColorStop(0, '#cbd5e1');
+      snowGrad.addColorStop(0.28, '#475569');
+      snowGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = snowGrad;
       ctx.beginPath();
       ctx.moveTo(0, getTrackY(0));
       for (let i = 0; i <= 60; i++) {
@@ -4821,8 +5043,9 @@
       ctx.closePath();
       ctx.fill();
 
+      // Crisp cyan broadcast line
       ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.5 * dpr;
+      ctx.lineWidth = 2.6 * dpr;
       ctx.beginPath();
       for (let i = 0; i <= 60; i++) {
         const pr = i / 60;
@@ -4833,67 +5056,203 @@
       }
       ctx.stroke();
 
-      for (const cp of race.checkpoints) {
-        if (cp.id === 'finish' || cp.id === 'l4_end') continue;
-        const pr = cp.distM / cfg.distanceM;
-        const rx = padX + pr * trackW;
-        const ry = getTrackY(pr);
-        const isRange = cp.id.includes('_r') || cp.id.startsWith('r');
-        ctx.fillStyle = isRange ? '#ef4444' : '#64748b';
+      // Progress glow for focus athlete
+      const focusP = getFocusParticipant();
+      if (focusP && focusP.distance > 0) {
+        const fpr = Math.min(1, focusP.distance / cfg.distanceM);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3 * dpr;
         ctx.beginPath();
-        ctx.arc(rx, ry, (isRange ? 4 : 2.5) * dpr, 0, Math.PI * 2);
-        ctx.fill();
-        if (isRange) {
-          ctx.fillStyle = '#fbbf24';
-          ctx.font = `bold ${9 * dpr}px Inter, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.fillText(cp.label, rx, ry - 9 * dpr);
+        const steps = Math.max(2, Math.round(fpr * 60));
+        for (let i = 0; i <= steps; i++) {
+          const pr = (i / steps) * fpr;
+          const x = padX + pr * trackW;
+          const y = getTrackY(pr);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
+        ctx.stroke();
       }
 
+      // Finish line marker
       const fx = padX + trackW;
       const fy = getTrackY(1);
       ctx.fillStyle = '#10b981';
       ctx.fillRect(fx - 1.5 * dpr, fy - 24 * dpr, 3 * dpr, 24 * dpr);
-      ctx.font = `bold ${11 * dpr}px Inter, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('🏁', fx, fy - 27 * dpr);
+      ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = '#6ee7b7';
+      ctx.fillText('ФІНІШ', fx - 4 * dpr, fy - 12 * dpr);
 
-      const focusP = getFocusParticipant();
+      // Subtle peloton dots (non-cluttering)
       for (const p of race.participants) {
-        const isFocus = focusP && p.id === focusP.id;
-        if (isFocus) continue;
+        if (focusP && p.id === focusP.id) continue;
         const pr = Math.min(1, p.distance / cfg.distanceM);
         const ax = padX + pr * trackW;
         const ay = getTrackY(pr);
-        ctx.fillStyle = NATIONS[p.nation].color;
+        ctx.fillStyle = p.nation === state.userNation ? 'rgba(56, 189, 248, 0.72)' : 'rgba(226, 232, 240, 0.25)';
         ctx.beginPath();
-        ctx.arc(ax, ay - 4 * dpr, 3.2 * dpr, 0, Math.PI * 2);
+        ctx.arc(ax, ay - 2.5 * dpr, (p.nation === state.userNation ? 3 : 2) * dpr, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      if (focusP) {
-        const pr = Math.min(1, focusP.distance / cfg.distanceM);
+      // 5. Key TV pins: Top 4 + focus athlete (staggered to avoid overlap)
+      const sorted = getSortedForDisplay();
+      const keyPins = [];
+      for (let i = 0; i < Math.min(4, sorted.length); i++) {
+        keyPins.push({ p: sorted[i], rank: i + 1, isFocus: Boolean(focusP && sorted[i].id === focusP.id) });
+      }
+      if (focusP && !keyPins.some(k => k.isFocus)) {
+        const fIdx = sorted.findIndex(x => x.id === focusP.id);
+        keyPins.push({ p: focusP, rank: fIdx >= 0 ? fIdx + 1 : '-', isFocus: true });
+      }
+
+      // Draw focus last so it sits on top
+      keyPins.sort((a, b) => (a.isFocus ? 1 : 0) - (b.isFocus ? 1 : 0));
+      const usedX = [];
+      keyPins.forEach(({ p, rank, isFocus }) => {
+        const pr = Math.min(1, p.distance / cfg.distanceM);
         const ax = padX + pr * trackW;
         const ay = getTrackY(pr);
-        ctx.save();
-        ctx.shadowColor = '#fbbf24';
-        ctx.shadowBlur = 12 * dpr;
-        ctx.fillStyle = '#fbbf24';
+        const color = isFocus ? '#fbbf24' : (NATIONS[p.nation]?.color || '#38bdf8');
+        let stackLevel = 0;
+        for (const ux of usedX) {
+          if (Math.abs(ux - ax) < 42 * dpr) stackLevel++;
+        }
+        usedX.push(ax);
+        const pinLift = (isFocus ? 32 : 18 + Math.min(2, stackLevel) * 16) * dpr;
+
+        // Vertical stem
+        ctx.strokeStyle = isFocus ? 'rgba(251,191,36,0.9)' : 'rgba(148,163,184,0.65)';
+        ctx.lineWidth = (isFocus ? 1.8 : 1.1) * dpr;
         ctx.beginPath();
-        ctx.arc(ax, ay - 7 * dpr, 6.5 * dpr, 0, Math.PI * 2);
+        ctx.moveTo(ax, ay - 3 * dpr);
+        ctx.lineTo(ax, ay - pinLift);
+        ctx.stroke();
+
+        // Dot on track
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(ax, ay - 3 * dpr, (isFocus ? 5 : 3.4) * dpr, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.5 * dpr;
+        ctx.lineWidth = 1.2 * dpr;
         ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `bold ${10 * dpr}px Inter, sans-serif`;
+
+        // TV Pill label
+        const label = `#${rank} ${p.nation}`;
+        ctx.font = `800 ${(isFocus ? 9.5 : 8.2) * dpr}px Inter, sans-serif`;
+        const bw = ctx.measureText(label).width + 10 * dpr;
+        const bh = (isFocus ? 16 : 13.5) * dpr;
+        const bx = Math.max(4 * dpr, Math.min(w - bw - 4 * dpr, ax - bw / 2));
+        const by = Math.max(28 * dpr, ay - pinLift - bh);
+        drawRoundRect(ctx, bx, by, bw, bh, 5 * dpr);
+        ctx.fillStyle = isFocus ? '#fbbf24' : 'rgba(15, 23, 42, 0.9)';
+        ctx.fill();
+        ctx.strokeStyle = isFocus ? '#fef3c7' : color;
+        ctx.lineWidth = (isFocus ? 1.3 : 1) * dpr;
+        ctx.stroke();
+        ctx.fillStyle = isFocus ? '#0f172a' : '#f8fafc';
         ctx.textAlign = 'center';
-        ctx.fillText(`#${focusP.bib} ${focusP.athlete.name.split(' ')[1] || focusP.athlete.name}`, ax, ay - 17 * dpr);
-        ctx.restore();
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, bx + bw / 2, by + bh / 2 + 0.3 * dpr);
+      });
+
+      // 6. Top TV Graphics Bar (LIVE badge + focus info)
+      const isLive = race.status === 'running';
+      const statusText = race.status === 'finished' ? 'ФІНІШ' : isLive ? 'LIVE' : race.status === 'paused' ? 'ПАУЗА' : 'СТАРТ';
+      const statusBg = race.status === 'finished' ? '#10b981' : isLive ? '#ef4444' : '#334155';
+      ctx.font = `900 ${8.5 * dpr}px Inter, sans-serif`;
+      const stW = ctx.measureText(statusText).width + 14 * dpr;
+      drawRoundRect(ctx, 10 * dpr, 9 * dpr, stW, 18 * dpr, 5 * dpr);
+      ctx.fillStyle = statusBg;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(statusText, 10 * dpr + stW / 2, 18.2 * dpr);
+
+      if (focusP) {
+        const fIdx = sorted.findIndex(x => x.id === focusP.id);
+        const fName = focusP.isRelay ? focusP.athlete.name.split(' ')[1] || focusP.nation : (focusP.athlete.name.split(' ')[1] || focusP.athlete.name);
+        const topText = `${fIdx >= 0 ? fIdx + 1 : '—'} • ${focusP.nation} ${fName}`;
+        ctx.font = `800 ${9 * dpr}px Inter, sans-serif`;
+        const tw = ctx.measureText(topText).width + 14 * dpr;
+        const tx = 10 * dpr + stW + 6 * dpr;
+        drawRoundRect(ctx, tx, 9 * dpr, Math.min(tw, w - tx - 72 * dpr), 18 * dpr, 5 * dpr);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.lineWidth = 1 * dpr;
+        ctx.stroke();
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'left';
+        ctx.fillText(topText, tx + 7 * dpr, 18.2 * dpr);
+      }
+
+      // Wind ribbon badge top-right
+      const windTxt = `${(race.wind || 0).toFixed(1)} м/с ${race.windDir > 0 ? '→' : '←'}`;
+      ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
+      const ww = ctx.measureText(windTxt).width + 14 * dpr;
+      drawRoundRect(ctx, w - ww - 10 * dpr, 9 * dpr, ww, 18 * dpr, 5 * dpr);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+      ctx.lineWidth = 1 * dpr;
+      ctx.stroke();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.textAlign = 'center';
+      ctx.fillText(windTxt, w - ww / 2 - 10 * dpr, 18.2 * dpr);
+
+      // 7. Close-up Shooting Range overlay when focus athlete is on range / penalty loop
+      if (focusP && (focusP.inRange || focusP.penaltyLoopsLeft > 0)) {
+        const panelW = Math.min(w - 28 * dpr, 230 * dpr);
+        const panelH = 66 * dpr;
+        const px = (w - panelW) / 2;
+        const py = 36 * dpr;
+        drawRoundRect(ctx, px, py, panelW, panelH, 10 * dpr);
+        ctx.fillStyle = 'rgba(7, 15, 31, 0.90)';
+        ctx.fill();
+        ctx.strokeStyle = focusP.penaltyLoopsLeft > 0 ? 'rgba(244,63,94,0.85)' : 'rgba(56,189,248,0.75)';
+        ctx.lineWidth = 1.4 * dpr;
+        ctx.stroke();
+
+        const hdr = focusP.penaltyLoopsLeft > 0
+          ? `ШТРАФНЕ КОЛО (${focusP.penaltyLoopsLeft})`
+          : `ВОГНЕВИЙ РУБІЖ • ${Math.round(focusP.heartRate)} уд/хв`;
+        ctx.font = `900 ${8.5 * dpr}px Inter, sans-serif`;
+        ctx.fillStyle = focusP.penaltyLoopsLeft > 0 ? '#fda4af' : '#7dd3fc';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(hdr, px + panelW / 2, py + 15 * dpr);
+
+        const gap = 34 * dpr;
+        const startX = px + panelW / 2 - gap * 2;
+        const cy = py + 43 * dpr;
+        const lastBout = focusP.boutHistory && focusP.boutHistory.length ? focusP.boutHistory[focusP.boutHistory.length - 1] : null;
+        for (let i = 0; i < 5; i++) {
+          const cx = startX + i * gap;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 11 * dpr, 0, Math.PI * 2);
+          if (focusP.inRange) {
+            const shotProgress = Math.max(0, Math.min(1, 1 - (focusP.rangeTimer || 0) / 24));
+            const aimed = shotProgress * 5 > i;
+            ctx.fillStyle = aimed ? '#e2e8f0' : '#0f172a';
+            ctx.fill();
+            ctx.strokeStyle = aimed ? '#38bdf8' : '#64748b';
+          } else {
+            const hits = lastBout ? 5 - Math.max(0, Math.min(5, lastBout.misses || 0)) : 5;
+            const isHit = i < hits;
+            ctx.fillStyle = isHit ? '#34d399' : '#f43f5e';
+            ctx.fill();
+            ctx.strokeStyle = isHit ? '#d1fae5' : '#fecdd3';
+          }
+          ctx.lineWidth = 2 * dpr;
+          ctx.stroke();
+        }
       }
     }
-
     // =========================================================================
     // UI RENDERERS
     // =========================================================================
@@ -5128,6 +5487,21 @@
         document.getElementById('hudBib').textContent = `#${focusP.bib}`;
         document.getElementById('hudHr').textContent = Math.round(focusP.heartRate);
         document.getElementById('hudMisses').textContent = focusP.isRelay ? `${focusP.misses}+${focusP.sparesUsed}` : focusP.misses;
+        const targetsEl = document.getElementById('hudTargets');
+        if (targetsEl) {
+          const lastBout = focusP.boutHistory && focusP.boutHistory.length ? focusP.boutHistory[focusP.boutHistory.length - 1] : null;
+          if (!lastBout) {
+            targetsEl.innerHTML = Array.from({ length: 5 }, () => '<span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-600"></span>').join('');
+          } else {
+            const misses = Math.max(0, Math.min(5, lastBout.misses || 0));
+            const hits = 5 - misses;
+            targetsEl.innerHTML = Array.from({ length: 5 }, (_, i) =>
+              i < hits
+                ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_4px_rgba(52,211,153,0.7)]"></span>'
+                : '<span class="w-2 h-2 rounded-full bg-rose-500"></span>'
+            ).join('');
+          }
+        }
       }
     }
 
@@ -5170,13 +5544,28 @@
       const cpId = race.selectedCheckpointId;
       const sorted = getSortedForDisplay();
       const finishedCount = race.participants.filter(p => p.finished).length;
-      document.getElementById('finishedCount').textContent = `${finishedCount} / ${race.participants.length} фініш`;
+      document.getElementById('finishedCount').textContent = `${finishedCount}/${race.participants.length}`;
+      const onlyUserBtn = document.getElementById('lbOnlyUserBtn');
+      if (onlyUserBtn) {
+        const uFlag = NATIONS[state.userNation]?.flag || '';
+        onlyUserBtn.textContent = race.onlyUser ? `${uFlag} Наші ✓` : `${uFlag} Наші`;
+        onlyUserBtn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border transition whitespace-nowrap ${
+          race.onlyUser
+            ? 'bg-sky-500/25 border-sky-400 text-sky-200'
+            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+        }`;
+      }
+      if (typeof updateLbFooterActions === 'function') updateLbFooterActions();
 
       const leader = sorted[0];
       const focusP = getFocusParticipant();
       const overallLeaderId = [...state.athletes].sort((a, b) => b.points - a.points)[0]?.id;
 
-      container.innerHTML = sorted.map((p, idx) => {
+      const visibleEntries = sorted
+        .map((p, idx) => ({ p, idx }))
+        .filter(entry => !race.onlyUser || entry.p.nation === state.userNation);
+
+      container.innerHTML = visibleEntries.map(({ p, idx }) => {
         const isFocus = focusP && p.id === focusP.id;
         const isUser = p.nation === state.userNation;
         const isYellowBib = !p.isRelay && p.athlete?.points > 0 && p.id === overallLeaderId;
@@ -5227,6 +5616,12 @@
           } else {
             boutSlice = p.boutHistory.slice(relayLegIdx * 2, relayLegIdx * 2 + 2);
           }
+        } else if (cpId === 'cp_05') {
+          boutSlice = [];
+        } else if (/^r([1-4])$/.test(cpId)) {
+          boutSlice = p.boutHistory.slice(0, Number(cpId[1]));
+        } else if (/^cp_([1-3])5$/.test(cpId)) {
+          boutSlice = p.boutHistory.slice(0, Number(cpId[3]));
         } else {
           boutSlice = p.boutHistory.slice(-4);
         }
@@ -5267,6 +5662,44 @@
       const tableWrap = document.getElementById('standingsTableWrap');
       const analyticsPanel = document.getElementById('analyticsPanel');
       const view = state.standingsView;
+      const supportsUserFilter = ['overall', 'sprint', 'pursuit', 'individual', 'mass', 'u23', 'ibucup'].includes(view);
+      const stOnlyUserBtn = document.getElementById('stOnlyUserBtn');
+      if (stOnlyUserBtn) {
+        stOnlyUserBtn.classList.toggle('hidden', !supportsUserFilter);
+        if (supportsUserFilter) {
+          const uFlag = NATIONS[state.userNation]?.flag || '';
+          stOnlyUserBtn.textContent = state.standingsOnlyUser ? `${uFlag} Наші ✓` : `${uFlag} Наші`;
+          stOnlyUserBtn.className = `shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition whitespace-nowrap ${
+            state.standingsOnlyUser
+              ? 'bg-sky-500/25 border-sky-400 text-sky-200'
+              : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+          }`;
+        }
+      }
+      const top3Box = document.getElementById('standingsTop3');
+      const renderTop3Strip = (entries, unit = 'оч.') => {
+        if (!top3Box) return;
+        if (!entries || !entries.length) {
+          top3Box.classList.add('hidden');
+          top3Box.innerHTML = '';
+          return;
+        }
+        const styles = [
+          'from-amber-500/25 to-slate-900 border-amber-400/45 text-amber-300',
+          'from-slate-400/20 to-slate-900 border-slate-300/35 text-slate-200',
+          'from-orange-500/20 to-slate-900 border-orange-400/35 text-orange-300'
+        ];
+        const medals = ['🥇', '🥈', '🥉'];
+        top3Box.classList.remove('hidden');
+        top3Box.innerHTML = entries.slice(0, 3).map((e, i) => `
+          <div ${e.athId ? `data-ath-id="${e.athId}"` : ''} class="p-2 rounded-xl bg-gradient-to-br ${styles[i]} border text-center ${e.athId ? 'cursor-pointer hover:brightness-110 transition' : ''} min-w-0">
+            <div class="text-xs leading-none">${medals[i]} ${e.flag}</div>
+            <div class="text-[11px] font-black text-white truncate mt-1">${e.label}</div>
+            <div class="text-[10px] font-mono font-extrabold mt-0.5 tabular-nums">${e.val} <span class="text-slate-400 font-semibold">${unit}</span></div>
+          </div>
+        `).join('');
+      };
+      if (top3Box) top3Box.classList.add('hidden');
 
       const ibuBar = document.getElementById('ibuControlsBar');
       if (ibuBar) ibuBar.classList.toggle('hidden', view !== 'ibucup');
@@ -5360,7 +5793,16 @@
           return { ...r, _pts: st.pts, _wins: st.wins, _podiums: st.podiums, _races: st.races };
         });
         const sortedRes = rowsWithPts.sort((a, b) => b._pts - a._pts || b._wins - a._wins || getOvr(b) - getOvr(a));
-        body.innerHTML = sortedRes.map((r, idx) => {
+        renderTop3Strip(sortedRes.slice(0, 3).map(r => ({
+          athId: r.id,
+          flag: NATIONS[r.nation]?.flag || '',
+          label: r.name.split(' ')[1] || r.name,
+          val: r._pts || 0
+        })));
+        const visibleRes = sortedRes
+          .map((r, idx) => ({ r, idx }))
+          .filter(x => !state.standingsOnlyUser || x.r.nation === state.userNation);
+        body.innerHTML = visibleRes.map(({ r, idx }) => {
           const isUser = r.nation === state.userNation;
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
           const rowBg = isUser ? 'bg-emerald-500/20 border-l-2 border-l-emerald-400' : (idx % 2 === 1 ? 'bg-slate-900/35' : '');
@@ -5543,12 +5985,32 @@
           };
         }).sort((a, b) => b.points - a.points);
 
+        renderTop3Strip(nationStats.slice(0, 3).map(n => ({
+          flag: n.flag,
+          label: n.name,
+          val: n.points
+        })));
+        const prevRanks = ensurePrevNationsRanks(state.gender);
         body.innerHTML = nationStats.map((n, idx) => {
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
+          const projQuota = getQuotaByRank(idx + 1).wc;
+          const prevRank = prevRanks[n.code];
+          const delta = prevRank ? (prevRank - (idx + 1)) : 0;
+          const trendHtml = delta > 0
+            ? `<span class="text-[10px] font-extrabold text-emerald-400 ml-1">▲${delta}</span>`
+            : delta < 0
+            ? `<span class="text-[10px] font-extrabold text-rose-400 ml-1">▼${Math.abs(delta)}</span>`
+            : '';
           return `
           <tr class="tabular-nums ${n.code === state.userNation ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
             <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
-            <td class="px-2 py-2 font-bold text-white text-xs">${n.flag} ${n.name}</td>
+            <td class="px-2 py-2 font-bold text-white text-xs">
+              <div class="flex items-center gap-1 flex-wrap">
+                <span>${n.flag} ${n.name}</span>
+                ${trendHtml}
+                <span class="px-1 py-0.2 rounded bg-slate-800 border border-slate-700 text-[9px] font-bold text-sky-300" title="Прогнозована квота на наступний сезон">кв. ${projQuota}</span>
+              </div>
+            </td>
             <td class="px-1.5 py-2 text-center text-slate-300 text-xs">${n.wins}</td>
             <td class="px-1.5 py-2 text-center text-slate-300 text-xs">${n.podiums}</td>
             <td class="px-2.5 py-2 text-right font-mono font-extrabold text-white text-xs">${n.points}</td>
@@ -5575,7 +6037,18 @@
         </tr>
       `;
 
-      body.innerHTML = list.map((a, idx) => {
+      const leaderPts = list[0] ? (list[0][ptKey] || 0) : 0;
+      renderTop3Strip(list.slice(0, 3).map(a => ({
+        athId: a.id,
+        flag: NATIONS[a.nation]?.flag || '',
+        label: a.name.split(' ')[1] || a.name,
+        val: a[ptKey] || 0
+      })));
+      const visibleList = list
+        .map((a, idx) => ({ a, idx }))
+        .filter(x => !state.standingsOnlyUser || x.a.nation === state.userNation);
+
+      body.innerHTML = visibleList.map(({ a, idx }) => {
         const acc = a.shotsTotal > 0 ? Math.round((a.shotsHit / a.shotsTotal) * 100) + '%' : '—';
         const isUser = a.nation === state.userNation;
         let bib = '';
@@ -5585,6 +6058,18 @@
           if (a.id === u23LeaderId) bib += '<span class="px-1 py-0.5 rounded bg-sky-500 text-white text-[8px] font-black">U23</span>';
         }
         const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
+        const diffPts = leaderPts - (a[ptKey] || 0);
+        const diffHtml = (idx > 0 && leaderPts > 0)
+          ? `<span class="block text-[9px] font-semibold text-slate-400">-${diffPts}</span>`
+          : '';
+        let dividerHtml = '';
+        if (view === 'overall' && !state.standingsOnlyUser) {
+          if (idx === 14) {
+            dividerHtml = `<tr><td colspan="4" class="px-2.5 py-1 bg-rose-950/35 border-y border-rose-500/30 text-[9px] font-extrabold text-rose-300 text-center uppercase tracking-wider">🔴 Межа Червоної групи (Топ-15)</td></tr>`;
+          } else if (idx === 29) {
+            dividerHtml = `<tr><td colspan="4" class="px-2.5 py-1 bg-sky-950/35 border-y border-sky-500/30 text-[9px] font-extrabold text-sky-300 text-center uppercase tracking-wider">🔵 Межа Синьої групи (Топ-30)</td></tr>`;
+          }
+        }
         return `
           <tr data-ath="${a.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition tabular-nums ${isUser ? 'bg-sky-500/15 border-l-2 border-l-sky-400' : 'even:bg-slate-900/35'}">
             <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
@@ -5599,8 +6084,9 @@
               <div class="text-[10px] text-slate-400 mt-0.5">${a.age} р. • ${a.races} г. • Влучн. <span class="text-sky-300 font-semibold">${acc}</span></div>
             </td>
             <td class="px-1.5 py-2 text-center text-xs font-bold text-slate-300">${a.wins}</td>
-            <td class="px-2.5 py-2 text-right font-mono text-xs font-extrabold text-white">${a[ptKey]}</td>
+            <td class="px-2.5 py-2 text-right font-mono text-xs font-extrabold text-white">${a[ptKey]}${diffHtml}</td>
           </tr>
+          ${dividerHtml}
         `;
       }).join('');
     }
@@ -5703,26 +6189,47 @@
         { key: 'scout', title: 'Скаут і академія', desc: '-8% ціни трансферів', cost: (state.staff.scout || 1) * 70000, icon: 'search' },
         { key: 'media', title: 'Медіа-директор', desc: '+10% до призових гонок', cost: (state.staff.media || 1) * 80000, icon: 'megaphone' }
       ];
+      const sumEl = document.getElementById('staffBonusSummary');
+      if (sumEl) {
+        const waxTot = (((state.staff.wax || 1) - 1) * 0.18).toFixed(2);
+        const accTot = ((((state.staff.shooting || 1) - 1) + ((state.staff.psych || 1) - 1)) * 0.30).toFixed(2);
+        const physTot = ((state.staff.physio || 1) - 1) * 3;
+        const scoutTot = Math.min(40, ((state.staff.scout || 1) - 1) * 8);
+        const mediaTot = ((state.staff.media || 1) - 1) * 10;
+        const pills = [
+          { label: `⛷️ +${waxTot}% хід`, active: Number(waxTot) > 0 },
+          { label: `🎯 +${accTot}% стрільба`, active: Number(accTot) > 0 },
+          { label: `💓 +${physTot}% віднов.`, active: physTot > 0 },
+          { label: `🏷️ -${scoutTot}% трансф.`, active: scoutTot > 0 },
+          { label: `💰 +${mediaTot}% призові`, active: mediaTot > 0 }
+        ];
+        sumEl.innerHTML = pills.map(p =>
+          `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${p.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-900/80 text-slate-400 border-slate-800'}">${p.label}</span>`
+        ).join('');
+      }
       document.getElementById('staffGrid').innerHTML = staffConfigs.map(s => {
         const lvl = state.staff[s.key];
         const maxLvl = lvl >= 5;
         const canBuy = !maxLvl && state.budget >= s.cost;
         return `
-          <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-white flex items-center gap-1.5">
-                  <i data-lucide="${s.icon}" class="w-4 h-4 text-sky-400"></i> ${s.title}
-                </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Рівень ${lvl}/5</span>
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/25 flex items-center justify-center shrink-0">
+                <i data-lucide="${s.icon}" class="w-4 h-4 text-sky-400"></i>
               </div>
-              <p class="text-[11px] text-slate-400 mt-1">${s.desc}</p>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-white">${s.title}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 whitespace-nowrap">Рів. ${lvl}/5</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${s.desc}</p>
+              </div>
             </div>
             <button data-staff="${s.key}" data-cost="${s.cost}" ${canBuy ? '' : 'disabled'}
-              class="staff-buy-btn w-full py-1.5 rounded-lg text-xs font-bold transition ${
+              class="staff-buy-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition ${
                 maxLvl ? 'bg-emerald-900/40 text-emerald-300 cursor-default' : canBuy ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
               }">
-              ${maxLvl ? 'Макс. рівень' : `Покращити (€${formatMoney(s.cost)})`}
+              ${maxLvl ? 'Макс.' : `↑ €${formatMoney(s.cost)}`}
             </button>
           </div>
         `;
@@ -6002,13 +6509,34 @@
       `;
     }
 
+    let mktSortMode = 'ovr';
+    let mktOnlyU23 = false;
+
     function renderTransferMarket() {
       const q = (document.getElementById('transferSearchInput')?.value || '').trim().toLowerCase();
       const others = state.athletes
         .filter(a => a.nation !== state.userNation)
+        .filter(a => !mktOnlyU23 || a.age <= 23 || a.u23)
         .filter(a => !q || a.name.toLowerCase().includes(q) || NATIONS[a.nation].name.toLowerCase().includes(q))
-        .sort((a, b) => getOvr(b) - getOvr(a))
-        .slice(0, 36);
+        .sort((a, b) => {
+          if (mktSortMode === 'pot') return (b.pot || 0) - (a.pot || 0) || getOvr(b) - getOvr(a);
+          if (mktSortMode === 'price') return getTransferFee(a) - getTransferFee(b);
+          return getOvr(b) - getOvr(a);
+        })
+        .slice(0, 40);
+
+      document.querySelectorAll('.mkt-sort-btn').forEach(btn => {
+        const active = btn.dataset.mktSort === mktSortMode;
+        btn.className = `mkt-sort-btn shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${
+          active ? 'bg-sky-600 border-sky-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+        }`;
+      });
+      const u23Btn = document.getElementById('mktU23ToggleBtn');
+      if (u23Btn) {
+        u23Btn.className = `shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${
+          mktOnlyU23 ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+        }`;
+      }
 
       const userTeamCount = state.athletes.filter(a => a.nation === state.userNation).length;
       document.getElementById('transferMarketGrid').innerHTML = others.map(a => {
@@ -6760,11 +7288,192 @@
         if (ath) openAthleteProfileModal(ath);
       });
 
+      function setTacticsCollapsed(collapsed) {
+        const body = document.getElementById('tacticsDockBody');
+        const btn = document.getElementById('tacticsToggleBtn');
+        const sum = document.getElementById('tacticsSummaryLine');
+        if (!body || !btn || !sum) return;
+        body.classList.toggle('hidden', collapsed);
+        btn.textContent = collapsed ? 'Змінити' : 'Згорнути';
+        sum.classList.toggle('hidden', !collapsed);
+        if (collapsed) {
+          const waxLbl = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' }[document.getElementById('waxSelect')?.value || race.waxChoice] || '—';
+          const paceLbl = { conservative: 'Економ', balanced: 'Оптимум', aggressive: 'Спурт' }[race.livePace || document.getElementById('initialPaceSelect')?.value] || '—';
+          const shootLbl = { careful: 'Обережно', balanced: 'Баланс', fast: 'Швидко' }[document.getElementById('shootingStrategySelect')?.value || race.shootingStrategy] || '—';
+          sum.textContent = `${waxLbl} • ${paceLbl} • ${shootLbl}`;
+        }
+      }
+
+      function updateLbFooterActions() {
+        const box = document.getElementById('lbFooterActions');
+        const nextBtn = document.getElementById('lbQuickNextBtn');
+        if (!box || !nextBtn) return;
+        const finished = race.status === 'finished';
+        box.classList.toggle('hidden', !finished);
+        if (finished) {
+          const isLast = state.currentRaceIdx >= RACES_CALENDAR.length - 1;
+          nextBtn.textContent = isLast ? '✨ Новий сезон' : '➡️ Далі';
+        }
+      }
+
+      document.getElementById('tacticsToggleBtn')?.addEventListener('click', () => {
+        const body = document.getElementById('tacticsDockBody');
+        if (body) setTacticsCollapsed(!body.classList.contains('hidden'));
+      });
+
+      function openStartListModal(filter = 'all') {
+        const cfg = RACES_CALENDAR[state.currentRaceIdx];
+        const parts = Array.isArray(race.participants) ? race.participants : [];
+        if (!cfg || !parts.length) return;
+        const isPursuit = cfg.discipline === 'pursuit';
+        const isRelay = isRelayDiscipline(cfg.discipline);
+        const uFlag = NATIONS[state.userNation]?.flag || '';
+
+        let list = [...parts];
+        if (filter === 'user') {
+          list = list.filter(p => p.nation === state.userNation).sort((a, b) => (a.bib || 0) - (b.bib || 0));
+        } else if (filter === 'top') {
+          list = list.sort((a, b) => (b.ovr || 0) - (a.ovr || 0)).slice(0, 10);
+        } else {
+          list = list.sort((a, b) => (a.bib || 0) - (b.bib || 0));
+        }
+
+        const tabCls = (t) => `flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition ${
+          filter === t ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'
+        }`;
+
+        const rowsHtml = list.map(p => {
+          const isUser = p.nation === state.userNation;
+          const flag = NATIONS[p.nation]?.flag || '';
+          const formVal = !isRelay && p.athlete ? (p.athlete.form || 0) : 0;
+          const formBadge = !isRelay && formVal !== 0
+            ? `<span class="text-[10px] font-extrabold ${formVal > 0 ? 'text-emerald-300' : 'text-rose-300'}">${formVal > 0 ? '▲+' + formVal : '▼' + formVal}</span>`
+            : '';
+          const rightMain = isPursuit
+            ? (p.startDelay > 0 ? formatGap(p.startDelay) : 'Лідер')
+            : `OVR ${p.ovr}`;
+          const rightSub = isPursuit ? `OVR ${p.ovr}` : (isRelay ? `${p.legs?.length || 4} ет.` : (formVal > 0 ? 'Добра форма' : formVal < 0 ? 'Спад форми' : 'Норма'));
+          const legsLine = isRelay && Array.isArray(p.legs)
+            ? `<div class="text-[10px] text-slate-400 truncate mt-0.5">${p.legs.map((l, i) => `${i + 1}. ${l.name.split(' ')[1] || l.name}`).join(' • ')}</div>`
+            : '';
+          return `
+            <div ${!isRelay ? `data-ath-id="${p.id || ''}"` : ''} class="flex items-center justify-between gap-2.5 p-2 rounded-xl border ${isUser ? 'bg-sky-500/15 border-sky-400/40' : 'bg-slate-950/75 border-slate-800/80'} ${!isRelay ? 'cursor-pointer hover:bg-slate-800/60 transition' : ''}">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-black text-sky-300 shrink-0 tabular-nums">#${p.bib}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-white leading-tight">
+                    <span class="shrink-0">${flag}</span>
+                    <span class="truncate">${p.name}</span>
+                    ${!isRelay && p.startGroup === 'red' ? '<span class="px-1 py-0.2 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[9px] font-extrabold shrink-0" title="Червона група (Топ-15)">R</span>' : ''}
+                    ${!isRelay && p.startGroup === 'blue' ? '<span class="px-1 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[9px] font-extrabold shrink-0" title="Синя група (16–30)">B</span>' : ''}
+                    ${formBadge}
+                  </div>
+                  ${legsLine}
+                </div>
+              </div>
+              <div class="text-right shrink-0 tabular-nums">
+                <div class="text-[11px] font-extrabold ${isPursuit && !(p.startDelay > 0) ? 'text-amber-300' : 'text-sky-300'} font-mono">${rightMain}</div>
+                <div class="text-[9px] text-slate-400 font-semibold">${rightSub}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        openModal(`📋 Старт-лист: ${cfg.city}`, `
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300">
+              <span class="font-bold text-white truncate">${cfg.disciplineName}</span>
+              <span class="shrink-0 text-slate-400">❄️ ${cfg.tempC}°C • ${parts.length} ${isRelay ? 'ком.' : 'уч.'}</span>
+            </div>
+            <div class="flex gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800">
+              <button type="button" data-sl-filter="all" class="${tabCls('all')}">Всі (${parts.length})</button>
+              <button type="button" data-sl-filter="user" class="${tabCls('user')}">${uFlag} Наші</button>
+              <button type="button" data-sl-filter="top" class="${tabCls('top')}">Топ-10 OVR</button>
+            </div>
+            <div class="space-y-1.5 max-h-[55vh] overflow-y-auto scrollbar-thin pr-0.5">
+              ${rowsHtml || '<p class="text-center text-slate-500 py-4">Немає учасників у цій категорії.</p>'}
+            </div>
+          </div>
+        `);
+
+        document.querySelectorAll('[data-sl-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openStartListModal(btn.dataset.slFilter || 'all');
+          });
+        });
+      }
+
+      document.getElementById('openStartListBtn')?.addEventListener('click', () => {
+        openStartListModal('all');
+      });
+
+      document.querySelectorAll('.roster-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isMain = btn.dataset.rostertab === 'main';
+          document.getElementById('mainSquadWrap')?.classList.toggle('hidden', !isMain);
+          document.getElementById('reserveSection')?.classList.toggle('hidden', isMain);
+          document.querySelectorAll('.roster-tab-btn').forEach(b => {
+            const active = b.dataset.rostertab === btn.dataset.rostertab;
+            b.className = `roster-tab-btn py-1.5 rounded-lg text-[11px] font-extrabold transition ${
+              active ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-white'
+            }`;
+          });
+        });
+      });
+
+      document.querySelectorAll('.mkt-sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mktSortMode = btn.dataset.mktSort || 'ovr';
+          renderTransferMarket();
+        });
+      });
+      document.getElementById('mktU23ToggleBtn')?.addEventListener('click', () => {
+        mktOnlyU23 = !mktOnlyU23;
+        renderTransferMarket();
+      });
+
+      document.getElementById('quotasSection')?.addEventListener('click', (e) => {
+        if (!e.target.closest('#quotaAutoBestBtn')) return;
+        const uq = getNationQuota(state.userNation);
+        const members = state.athletes.filter(a => a.nation === state.userNation);
+        const ranked = [...members].sort((a, b) =>
+          (getOvr(b) + (b.form || 0) * 2 - (b.fatigue || 0) * 0.12) -
+          (getOvr(a) + (a.form || 0) * 2 - (a.fatigue || 0) * 0.12)
+        );
+        const startIds = new Set(ranked.slice(0, uq.wc).map(a => a.id));
+        members.forEach(a => { a.rested = !startIds.has(a.id); });
+        saveState();
+        renderQuotasSection();
+        renderTeamRoster();
+        initRaceForCurrentStage();
+        showToast(`Виставлено ${Math.min(uq.wc, members.length)} найсвіжіших у старт!`, 'success');
+      });
+
+      document.getElementById('stOnlyUserBtn')?.addEventListener('click', () => {
+        state.standingsOnlyUser = !state.standingsOnlyUser;
+        renderStandings();
+      });
+
+      document.getElementById('lbOnlyUserBtn')?.addEventListener('click', () => {
+        race.onlyUser = !race.onlyUser;
+        renderLiveLeaderboard();
+      });
+
+      document.getElementById('lbQuickAnalysisBtn')?.addEventListener('click', () => {
+        document.getElementById('postRaceStatsBtn')?.click();
+      });
+
+      document.getElementById('lbQuickNextBtn')?.addEventListener('click', () => {
+        const isLast = state.currentRaceIdx >= RACES_CALENDAR.length - 1;
+        if (isLast) document.getElementById('advanceSeasonBtn')?.click();
+        else document.getElementById('nextStageBtn')?.click();
+      });
+
       document.getElementById('lbModeToggleBtn').addEventListener('click', () => {
         race.leaderboardMode = race.leaderboardMode === 'total' ? 'ski' : 'total';
         const btn = document.getElementById('lbModeToggleBtn');
         btn.textContent = race.leaderboardMode === 'ski' ? '⚡ Лижний хід' : '⏱️ Заг. час';
-        btn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border transition ${
+        btn.className = `px-2 py-0.5 rounded-lg text-[10px] font-bold border transition whitespace-nowrap ${
           race.leaderboardMode === 'ski'
             ? 'bg-emerald-600 text-white border-emerald-500'
             : 'bg-slate-800 hover:bg-slate-700 text-sky-300 border-slate-700'
