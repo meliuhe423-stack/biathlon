@@ -892,7 +892,14 @@
         ['svk3', 'Шимон Адамов', 'SVK', 22, 63, 68, 65, 65, 65, 75],
         ['kaz3', 'Олександр Мухін', 'KAZ', 28, 64, 69, 67, 67, 67, 71],
         ['mda2', 'Максим Макаров', 'MDA', 31, 65, 71, 68, 68, 68, 71],
-        ['mda3', 'Михайло Усов', 'MDA', 30, 62, 67, 65, 65, 65, 68]
+        ['mda3', 'Михайло Усов', 'MDA', 30, 62, 67, 65, 65, 65, 68],
+        ['chn3', 'Чжу Чженьюй', 'CHN', 25, 55, 63, 60, 60, 61, 66],
+        ['chn4', 'Ван Фанбо', 'CHN', 23, 54, 62, 59, 59, 60, 68],
+        ['can4', 'Джаспер Флемінг', 'CAN', 21, 62, 67, 64, 64, 65, 76],
+        ['kaz4', 'Вадим Куралєс', 'KAZ', 24, 61, 66, 63, 63, 64, 72],
+        ['mda4', 'Андрій Усов', 'MDA', 26, 59, 65, 62, 62, 62, 67],
+        ['rou4', 'Рауль Флоря', 'ROU', 29, 60, 67, 64, 63, 64, 68],
+        ['svk4', 'Артур Ісхаков', 'SVK', 23, 61, 66, 63, 63, 63, 74]
       ];
 
       return raw.map(([id, name, nation, age, speed, prone, standing, stamina, composure, pot]) => ({
@@ -1057,7 +1064,13 @@
         ['wchn2', 'Чу Юаньмен', 'CHN', 27, 62, 71, 68, 65, 67, 70],
         ['wchn3', 'Тан Цзялінь', 'CHN', 35, 60, 72, 69, 63, 68, 66],
         ['wchn1', 'Мен Фанці', 'CHN', 28, 62, 71, 68, 66, 69, 70],
-        ['wbul4', 'Марія Здравкова', 'BUL', 27, 66, 71, 68, 68, 67, 73]
+        ['wbul4', 'Марія Здравкова', 'BUL', 27, 66, 71, 68, 68, 67, 73],
+        ['wkaz3', 'Анастасія Кондратьєва', 'KAZ', 30, 58, 66, 63, 62, 64, 66],
+        ['wkaz4', 'Поліна Єгорова', 'KAZ', 25, 57, 65, 62, 61, 62, 68],
+        ['wcan4', 'Емілі Діксон', 'CAN', 27, 66, 72, 69, 68, 70, 74],
+        ['wchn4', 'Ян Ляньфань', 'CHN', 24, 58, 66, 63, 62, 64, 69],
+        ['wltu4', 'Сара Урумова', 'LTU', 22, 59, 65, 62, 62, 63, 72],
+        ['wrou4', 'Евеліна Гросу', 'ROU', 24, 57, 65, 62, 61, 62, 69]
       ];
 
       return raw.map(([id, name, nation, age, speed, prone, standing, stamina, composure, pot]) => ({
@@ -1325,7 +1338,8 @@
         codes.forEach(nation => {
           const q = getNationQuota(nation, genderKey);
           const have = pool.filter(a => a.nation === nation).length;
-          for (let i = have; i < q.ibuStart; i++) {
+          const targetCount = Math.max(4, q.ibuStart);
+          for (let i = have; i < targetCount; i++) {
             pool.push(makeIbuCupAthlete(nation, seed++, genderKey, q.rank));
           }
         });
@@ -1356,6 +1370,7 @@
       prevNationsRanks: { men: null, women: null },
       defendingWorldChamps: { men: {}, women: {} },
       raceResults: {},
+      formRolledKey: null,
       lastSprintResults: null,
       focusAthleteId: 'ukr1',
       relayLineups: {},
@@ -1438,6 +1453,7 @@
         prevNationsRanks: state.prevNationsRanks,
         defendingWorldChamps: state.defendingWorldChamps,
         raceResults: state.raceResults,
+        formRolledKey: state.formRolledKey || null,
         lastSprintResults: state.lastSprintResults,
         focusAthleteId: state.focusAthleteId,
         relayLineups: state.relayLineups,
@@ -1481,6 +1497,7 @@
       state.prevNationsRanks = parsed.prevNationsRanks || { men: null, women: null };
       state.defendingWorldChamps = parsed.defendingWorldChamps || { men: {}, women: {} };
       state.raceResults = parsed.raceResults || {};
+      state.formRolledKey = parsed.formRolledKey || null;
       state.lastSprintResults = parsed.lastSprintResults || null;
       state.focusAthleteId = parsed.focusAthleteId || getActiveAthletes().find(a => a.nation === state.userNation)?.id;
       state.relayLineups = parsed.relayLineups || {};
@@ -2278,14 +2295,7 @@
     }
 
     function getTransferFee(ath) {
-      ensureSeasonBase(ath);
       const ovr = getOvr(ath);
-      const ovrDelta = ovr - (ath.seasonBase?.ovr ?? ovr);
-      const deltaBadge = (d) => {
-        if (!d) return '';
-        if (d > 0) return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-extrabold tabular-nums">+${d}</span>`;
-        return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/35 text-[10px] font-extrabold tabular-nums">${d}</span>`;
-      };
       const scoutDisc = Math.max(0.60, 1 - ((state.staff.scout || 1) - 1) * 0.08);
       let base = ovr * 2000 + (ath.points || 0) * 150;
       if (ovr >= 90) base *= 3.2;
@@ -2447,11 +2457,13 @@
         ? 'Гонку завершено. Натисніть «Повний аналіз» або переходьте далі.'
         : `Етап ${cfg.stageNum}: ${cfg.city} (${cfg.disciplineName}). Налаштуйте тактику та тисніть «Старт гонки».`;
 
-      if (!alreadyDone) {
+      const formKey = `${state.seasonStartYear}_${cfg.id}`;
+      if (!alreadyDone && state.formRolledKey !== formKey) {
         state.athletes.forEach(a => {
           const r = Math.random();
           a.form = r < 0.14 ? -1 : r < 0.80 ? 0 : r < 0.94 ? 1 : 2;
         });
+        state.formRolledKey = formKey;
       }
 
       if (isRelayDiscipline(cfg.discipline)) initRelayParticipants(cfg);
@@ -2544,7 +2556,7 @@
         let startDelay = 0;
         if (cfg.discipline === 'pursuit' && state.lastSprintResults) {
           const found = state.lastSprintResults.find(r => r.id === ath.id);
-          startDelay = found ? Math.min(180, found.time - state.lastSprintResults[0].time) : idx * 2;
+          startDelay = found ? Math.max(0, found.time - state.lastSprintResults[0].time) : idx * 2;
         } else if (cfg.discipline === 'pursuit') {
           startDelay = idx * 2;
         } else if (cfg.discipline === 'sprint' || cfg.discipline === 'individual') {
@@ -2833,20 +2845,21 @@
         const optMult = race.weatherEvent === 'snow' ? 1.018 : 1.012;
         const badMult = race.weatherEvent === 'snow' ? 0.968 : 0.988;
         if (p.nation === state.userNation) {
-          const waxTechBonus = (state.staff.wax - 1) * 0.0035;
+          const waxTechBonus = (state.staff.wax - 1) * 0.0018;
           const skiId = state.equipment?.ski || 'base_ski';
           let skiBonus = 0;
-          if (skiId === 'fischer' && cfg.tempC <= -3) skiBonus = 0.012;
-          else if (skiId === 'rossignol' && cfg.tempC >= -2) skiBonus = 0.013;
-          else if (skiId === 'salomon') skiBonus = 0.008;
+          if (skiId === 'fischer' && cfg.tempC <= -3) skiBonus = 0.004;
+          else if (skiId === 'rossignol' && cfg.tempC >= -2) skiBonus = 0.0045;
+          else if (skiId === 'salomon') skiBonus = 0.003;
           const tempBoost = state.nextRaceSpeedBoost || 0;
           waxBonus = (race.waxChoice === cfg.waxOptimal ? optMult : badMult) + waxTechBonus + skiBonus + tempBoost;
         } else {
           const tierStr = getNationStrength(p.nation);
-          const aiWaxLvl = tierStr >= 86 ? 4 : tierStr >= 81 ? 3 : 2;
-          const aiWaxTech = (aiWaxLvl - 1) * 0.0035;
-          const aiOptimal = ((p.bib + cfg.id) % 5 !== 0);
-          waxBonus = (aiOptimal ? optMult : badMult) + aiWaxTech;
+          const aiWaxLvl = tierStr >= 87 ? 5 : tierStr >= 84 ? 4 : tierStr >= 80 ? 3 : 2;
+          const aiWaxTech = (aiWaxLvl - 1) * 0.0018;
+          const aiSkiBonus = tierStr >= 86 ? 0.003 : tierStr >= 81 ? 0.0015 : 0;
+          const aiOptimal = ((p.bib + cfg.id) % 6 !== 0);
+          waxBonus = (aiOptimal ? optMult : badMult) + aiWaxTech + aiSkiBonus;
         }
 
         const staminaFactor = 0.90 + 0.10 * Math.min(1, p.staminaLeft / 90);
@@ -2911,7 +2924,17 @@
             const exactSkiAtHandoff = Math.max(p.lastLapSkiMark, p.skiTimeSec - overT);
             const legSki = exactSkiAtHandoff - p.lastLapSkiMark;
             p.lastLapSkiMark = exactSkiAtHandoff;
-            p.lapSkiTimes.push({ label: `Етап ${p.currentLeg + 1}`, athName: p.athlete.name, skiSec: legSki });
+            const exactTotalAtHandoff = Math.max(0, p.timeSec + p.penaltySec - overT);
+            const legBouts = p.boutHistory.slice(p.currentLeg * 2, p.currentLeg * 2 + 2);
+            p.lapSkiTimes.push({
+              label: `Етап ${p.currentLeg + 1}`,
+              athId: p.athlete.id,
+              athName: p.athlete.name,
+              skiSec: legSki,
+              totalSec: exactTotalAtHandoff,
+              boutsStr: legBouts.map(b => b.misses).join('+'),
+              misses: legBouts.reduce((s, b) => s + (b.misses || 0), 0)
+            });
             p.currentLeg++;
             p.athlete = p.legs[p.currentLeg];
             p.staminaLeft = Math.max(50, 100 - p.athlete.fatigue * 0.4);
@@ -2929,10 +2952,15 @@
           p.skiTimeSec = Math.max(0, p.skiTimeSec - overT);
           const finalLapSki = p.skiTimeSec - p.lastLapSkiMark;
           p.lastLapSkiMark = p.skiTimeSec;
+          const finalLegBouts = isRelayLike ? p.boutHistory.slice(p.currentLeg * 2, p.currentLeg * 2 + 2) : null;
           p.lapSkiTimes.push({
             label: isRelayLike ? `Етап ${p.currentLeg + 1}` : `Коло ${p.lapSkiTimes.length + 1}`,
+            athId: isRelayLike ? p.athlete.id : p.id,
             athName: isRelayLike ? p.athlete.name : p.name,
-            skiSec: finalLapSki
+            skiSec: finalLapSki,
+            totalSec: isRelayLike ? ((isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec) : null,
+            boutsStr: isRelayLike ? finalLegBouts.map(b => b.misses).join('+') : null,
+            misses: isRelayLike ? finalLegBouts.reduce((s, b) => s + (b.misses || 0), 0) : null
           });
           p.finished = true;
           p.finishTime = (isPursuit ? p.startDelay : 0) + p.timeSec + p.penaltySec;
@@ -2967,13 +2995,14 @@
       if (p.nation === state.userNation) {
         if (race.shootingStrategy === 'careful') stratAcc = 2.6;
         else if (race.shootingStrategy === 'fast') stratAcc = -3.2;
-        const rifleAcc = rifleId === 'anschutz' ? 1.5 : 0;
+        const rifleAcc = rifleId === 'anschutz' ? 0.6 : 0;
         if (rifleId === 'anschutz') p.timeSec = Math.max(0, p.timeSec - 0.5);
-        coachBonus = (state.staff.shooting - 1) * 0.55 + ((state.staff.psych || 1) - 1) * 0.6 + rifleAcc;
+        coachBonus = (state.staff.shooting - 1) * 0.30 + ((state.staff.psych || 1) - 1) * 0.30 + rifleAcc;
       } else {
         const tierStr = getNationStrength(p.nation);
-        const aiLvl = tierStr >= 86 ? 4 : tierStr >= 81 ? 3 : 2;
-        coachBonus = (aiLvl - 1) * 0.55 + (aiLvl - 1) * 0.5;
+        const aiLvl = tierStr >= 87 ? 5 : tierStr >= 84 ? 4 : tierStr >= 80 ? 3 : 2;
+        const aiRifle = tierStr >= 85 ? 0.5 : tierStr >= 80 ? 0.25 : 0;
+        coachBonus = (aiLvl - 1) * 0.30 + (aiLvl - 1) * 0.30 + aiRifle;
       }
 
       const hitProb = Math.max(0.42, Math.min(0.985, (baseAcc - windPenalty - hrPenalty + composureBonus + stratAcc + coachBonus) / 100));
@@ -3141,10 +3170,35 @@
       }
     }
 
+    function findAthleteById(id) {
+      if (!id) return null;
+      const pools = [
+        state.menAthletes,
+        state.womenAthletes,
+        state.reserveMen,
+        state.reserveWomen,
+        state.ibuCupMen,
+        state.ibuCupWomen
+      ];
+      for (const list of pools) {
+        if (!Array.isArray(list)) continue;
+        const found = list.find(a => a && a.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
     function openAthleteProfileModal(ath) {
       if (!ath) return;
+      ensureSeasonBase(ath);
       const nation = NATIONS[ath.nation] || { flag: '🏁', name: ath.nation };
       const ovr = getOvr(ath);
+      const ovrDelta = ovr - (ath.seasonBase?.ovr ?? ovr);
+      const deltaBadge = (d) => {
+        if (!d) return '';
+        if (d > 0) return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-[10px] font-extrabold tabular-nums">+${d}</span>`;
+        return `<span class="ml-1 px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/35 text-[10px] font-extrabold tabular-nums">${d}</span>`;
+      };
       const acc = ath.shotsTotal > 0 ? Math.round((ath.shotsHit / ath.shotsTotal) * 100) + '%' : '—';
       const fatigue = Math.max(0, Math.min(100, Math.round(ath.fatigue || 0)));
       const hist = Array.isArray(ath.careerHistory) ? ath.careerHistory : [];
@@ -3471,7 +3525,7 @@
         }
       }
 
-      const physioRecovery = 10 + (state.staff.physio - 1) * 6;
+      const physioRecovery = 10 + (state.staff.physio - 1) * 3;
       state.athletes.forEach(a => {
         if (a.transferCooldown > 0) a.transferCooldown -= 1;
         if (a.nation === state.userNation) {
@@ -3524,44 +3578,115 @@
         const qIbu = getNationQuota(nCode).ibuStart;
         aiIbuList.push(...aiIbuByNat[nCode].sort((a, b) => getOvr(b) - getOvr(a)).slice(0, qIbu));
       });
-      const ibuParticipants = [...userIbuList, ...aiIbuList];
-      const ibuBouts = isRelayDiscipline(cfg.discipline) ? ['prone', 'standing'] : cfg.bouts;
-      const ibuDistKm = isRelayDiscipline(cfg.discipline) ? (state.gender === 'women' ? 7.5 : 10) : ((cfg.distanceM || 10000) / 1000);
+      let ibuParticipants = [...userIbuList, ...aiIbuList];
+      if (cfg.discipline === 'mass') {
+        ibuParticipants = ibuParticipants
+          .sort((a, b) => (b.ibuPoints || 0) - (a.ibuPoints || 0) || getOvr(b) - getOvr(a))
+          .slice(0, 30);
+      } else if (cfg.discipline === 'pursuit') {
+        ibuParticipants = ibuParticipants
+          .sort((a, b) => (b.ibuPoints || 0) - (a.ibuPoints || 0) || getOvr(b) - getOvr(a))
+          .slice(0, 60);
+      }
       const ibuCupPts = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
-      const ibuFinishers = ibuParticipants.map(a => {
-        const skiSpeed = 4.9 + (a.speed / 100) * 3.0 + (Math.random() * 0.28 - 0.14);
-        let totalTime = (ibuDistKm * 1000) / skiSpeed;
-        let misses = 0;
-        ibuBouts.forEach(bt => {
-          const acc = bt === 'prone' ? a.prone : a.standing;
-          const pHit = Math.max(0.45, Math.min(0.97, (acc - race.wind * 1.3 + (a.composure - 75) * 0.15) / 100));
-          let boutMiss = 0;
-          for (let s = 0; s < 5; s++) if (Math.random() >= pHit) boutMiss++;
-          misses += boutMiss;
-          totalTime += 25 + boutMiss * (cfg.penaltyType === 'minute' ? 60 : 23);
+      if (isRelayDiscipline(cfg.discipline)) {
+        const isSingleMixed = cfg.discipline === 'single_mixed';
+        const isMixed = cfg.discipline === 'mixed_relay' || isSingleMixed;
+        const legDistKm = isSingleMixed ? 3.75 : (cfg.discipline === 'mixed_relay' || state.gender === 'women' ? 6.0 : 7.5);
+        const ibuRelayTeams = [];
+        Object.keys(NATIONS).forEach(nCode => {
+          const getPool = (gk) => {
+            if (nCode === state.userNation) {
+              return [...((gk === 'women' ? state.reserveWomen : state.reserveMen) || [])].sort((a, b) => getOvr(b) - getOvr(a));
+            }
+            return ((gk === 'women' ? state.ibuCupWomen : state.ibuCupMen) || []).filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a));
+          };
+          let legs = [];
+          if (isSingleMixed) {
+            const w = getPool('women')[0], m = getPool('men')[0];
+            if (w && m) legs = [w, m, w, m];
+          } else if (isMixed) {
+            const ws = getPool('women').slice(0, 2), ms = getPool('men').slice(0, 2);
+            if (ws.length >= 2 && ms.length >= 2) legs = [ws[0], ws[1], ms[0], ms[1]];
+          } else {
+            const squad = getPool(state.gender).slice(0, 4);
+            if (squad.length >= 4) legs = squad;
+          }
+          if (legs.length < 4) return;
+          let totalTime = 0, totalMisses = 0, totalSpares = 0;
+          legs.forEach(a => {
+            const skiSpeed = 4.9 + (a.speed / 100) * 3.0 + (Math.random() * 0.28 - 0.14);
+            totalTime += (legDistKm * 1000) / skiSpeed;
+            ['prone', 'standing'].forEach(bt => {
+              const acc = bt === 'prone' ? a.prone : a.standing;
+              const pHit = Math.max(0.45, Math.min(0.97, (acc - race.wind * 1.3 + ((a.composure || 75) - 75) * 0.15) / 100));
+              let miss = 0;
+              for (let s = 0; s < 5; s++) if (Math.random() >= pHit) miss++;
+              let spares = 0;
+              let rem = miss;
+              for (let sp = 0; sp < 3 && rem > 0; sp++) {
+                spares++;
+                if (Math.random() < pHit) rem--;
+              }
+              totalSpares += spares;
+              totalMisses += rem;
+              totalTime += 25 + spares * 7 + rem * 23;
+            });
+          });
+          const avgOvr = Math.round(legs.reduce((s, x) => s + getOvr(x), 0) / legs.length);
+          ibuRelayTeams.push({ nation: nCode, legs, time: totalTime, misses: totalMisses, spares: totalSpares, ovr: avgOvr });
         });
-        return { ath: a, time: totalTime, misses };
-      }).sort((x, y) => x.time - y.time);
+        ibuRelayTeams.sort((x, y) => x.time - y.time);
+        state.ibuCupResults[cfg.id] = ibuRelayTeams.map((t, idx) => ({
+          rank: idx + 1,
+          id: t.legs[0]?.id || '',
+          name: `${NATIONS[t.nation].name} (IBU)`,
+          nation: t.nation,
+          ovr: t.ovr,
+          age: Math.round(t.legs.reduce((s, x) => s + x.age, 0) / t.legs.length),
+          time: t.time,
+          misses: `${t.misses}+${t.spares}`,
+          isRelay: true,
+          isUser: t.nation === state.userNation
+        }));
+      } else {
+        const ibuBouts = cfg.bouts;
+        const ibuDistKm = (cfg.distanceM || 10000) / 1000;
+        const ibuFinishers = ibuParticipants.map(a => {
+          const skiSpeed = 4.9 + (a.speed / 100) * 3.0 + (Math.random() * 0.28 - 0.14);
+          let totalTime = (ibuDistKm * 1000) / skiSpeed;
+          let misses = 0;
+          ibuBouts.forEach(bt => {
+            const acc = bt === 'prone' ? a.prone : a.standing;
+            const pHit = Math.max(0.45, Math.min(0.97, (acc - race.wind * 1.3 + (a.composure - 75) * 0.15) / 100));
+            let boutMiss = 0;
+            for (let s = 0; s < 5; s++) if (Math.random() >= pHit) boutMiss++;
+            misses += boutMiss;
+            totalTime += 25 + boutMiss * (cfg.penaltyType === 'minute' ? 60 : 23);
+          });
+          return { ath: a, time: totalTime, misses };
+        }).sort((x, y) => x.time - y.time);
 
-      ibuFinishers.forEach((row, idx) => {
-        const a = row.ath;
-        a.ibuRaces = (a.ibuRaces || 0) + 1;
-        a.ibuPoints = (a.ibuPoints || 0) + (idx < ibuCupPts.length ? ibuCupPts[idx] : 0);
-        if (idx === 0) a.ibuWins = (a.ibuWins || 0) + 1;
-        if (idx < 3) a.ibuPodiums = (a.ibuPodiums || 0) + 1;
-      });
+        ibuFinishers.forEach((row, idx) => {
+          const a = row.ath;
+          a.ibuRaces = (a.ibuRaces || 0) + 1;
+          a.ibuPoints = (a.ibuPoints || 0) + (idx < ibuCupPts.length ? ibuCupPts[idx] : 0);
+          if (idx === 0) a.ibuWins = (a.ibuWins || 0) + 1;
+          if (idx < 3) a.ibuPodiums = (a.ibuPodiums || 0) + 1;
+        });
 
-      state.ibuCupResults[cfg.id] = ibuFinishers.map((row, idx) => ({
-        rank: idx + 1,
-        id: row.ath.id,
-        name: row.ath.name,
-        nation: row.ath.nation,
-        ovr: getOvr(row.ath),
-        age: row.ath.age,
-        time: row.time,
-        misses: row.misses,
-        isUser: row.ath.nation === state.userNation
-      }));
+        state.ibuCupResults[cfg.id] = ibuFinishers.map((row, idx) => ({
+          rank: idx + 1,
+          id: row.ath.id,
+          name: row.ath.name,
+          nation: row.ath.nation,
+          ovr: getOvr(row.ath),
+          age: row.ath.age,
+          time: row.time,
+          misses: row.misses,
+          isUser: row.ath.nation === state.userNation
+        }));
+      }
       if (state.sponsor && !state.sponsor.bonusPaid) {
         const userTeamNow = state.athletes.filter(a => a.nation === state.userNation);
         if (state.sponsor.targetType === 'podiums') {
@@ -3754,25 +3879,33 @@
 
         // Progression / Regression based on Age & Potential (faster growth for regens)
         const clampStat = (v) => Math.max(42, Math.min(99, v));
-        if (a.isRegen || a.age <= 20) {
+        if (a.age <= 20) {
           const room = Math.max(0, a.pot - oldOvr);
           let gain = 0;
-          if (room >= 22) gain = 5 + Math.floor(Math.random() * 4);      // +5..+8
-          else if (room >= 12) gain = 4 + Math.floor(Math.random() * 3); // +4..+6
-          else if (room >= 4) gain = 2 + Math.floor(Math.random() * 2);  // +2..+3
+          if (room >= 16) gain = 2 + Math.floor(Math.random() * 2);      // +2..+3
+          else if (room >= 8) gain = 1 + Math.floor(Math.random() * 2);  // +1..+2
           else if (room > 0) gain = 1;
-          a.speed = clampStat(a.speed + gain);
-          a.prone = clampStat(a.prone + gain);
-          a.standing = clampStat(a.standing + Math.max(1, Math.round(gain * 0.9)));
-          a.stamina = clampStat(a.stamina + gain);
-          a.composure = clampStat(a.composure + Math.max(1, Math.round(gain * 0.7)));
+          gain = Math.min(3, gain, room);
+          if (gain > 0) {
+            a.speed = clampStat(a.speed + gain);
+            a.prone = clampStat(a.prone + gain);
+            a.standing = clampStat(a.standing + Math.max(1, Math.round(gain * 0.85)));
+            a.stamina = clampStat(a.stamina + gain);
+            a.composure = clampStat(a.composure + Math.max(1, Math.round(gain * 0.65)));
+          }
         } else if (a.age <= 23) {
           const room = Math.max(0, a.pot - oldOvr);
-          const gain = room > 8 ? 3 + Math.floor(Math.random() * 2) : room > 0 ? 1 + Math.floor(Math.random() * 2) : 0;
-          a.speed = clampStat(a.speed + gain);
-          a.prone = clampStat(a.prone + Math.ceil(gain * 0.85));
-          a.standing = clampStat(a.standing + Math.ceil(gain * 0.85));
-          a.stamina = clampStat(a.stamina + gain);
+          let gain = 0;
+          if (room >= 10) gain = 2 + (Math.random() < 0.45 ? 1 : 0);     // +2..+3
+          else if (room >= 4) gain = 1 + (Math.random() < 0.45 ? 1 : 0); // +1..+2
+          else if (room > 0) gain = 1;
+          gain = Math.min(3, gain, room);
+          if (gain > 0) {
+            a.speed = clampStat(a.speed + gain);
+            a.prone = clampStat(a.prone + Math.max(1, Math.round(gain * 0.85)));
+            a.standing = clampStat(a.standing + Math.max(1, Math.round(gain * 0.85)));
+            a.stamina = clampStat(a.stamina + gain);
+          }
         } else if (a.age <= 28) {
           const room = a.pot - oldOvr;
           const delta = room > 4 ? (Math.random() < 0.8 ? 2 : 1) : room > 1 ? (Math.random() < 0.7 ? 1 : 0) : (Math.random() < 0.2 ? -1 : 0);
@@ -3896,19 +4029,14 @@
 
           const room = Math.max(0, (r.pot || oldOvr + 6) - oldOvr);
           let gain = 0;
-          if (room >= 20) gain = 4 + Math.floor(Math.random() * 4);      // +4..+7
-          else if (room >= 12) gain = 3 + Math.floor(Math.random() * 3); // +3..+5
-          else if (room >= 5) gain = 2 + Math.floor(Math.random() * 2);  // +2..+3
-          else if (room > 0) gain = Math.random() < 0.65 ? 2 : 1;
+          if (room >= 16) gain = 2 + Math.floor(Math.random() * 2);      // +2..+3
+          else if (room >= 8) gain = 1 + Math.floor(Math.random() * 2);  // +1..+2
+          else if (room > 0) gain = 1;
 
-          // Bonus for active IBU Cup season & podiums
-          if (room > 0 && (ibuPodiums > 0 || ibuPts >= 200)) gain += 2;
-          else if (room > 0 && (ibuRaces >= 5 || ibuPts >= 80)) gain += 1;
+          // Modest bonus for a strong IBU Cup season
+          if (room > 0 && (ibuPodiums > 0 || ibuPts >= 150)) gain += 1;
 
-          // Small bonus from shooting/coaching staff
-          if (room > 0 && ((state.staff?.shooting || 1) >= 4 || (state.staff?.wax || 1) >= 4) && Math.random() < 0.5) gain += 1;
-
-          gain = Math.min(gain, Math.max(0, room));
+          gain = Math.min(4, gain, Math.max(0, room));
           if (gain > 0) {
             r.speed = Math.min(99, r.speed + gain);
             r.prone = Math.min(99, r.prone + gain);
@@ -3996,6 +4124,7 @@
       state.preseasonCamp = null;
       state.raceResults = {};
       state.lastSprintResults = null;
+      state.formRolledKey = null;
       state.pendingOffer = null;
       state.pendingCoachOffer = null;
       state.trainingPoints += 2;
@@ -4222,11 +4351,17 @@
       let rows = [...summary];
       if (modalAnalysisTab === 'ski') rows.sort((a, b) => a.skiTime - b.skiTime);
       else if (modalAnalysisTab === 'range') rows.sort((a, b) => a.rangeTime - b.rangeTime);
-      else if (modalAnalysisTab === 'laps' && lapCount > 0) {
-        rows.sort((a, b) => (a.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 99999) - (b.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 99999));
+      const isRelayModal = Boolean(modalCurrentCfg && isRelayDiscipline(modalCurrentCfg.discipline));
+      const getLapMetric = (row) => {
+        const lp = row.lapSkiTimes?.[modalAnalysisLapIdx];
+        if (!lp) return 99999;
+        return (isRelayModal && typeof lp.totalSec === 'number') ? lp.totalSec : (lp.skiSec ?? 99999);
+      };
+      if (modalAnalysisTab === 'laps' && lapCount > 0) {
+        rows.sort((a, b) => getLapMetric(a) - getLapMetric(b));
       }
       const fastestLapSki = (modalAnalysisTab === 'laps' && lapCount > 0)
-        ? Math.min(...rows.map(r => r.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 99999))
+        ? Math.min(...rows.map(r => getLapMetric(r)))
         : 0;
 
       const top3 = summary.slice(0, 3);
@@ -4253,7 +4388,7 @@
               const st = podiumStyles[idx];
               const gap = idx === 0 ? formatTime(p.time) : formatGap(p.time - bestTime);
               return `
-                <div class="rounded-xl p-3 border ${st.ring} flex items-center justify-between gap-2">
+                <div data-ath-id="${p.id || ''}" class="rounded-xl p-3 border ${st.ring} flex items-center justify-between gap-2 cursor-pointer hover:brightness-110 transition">
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                       <span class="text-base">${st.medal}</span>
@@ -4276,7 +4411,7 @@
             <div class="flex items-center gap-1 overflow-x-auto pb-0.5 scrollbar-thin">
               <button data-anatab="total" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'total' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">Фініш</button>
               <button data-anatab="ski" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'ski' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">⚡ Хід</button>
-              ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎿 Кола</button>` : ''}
+              ${lapCount > 0 ? `<button data-anatab="laps" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'laps' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">${isRelayModal ? '🤝 Етапи' : '🎿 Кола'}</button>` : ''}
               <button data-anatab="range" class="ana-tab-btn shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${modalAnalysisTab === 'range' ? 'bg-sky-600 text-white shadow' : 'bg-slate-800 text-slate-300'}">🎯 Рубіж</button>
             </div>
             <button type="button" id="anaFilterUserBtn" class="shrink-0 whitespace-nowrap px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition ${modalAnalysisOnlyUser ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'}">
@@ -4304,9 +4439,10 @@
                 mainVal = formatTime(r.skiTime);
                 gapVal = rank === 1 ? 'Найшвидший' : formatGap(r.skiTime - fastestSki);
               } else if (modalAnalysisTab === 'laps') {
-                const lt = r.lapSkiTimes?.[modalAnalysisLapIdx]?.skiSec ?? 0;
-                mainVal = formatTime(lt);
-                gapVal = rank === 1 ? 'Найшвидший' : formatGap(lt - fastestLapSki);
+                const lt = getLapMetric(r);
+                const safeLt = lt >= 99999 ? 0 : lt;
+                mainVal = formatTime(safeLt);
+                gapVal = rank === 1 ? (isRelayModal ? 'Лідер' : 'Найшвидший') : formatGap(safeLt - fastestLapSki);
               } else {
                 mainVal = formatTime(r.rangeTime);
                 gapVal = rank === 1 ? 'Найшвидший' : formatGap(r.rangeTime - fastestRange);
@@ -4315,12 +4451,14 @@
               const rowBg = isUser
                 ? 'bg-sky-500/20 border-l-2 border-l-sky-400'
                 : (visIdx % 2 === 1 ? 'bg-slate-900/40' : '');
-              const displayName = (modalAnalysisTab === 'laps' && r.lapSkiTimes?.[modalAnalysisLapIdx]?.athName)
-                ? r.lapSkiTimes[modalAnalysisLapIdx].athName
-                : r.name;
-              const missCls = r.misses === 0 ? 'text-emerald-400' : r.misses <= 2 ? 'text-amber-300' : 'text-rose-400';
+              const lapObj = modalAnalysisTab === 'laps' ? r.lapSkiTimes?.[modalAnalysisLapIdx] : null;
+              const displayName = (lapObj && lapObj.athName) ? lapObj.athName : r.name;
+              const rowAthId = (lapObj && lapObj.athId) ? lapObj.athId : (r.id || '');
+              const showBoutsStr = (lapObj && lapObj.boutsStr != null && lapObj.boutsStr !== '') ? lapObj.boutsStr : (r.boutsStr || r.misses);
+              const showMisses = (lapObj && typeof lapObj.misses === 'number') ? lapObj.misses : r.misses;
+              const missCls = showMisses === 0 ? 'text-emerald-400' : showMisses <= 2 ? 'text-amber-300' : 'text-rose-400';
               return `
-                <div class="px-2.5 py-2 flex items-center justify-between gap-2 ${rowBg}">
+                <div data-ath-id="${rowAthId}" class="px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-800/60 transition ${rowBg}">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-black shrink-0 ${rankCls}">${rank}</span>
                     <div class="min-w-0">
@@ -4331,8 +4469,8 @@
                       </div>
                       <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400">
                         <span class="ibu-bib">#${r.bib || '-'}</span>
-                        <span class="font-mono text-slate-300">${r.boutsStr || r.misses}</span>
-                        <span class="font-bold ${missCls}">(${r.misses})</span>
+                        <span class="font-mono text-slate-300">${showBoutsStr}</span>
+                        <span class="font-bold ${missCls}">(${showMisses})</span>
                       </div>
                     </div>
                   </div>
@@ -4806,9 +4944,18 @@
           if (m) relayLegIdx = Number(m[1]) - 1;
         }
         const activeLegAth = p.isRelay ? (p.legs[relayLegIdx] || p.athlete) : p.athlete;
-        const boutSlice = p.isRelay
-          ? (cpId !== 'live' ? p.boutHistory.slice(relayLegIdx * 2, relayLegIdx * 2 + 2) : p.boutHistory.slice(-2))
-          : p.boutHistory.slice(-4);
+        let boutSlice;
+        if (p.isRelay) {
+          if (cpId === 'live') {
+            boutSlice = p.boutHistory.slice(p.currentLeg * 2, p.currentLeg * 2 + 2);
+          } else if (cpId.endsWith('_r1')) {
+            boutSlice = p.boutHistory.slice(relayLegIdx * 2, relayLegIdx * 2 + 1);
+          } else {
+            boutSlice = p.boutHistory.slice(relayLegIdx * 2, relayLegIdx * 2 + 2);
+          }
+        } else {
+          boutSlice = p.boutHistory.slice(-4);
+        }
         const dots = boutSlice.map(b => {
           const cls = b.misses === 0 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : b.misses === 1 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
           return `<span class="px-1.5 py-0.2 rounded border text-[10px] font-mono font-bold ${cls}">${b.misses}</span>`;
@@ -4821,7 +4968,7 @@
         const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-900 text-slate-400';
 
         return `
-          <div class="py-1.5 px-2 flex items-center justify-between gap-2 rounded-lg transition tabular-nums ${
+          <div data-ath-id="${activeLegAth?.id || p.id || ''}" class="py-1.5 px-2 flex items-center justify-between gap-2 rounded-lg transition cursor-pointer hover:bg-slate-800/50 tabular-nums ${
             isFocus ? 'bg-amber-500/15 border border-amber-500/45 shadow-sm' : isUser ? 'bg-sky-500/10 border-l-2 border-l-sky-400' : 'even:bg-slate-900/30'
           }">
             <div class="flex items-center gap-1.5 min-w-0">
@@ -4868,7 +5015,7 @@
           completedIds.forEach(cid => {
             const c = RACES_CALENDAR.find(x => x.id === cid);
             if (c) {
-              const dLabel = isRelayDiscipline(c.discipline) ? 'Спринт IBU' : c.disciplineName;
+              const dLabel = c.disciplineName;
               opts.push(`<option value="${cid}" ${String(state.ibuViewMode) === String(cid) ? 'selected' : ''}>Гонка ${cid}: ${c.city} — ${dLabel}</option>`);
             }
           });
@@ -5275,11 +5422,11 @@
       renderHeaderBudget();
 
       const staffConfigs = [
-        { key: 'wax', title: 'Сервіс-бригада', desc: '+0.35% швидкості лиж', cost: (state.staff.wax || 1) * 75000, icon: 'snowflake' },
-        { key: 'shooting', title: 'Тренер стрільби', desc: '+0.55% до влучності', cost: (state.staff.shooting || 1) * 75000, icon: 'crosshair' },
-        { key: 'physio', title: 'Фізіотерапевт', desc: '+6% відновлення втоми', cost: (state.staff.physio || 1) * 60000, icon: 'heart-pulse' },
-        { key: 'psych', title: 'Психолог', desc: '+0.6% стійкості на рубежі', cost: (state.staff.psych || 1) * 65000, icon: 'brain' },
-        { key: 'scout', title: 'Скаут і академія', desc: '-10% ціни трансферів', cost: (state.staff.scout || 1) * 70000, icon: 'search' },
+        { key: 'wax', title: 'Сервіс-бригада', desc: '+0.18% швидкості лиж', cost: (state.staff.wax || 1) * 75000, icon: 'snowflake' },
+        { key: 'shooting', title: 'Тренер стрільби', desc: '+0.30% до влучності', cost: (state.staff.shooting || 1) * 75000, icon: 'crosshair' },
+        { key: 'physio', title: 'Фізіотерапевт', desc: '+3% відновлення втоми', cost: (state.staff.physio || 1) * 60000, icon: 'heart-pulse' },
+        { key: 'psych', title: 'Психолог', desc: '+0.30% стійкості на рубежі', cost: (state.staff.psych || 1) * 65000, icon: 'brain' },
+        { key: 'scout', title: 'Скаут і академія', desc: '-8% ціни трансферів', cost: (state.staff.scout || 1) * 70000, icon: 'search' },
         { key: 'media', title: 'Медіа-директор', desc: '+10% до призових гонок', cost: (state.staff.media || 1) * 80000, icon: 'megaphone' }
       ];
       document.getElementById('staffGrid').innerHTML = staffConfigs.map(s => {
@@ -5430,9 +5577,9 @@
               return `
               <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
                 <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
+                  <div data-ath-id="${r.id}" class="flex items-center justify-between gap-2 cursor-pointer group">
                     <div class="min-w-0">
-                      <div class="text-xs font-extrabold text-white truncate">${NATIONS[state.userNation].flag} ${r.name}</div>
+                      <div class="text-xs font-extrabold text-white group-hover:text-sky-300 transition truncate">${NATIONS[state.userNation].flag} ${r.name}</div>
                       <div class="text-[10px] text-slate-400 mt-0.5">Вік ${r.age} • Пот ${r.pot} • IBU ${r.ibuPoints || 0} оч. • Трен. ${trainsUsed}/5</div>
                     </div>
                     <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-black tabular-nums">${getOvr(r)}</span>
@@ -5598,8 +5745,8 @@
         const starTag = ovr >= 89 ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">⭐ Топ</span>' : '';
         return `
           <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white truncate">${NATIONS[a.nation].flag} ${a.name} <span class="text-sky-300">(${ovr})</span>${starTag}</div>
+            <div data-ath-id="${a.id}" class="min-w-0 flex-1 cursor-pointer group">
+              <div class="text-xs font-bold text-white group-hover:text-sky-300 transition truncate">${NATIONS[a.nation].flag} ${a.name} <span class="text-sky-300">(${ovr})</span>${starTag}</div>
               <div class="text-[10px] text-slate-400">Вік ${a.age} • Пот ${a.pot} • Хід ${a.speed}${onCd ? ` • <span class="text-rose-400">Відмова (${a.transferCooldown} г.)</span>` : ''}</div>
             </div>
             <button data-buy-ath="${a.id}" data-buy-fee="${fee}" ${canBuy ? '' : 'disabled'}
@@ -6330,13 +6477,12 @@
         }
       });
 
-      document.getElementById('standingsBody').addEventListener('click', (e) => {
-        const row = e.target.closest('.ath-row');
-        if (!row) return;
-        const id = row.dataset.ath;
-        const ath = state.athletes.find(a => a.id === id)
-          || (state.reserveAthletes || []).find(a => a.id === id)
-          || (state.ibuCupAthletes || []).find(a => a.id === id);
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('button:not(.ath-profile-btn), input, select, label, a')) return;
+        const trigger = e.target.closest('[data-ath-id], .ath-row[data-ath], .ath-profile-btn[data-profile-ath]');
+        if (!trigger) return;
+        const id = trigger.dataset.athId || trigger.dataset.ath || trigger.dataset.profileAth;
+        const ath = findAthleteById(id);
         if (ath) openAthleteProfileModal(ath);
       });
 
@@ -6418,7 +6564,7 @@
         }
         const profileBtn = e.target.closest('.ath-profile-btn');
         if (profileBtn) {
-          const ath = state.athletes.find(a => a.id === profileBtn.dataset.profileAth);
+          const ath = findAthleteById(profileBtn.dataset.profileAth);
           if (ath) openAthleteProfileModal(ath);
           return;
         }
