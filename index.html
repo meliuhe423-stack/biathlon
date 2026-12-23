@@ -109,6 +109,78 @@
 
   <main class="flex-1 w-full px-3 py-3.5 pb-24">
 
+    <!-- Global Pending Events & Offers Dock (visible on any tab) -->
+    <div id="pendingEventsDock" class="hidden mb-3.5 rounded-2xl border border-amber-400/35 bg-gradient-to-b from-slate-900/95 to-slate-950/95 shadow-xl shadow-black/40 overflow-hidden">
+      <button type="button" id="pendingEventsToggle" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/5 transition">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span class="text-xs font-black text-white truncate">Події та пропозиції</span>
+          <span id="pendingEventsCount" class="px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/35 text-[10px] font-black tabular-nums shrink-0">1</span>
+          <span id="pendingEventsTags" class="text-[10px] font-bold text-slate-400 truncate hidden sm:inline"></span>
+        </div>
+        <span id="pendingEventsChevron" class="text-[11px] font-extrabold text-sky-300 shrink-0 whitespace-nowrap">Сховати ▴</span>
+      </button>
+      <div id="pendingEventsBody" class="px-3 pb-3 space-y-2.5">
+        <!-- Pending Transfer Offer Card -->
+        <div id="transferOfferBanner" class="hidden rounded-2xl p-3.5 border border-amber-500/50 bg-gradient-to-br from-amber-500/15 via-slate-900/95 to-slate-950/95 space-y-3 shadow-lg shadow-amber-950/30">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/35 text-[9px] font-black uppercase tracking-wider text-amber-300">
+                🔥 Офіційна пропозиція • Трансфер
+              </div>
+              <h4 id="transferOfferTitle" class="text-sm font-black text-white mt-1.5 leading-tight">Запит на перехід спортсмена</h4>
+            </div>
+            <div id="transferOfferFeeBadge" class="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black tabular-nums whitespace-nowrap"></div>
+          </div>
+          <p id="transferOfferText" class="text-xs text-slate-300 leading-snug"></p>
+          <div id="transferOfferAthCard" class="hidden p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2 cursor-pointer hover:border-amber-400/50 transition">
+            <div class="min-w-0">
+              <div id="transferOfferAthName" class="text-xs font-extrabold text-white truncate"></div>
+              <div id="transferOfferAthMeta" class="text-[10px] text-slate-400 mt-0.5"></div>
+            </div>
+            <span id="transferOfferRoute" class="shrink-0 text-xs font-black text-amber-300 whitespace-nowrap"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="acceptOfferBtn" class="py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md shadow-emerald-900/40 transition">Прийняти (€)</button>
+            <button id="rejectOfferBtn" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">Відхилити</button>
+          </div>
+        </div>
+
+        <!-- Pending Coaching Job Offer Card -->
+        <div id="coachOfferBanner" class="hidden rounded-2xl p-3.5 border border-sky-400/55 bg-gradient-to-br from-sky-500/18 via-slate-900/95 to-slate-950/95 space-y-3 shadow-lg shadow-sky-950/35">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-[9px] font-black uppercase tracking-wider text-sky-300">
+                🏆 Кар’єрна пропозиція
+              </div>
+              <h4 id="coachOfferTitle" class="text-sm font-black text-white mt-1.5 leading-tight">Запрошення очолити збірну</h4>
+            </div>
+            <div id="coachOfferBonusBadge" class="shrink-0 px-2.5 py-1 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-black tabular-nums whitespace-nowrap"></div>
+          </div>
+          <p id="coachOfferText" class="text-xs text-slate-200 leading-snug"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="acceptCoachOfferBtn" class="py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-extrabold shadow-md shadow-sky-900/40 transition">Очолити</button>
+            <button id="rejectCoachOfferBtn" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">Залишитись</button>
+          </div>
+        </div>
+
+        <!-- Pending Manager Dilemma Card -->
+        <div id="dilemmaBanner" class="hidden rounded-2xl p-3.5 border border-purple-400/55 bg-gradient-to-br from-purple-500/18 via-slate-900/95 to-slate-950/95 space-y-2.5 shadow-lg shadow-purple-950/30">
+          <div>
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/35 text-[9px] font-black uppercase tracking-wider text-purple-300">
+              🎙️ Ситуація у збірній
+            </div>
+            <h4 id="dilemmaTitle" class="text-sm font-black text-white mt-1.5 leading-tight">Ситуація у збірній</h4>
+            <p id="dilemmaText" class="text-xs text-slate-200 mt-1 leading-snug"></p>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button id="dilemmaOptABtn" class="px-3 py-2.5 rounded-xl bg-purple-600/85 hover:bg-purple-500 text-white text-xs font-bold text-left transition border border-purple-400/30"></button>
+            <button id="dilemmaOptBBtn" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 text-left transition"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB: RACE -->
     <section id="tab-race" class="space-y-4">
       <!-- Stage Banner -->
@@ -157,40 +229,6 @@
         </div>
       </div>
 
-      <!-- Pending Transfer Offer Banner -->
-      <div id="transferOfferBanner" class="hidden panel rounded-2xl p-4 border-2 border-amber-500/60 bg-amber-950/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 shrink-0">
-            <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h4 class="text-sm font-extrabold text-amber-300">Трансферна пропозиція!</h4>
-            <p id="transferOfferText" class="text-xs text-slate-200"></p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="acceptOfferBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Прийняти (€)</button>
-          <button id="rejectOfferBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">Відхилити</button>
-        </div>
-      </div>
-
-      <!-- Pending Coaching Job Offer Banner -->
-      <div id="coachOfferBanner" class="hidden panel rounded-2xl p-4 border-2 border-sky-500/60 bg-sky-950/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center text-sky-400 shrink-0">
-            <i data-lucide="award" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h4 class="text-sm font-extrabold text-sky-300">Пропозиція очолити іншу збірну!</h4>
-            <p id="coachOfferText" class="text-xs text-slate-200"></p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="acceptCoachOfferBtn" class="px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Очолити</button>
-          <button id="rejectCoachOfferBtn" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700">Залишитись</button>
-        </div>
-      </div>
-
       <!-- Preseason Control Camp Banner (before Race 1) -->
       <div id="preseasonCampBanner" class="hidden panel rounded-2xl p-3.5 border-2 border-emerald-500/50 bg-emerald-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -201,21 +239,6 @@
           </div>
         </div>
         <button type="button" id="openPreseasonBannerBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Провести старти</button>
-      </div>
-
-      <!-- Pending Manager Dilemma Banner -->
-      <div id="dilemmaBanner" class="hidden panel rounded-2xl p-4 border-2 border-purple-500/60 bg-purple-950/30 space-y-2.5">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300 shrink-0 text-lg">🎙️</div>
-          <div class="min-w-0">
-            <h4 id="dilemmaTitle" class="text-sm font-extrabold text-purple-300">Ситуація у збірній</h4>
-            <p id="dilemmaText" class="text-xs text-slate-200 mt-0.5"></p>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button id="dilemmaOptABtn" class="px-3 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 text-white text-xs font-bold text-left transition"></button>
-          <button id="dilemmaOptBBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 text-left transition"></button>
-        </div>
       </div>
 
       <!-- Sleek Bento Tactics Dock -->
@@ -236,11 +259,39 @@
             <span id="waxLevelLabel" class="text-[10px] font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">Сервіс рів. 1</span>
           </div>
           <select id="focusAthleteSelect" class="w-full bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-sky-500"></select>
-          <div id="relayLineupBox" class="hidden grid grid-cols-2 gap-1.5">
-            <select data-leg="0" class="relay-leg-select bg-slate-950/90 border border-slate-700 rounded-xl px-2 py-1.5 text-[11px] font-semibold text-white"></select>
-            <select data-leg="1" class="relay-leg-select bg-slate-950/90 border border-slate-700 rounded-xl px-2 py-1.5 text-[11px] font-semibold text-white"></select>
-            <select data-leg="2" class="relay-leg-select bg-slate-950/90 border border-slate-700 rounded-xl px-2 py-1.5 text-[11px] font-semibold text-white"></select>
-            <select data-leg="3" class="relay-leg-select bg-slate-950/90 border border-slate-700 rounded-xl px-2 py-1.5 text-[11px] font-semibold text-white"></select>
+          <div id="relayLineupBox" class="hidden grid grid-cols-1 gap-1.5">
+            <div data-leg-card="0" class="relay-leg-card flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-500/40 transition">
+              <div data-leg-badge="0" class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/35 text-sky-300 text-xs font-black flex items-center justify-center shrink-0">1</div>
+              <div class="min-w-0 flex-1">
+                <select data-leg="0" class="relay-leg-select w-full bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
+                <div data-leg-meta="0" class="text-[10px] text-slate-400 mt-0.5 truncate"></div>
+              </div>
+              <button type="button" data-leg-profile="0" class="ath-profile-btn w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs flex items-center justify-center shrink-0 transition" title="Профіль спортсмена">👤</button>
+            </div>
+            <div data-leg-card="1" class="relay-leg-card flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-500/40 transition">
+              <div data-leg-badge="1" class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/35 text-sky-300 text-xs font-black flex items-center justify-center shrink-0">2</div>
+              <div class="min-w-0 flex-1">
+                <select data-leg="1" class="relay-leg-select w-full bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
+                <div data-leg-meta="1" class="text-[10px] text-slate-400 mt-0.5 truncate"></div>
+              </div>
+              <button type="button" data-leg-profile="1" class="ath-profile-btn w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs flex items-center justify-center shrink-0 transition" title="Профіль спортсмена">👤</button>
+            </div>
+            <div data-leg-card="2" class="relay-leg-card flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-sky-500/40 transition">
+              <div data-leg-badge="2" class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/35 text-sky-300 text-xs font-black flex items-center justify-center shrink-0">3</div>
+              <div class="min-w-0 flex-1">
+                <select data-leg="2" class="relay-leg-select w-full bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
+                <div data-leg-meta="2" class="text-[10px] text-slate-400 mt-0.5 truncate"></div>
+              </div>
+              <button type="button" data-leg-profile="2" class="ath-profile-btn w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs flex items-center justify-center shrink-0 transition" title="Профіль спортсмена">👤</button>
+            </div>
+            <div data-leg-card="3" class="relay-leg-card flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-amber-500/45 transition">
+              <div data-leg-badge="3" class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black flex items-center justify-center shrink-0">4</div>
+              <div class="min-w-0 flex-1">
+                <select data-leg="3" class="relay-leg-select w-full bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
+                <div data-leg-meta="3" class="text-[10px] text-slate-400 mt-0.5 truncate"></div>
+              </div>
+              <button type="button" data-leg-profile="3" class="ath-profile-btn w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-300 text-xs flex items-center justify-center shrink-0 transition" title="Профіль спортсмена">👤</button>
+            </div>
           </div>
           <p id="focusAthleteStats" class="text-[11px] text-slate-400 leading-snug"></p>
         </div>
@@ -252,6 +303,7 @@
               <span id="waxRecBadge" class="text-[9px] font-extrabold text-emerald-400 whitespace-nowrap truncate"></span>
             </div>
             <select id="waxSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
+              <option value="arctic" class="bg-slate-950">Арктика</option>
               <option value="cold" class="bg-slate-950">Холод</option>
               <option value="universal" class="bg-slate-950">Універсал</option>
               <option value="wet" class="bg-slate-950">Волога</option>
@@ -273,6 +325,17 @@
               <option value="fast" class="bg-slate-950">Швидко</option>
             </select>
           </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800/80">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[9px] font-extrabold uppercase text-slate-400 whitespace-nowrap">🎿 Шліфт</span>
+            <select id="grindSelect" class="bg-transparent text-[11px] font-bold text-white focus:outline-none cursor-pointer">
+              <option value="standard" class="bg-slate-950">Звичайна</option>
+              <option value="aggressive" class="bg-slate-950">Агресивна (+старт)</option>
+              <option value="durable" class="bg-slate-950">Стійка (+фініш)</option>
+            </select>
+          </div>
+          <span id="waxFeedbackBadge" class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap"></span>
         </div>
         </div>
       </div>
@@ -356,8 +419,8 @@
     <section id="tab-standings" class="hidden space-y-3">
       <div class="panel rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-black text-white leading-tight">Рейтинги</h2>
-          <div class="flex items-center gap-1.5">
+          <h2 class="text-base sm:text-lg font-black text-white leading-tight whitespace-nowrap">Рейтинги</h2>
+          <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" id="stOnlyUserBtn" class="hidden shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700 whitespace-nowrap">Наші</button>
             <details class="group relative">
             <summary class="list-none cursor-pointer text-[11px] font-bold text-slate-400 hover:text-slate-200 px-2 py-1 rounded-lg bg-slate-950/70 border border-slate-800 select-none">ℹ️ Позначення</summary>
@@ -368,6 +431,17 @@
             </div>
           </details>
           </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800">
+          <div class="flex items-center gap-0.5 p-0.5 rounded-lg bg-slate-900 border border-slate-700/80 shrink-0">
+            <button type="button" data-stgender="men" class="st-gender-btn px-2 py-1 rounded-md text-[10px] font-extrabold transition bg-sky-600 text-white whitespace-nowrap">👨 Чоловіки</button>
+            <button type="button" data-stgender="women" class="st-gender-btn px-2 py-1 rounded-md text-[10px] font-extrabold transition text-slate-400 hover:text-white whitespace-nowrap">👩 Жінки</button>
+          </div>
+          <select id="stSeasonSelect" aria-label="Вибір сезону" class="min-w-0 flex-1 max-w-[175px] px-2 py-1 rounded-lg text-[10px] font-extrabold bg-slate-900 border border-sky-500/40 text-sky-300 focus:outline-none focus:border-sky-400 cursor-pointer tabular-nums"></select>
+        </div>
+        <div id="stArchiveBanner" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-[11px] text-amber-200">
+          <span id="stArchiveBannerText" class="font-bold truncate"></span>
+          <button type="button" id="stBackToCurrentBtn" class="shrink-0 px-2 py-0.5 rounded-lg bg-amber-500/25 hover:bg-amber-500/35 text-amber-100 font-extrabold text-[10px] whitespace-nowrap">← Поточний</button>
         </div>
 
         <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
@@ -434,9 +508,6 @@
           <div class="flex items-center gap-1.5">
             <div class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold tabular-nums">
               €<span id="teamBudgetDisplay">250 000</span>
-            </div>
-            <div class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-extrabold tabular-nums">
-              🎯 <span id="trainingPointsDisplay">6</span> оч.
             </div>
           </div>
         </div>
@@ -664,7 +735,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[92%] max-w-[480px] z-50 space-y-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed top-[calc(env(safe-area-inset-top,0px)+var(--tg-safe-area-top,0px)+3.4rem)] left-1/2 -translate-x-1/2 w-[90%] max-w-[420px] z-[60] flex flex-col items-center pointer-events-none"></div>
 
   <script>
     // =========================================================================
@@ -1198,6 +1269,49 @@
       }));
     }
 
+    function _statHash(id, salt) {
+      const s = String(id || 'ath') + ':' + salt;
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+      return Math.abs(h);
+    }
+
+    function ensureAthleteStats(a) {
+      if (!a) return a;
+      if (typeof a.composure !== 'number') a.composure = Math.max(42, Math.min(99, Math.round(((a.prone || 70) + (a.standing || 70)) / 2)));
+      if (typeof a.rangeSpeed !== 'number') {
+        const base = ((a.prone || 70) + (a.standing || 70)) / 2;
+        const delta = (_statHash(a.id, 'rs') % 13) - 6;
+        a.rangeSpeed = Math.max(42, Math.min(99, Math.round(base + delta)));
+      }
+      if (typeof a.finishSprint !== 'number') {
+        const base = (a.speed || 70) * 0.65 + (a.stamina || 70) * 0.35;
+        const delta = (_statHash(a.id, 'fs') % 13) - 6;
+        a.finishSprint = Math.max(42, Math.min(99, Math.round(base + delta)));
+      }
+      if (typeof a.climbing !== 'number') {
+        const base = (a.speed || 70) * 0.55 + (a.stamina || 70) * 0.45;
+        const delta = (_statHash(a.id, 'cl') % 13) - 6;
+        a.climbing = Math.max(42, Math.min(99, Math.round(base + delta)));
+      }
+      return a;
+    }
+
+    function ensureAllAthletesStats() {
+      [state.menAthletes, state.womenAthletes, state.reserveMen, state.reserveWomen, state.ibuCupMen, state.ibuCupWomen].forEach(arr => {
+        if (Array.isArray(arr)) arr.forEach(ensureAthleteStats);
+      });
+    }
+
+    const TRAINING_FOCUSES = {
+      balanced:  { label: '⚖️ Баланс', mult: 1.0, weights: { speed: 0.16, prone: 0.14, standing: 0.14, stamina: 0.13, composure: 0.11, rangeSpeed: 0.11, finishSprint: 0.10, climbing: 0.11 } },
+      ski:       { label: '⛷️ Лижний хід', mult: 1.05, weights: { speed: 0.42, climbing: 0.26, finishSprint: 0.22, stamina: 0.10 } },
+      shooting:  { label: '🎯 Стрільба', mult: 1.05, weights: { prone: 0.30, standing: 0.30, rangeSpeed: 0.22, composure: 0.18 } },
+      endurance: { label: '🫁 Фізика / гори', mult: 1.05, weights: { stamina: 0.38, climbing: 0.32, speed: 0.20, composure: 0.10 } },
+      speed:     { label: '⚡ Фініш / темп', mult: 1.05, weights: { finishSprint: 0.36, rangeSpeed: 0.30, speed: 0.24, composure: 0.10 } },
+      rest:      { label: '🛌 Відновлення', mult: 0.22, weights: { speed: 0.13, prone: 0.13, standing: 0.13, stamina: 0.13, composure: 0.12, rangeSpeed: 0.12, finishSprint: 0.12, climbing: 0.12 } }
+    };
+
     function getOvr(a) {
       return Math.round(a.speed * 0.42 + a.prone * 0.22 + a.standing * 0.22 + a.stamina * 0.08 + a.composure * 0.06);
     }
@@ -1238,6 +1352,9 @@
         nation: nationCode,
         age,
         speed, prone, standing, stamina, composure, pot,
+        rangeSpeed: Math.max(42, Math.min(99, Math.round((prone + standing) / 2 + (Math.random() * 10 - 5)))),
+        finishSprint: Math.max(42, Math.min(99, Math.round(speed * 0.65 + stamina * 0.35 + (Math.random() * 10 - 5)))),
+        climbing: Math.max(42, Math.min(99, Math.round(speed * 0.55 + stamina * 0.45 + (Math.random() * 10 - 5)))),
         u23: true,
         isRegen: true,
         points: 0, ptsSprint: 0, ptsPursuit: 0, ptsIndividual: 0, ptsMass: 0,
@@ -1394,29 +1511,183 @@
         id: 'press_criticism',
         title: 'Прес-конференція: критика стрільби',
         text: 'Журналісти критикують точність збірної після останнього старту. Як реагуємо?',
-        optA: '🛡️ Захистити команду (+форма, +1 оч. тренувань, -€15 000 PR)',
-        optB: '🎯 Додатковий рубіж (+1 стійка випадковому атлету, +12% втоми основі)'
+        optA: '🛡️ Захистити команду (+форма 1 атлету, +XP фокусу, -€15 000)',
+        optB: '🎯 Додатковий рубіж (+1 стійка 1 атлету, +12% втоми основі)'
       },
       {
         id: 'wax_test',
         title: 'Пропозиція тест-бригади сервісу',
-        text: 'Незалежні тест-пілоти пропонують протестувати сніг перед наступним етапом.',
-        optA: '🧪 Найняти тест-бригаду (-€25 000, +1.5% ходу на наступну гонку)',
-        optB: '💼 Зекономити бюджет (+€10 000 економії)'
+        text: 'Незалежні тест-пілоти пропонують перевірити сніг перед наступним етапом.',
+        optA: '🧪 Найняти тест-бригаду (-€25 000, +0.35% ходу на 1 гонку)',
+        optB: '💼 Зекономити бюджет (+€10 000)'
       },
       {
         id: 'show_race',
         title: 'Запрошення на виставкову шоу-гонку',
         text: 'Організатори пропонують комерційний старт у паузі між етапами.',
         optA: '📺 Взяти участь (+€45 000 призових, +12% втоми основі)',
-        optB: '🏋️ Провести спокійне тренування (+2 оч. тренувань)'
+        optB: '🏋️ Спокійне тренування (+XP фокусу, -6% втоми)'
       },
       {
         id: 'minor_cold',
         title: 'Легка застуда в основі',
         text: 'Один із ваших біатлоністів скаржиться на втому та легкий нежить.',
-        optA: '🛌 Дати повний відпочинок (втома основи -18%, +форма)',
-        optB: '💊 Інтенсивне відновлення (-€15 000, +1 оч. тренувань, форма без змін)'
+        optA: '🛌 Дати повний відпочинок (-16% втоми основі)',
+        optB: '💊 Інтенсивне відновлення (-€15 000, +XP фокусу)'
+      },
+      {
+        id: 'ammo_batch',
+        title: 'Сумнівна партія набоїв',
+        text: 'Зброяр помітив нестабільну кучність у новій партії патронів.',
+        optA: '🔫 Замінити партію (-€20 000, без ризиків)',
+        optB: '⚠️ Залишити старі (безкоштовно, але -1 форма 1 атлету)'
+      },
+      {
+        id: 'altitude_camp',
+        title: 'Міні-збір у високогір’ї',
+        text: 'Є вікно для короткої підготовки на висоті 1800 м.',
+        optA: '⛰️ Поїхати в гори (-€20 000, +14% втоми, +1 витр. 1 атлету)',
+        optB: '🌲 Лишитись унизу (-10% втоми основі)'
+      },
+      {
+        id: 'sponsor_shoot',
+        title: 'Рекламна зйомка спонсора',
+        text: 'Партнер просить зняти команду в промо-ролику перед етапом.',
+        optA: '🎬 Зняти ролик (+€35 000, +10% втоми основі)',
+        optB: '🙅 Відмовитись (+XP фокусу, команда свіжа)'
+      },
+      {
+        id: 'rifle_service',
+        title: 'Регламентна перевірка гвинтівок',
+        text: 'Майстер пропонує повне налаштування спусків і лож.',
+        optA: '🔧 Повний сервіс (-€18 000, +1 леж. або стійка 1 атлету)',
+        optB: '⏱️ Швидке налаштування (безкоштовно, +4% втоми)'
+      },
+      {
+        id: 'youth_sparring',
+        title: 'Спаринг із юніорами академії',
+        text: 'Тренер резерву просить спільне тренування з основою.',
+        optA: '🌱 Залучити юніорів (+1 скіл 1 юніору, +6% втоми основі)',
+        optB: '🔒 Закрите тренування (-8% втоми основі)'
+      },
+      {
+        id: 'flight_delay',
+        title: 'Затримка рейсу на етап',
+        text: 'Погода зіпсувалась — команда може застрягти в аеропорту.',
+        optA: '✈️ Орендувати чартер (-€30 000, без втоми, +форма 1 атлету)',
+        optB: '🕒 Летіти звичайним рейсом (+12% втоми основі)'
+      },
+      {
+        id: 'fans_meet',
+        title: 'Зустріч із вболівальниками',
+        text: 'Фан-клуб запрошує команду на автограф-сесію після тренування.',
+        optA: '🤝 Прийти всією основою (+€22 000, +форма 1 атлету, +7% втоми)',
+        optB: '📣 Відправити представників (+€8 000, без втоми)'
+      },
+      {
+        id: 'poles_promo',
+        title: 'Тест полегшених палиць',
+        text: 'Виробник пропонує випробувати нові карбонові палиці на одну гонку.',
+        optA: '🥢 Протестувати (-€12 000, +0.25% ходу на 1 гонку)',
+        optB: '✅ Лишити перевірені (+€5 000 бонус партнера)'
+      },
+      {
+        id: 'psychologist_visit',
+        title: 'Візит спортивного психолога',
+        text: 'Після нервових фінішів фахівець пропонує роботу зі стресостійкістю.',
+        optA: '🧠 Провести сесію (-€18 000, +1 холоднокр. 1 атлету)',
+        optB: '💬 Поговорити самотужки (-5% втоми основі)'
+      },
+      {
+        id: 'massage_therapist',
+        title: 'Додатковий масажист на етапі',
+        text: 'Графік щільний, і вільний фізіотерапевт готовий допомогти збірній.',
+        optA: '💆 Найняти на етап (-€16 000, -18% втоми основі)',
+        optB: '📋 Обійтись своїм штабом (+€4 000 економії)'
+      },
+      {
+        id: 'video_analysis',
+        title: 'Відеорозбір роботи на рубежі',
+        text: 'Аналітик помітив зайві рухи під час перезарядки у кількох спортсменів.',
+        optA: '🎥 Поглиблений розбір (+1 швидкостр. 1 атлету, +8% втоми)',
+        optB: '⚡ Короткий брифінг (+XP фокусу без втоми)'
+      },
+      {
+        id: 'sprint_finish_drill',
+        title: 'Тренування фінішного коридору',
+        text: 'Траса має швидку фінішну пряму — можна відпрацювати спурт.',
+        optA: '🏁 Серія прискорень (+1 спурт 1 атлету, +10% втоми)',
+        optB: '🧘 Легка заминка (-7% втоми основі)'
+      },
+      {
+        id: 'hill_intervals',
+        title: 'Інтервали на крутому підйомі',
+        text: 'На наступному етапі очікується важкий профіль траси.',
+        optA: '⛰️ Інтервали в гору (+1 підйоми 1 атлету, +11% втоми)',
+        optB: '🎿 Рівнинне катання (+XP фокусу без втоми)'
+      },
+      {
+        id: 'hotel_upgrade',
+        title: 'Покращення готелю біля стадіону',
+        text: 'З’явилися вільні номери прямо поруч зі стрільбищем — мінус 40 хв дороги.',
+        optA: '🏨 Переїхати (-€22 000, -10% втоми, +форма 1 атлету)',
+        optB: '🚌 Лишитись у старому готелі (+€6 000 економії)'
+      },
+      {
+        id: 'wind_tunnel',
+        title: 'Перевірка нових комбінезонів',
+        text: 'Екіпірувальник привіз зразки з кращою аеродинамікою для спуску.',
+        optA: '🧥 Орендувати комплект (-€14 000, +0.25% ходу на 1 гонку)',
+        optB: '📦 Залишити звичну форму (+€4 000 бонус)'
+      },
+      {
+        id: 'local_tv_interview',
+        title: 'Прямий ефір для місцевого ТБ',
+        text: 'Телеканал готовий заплатити за включення лідера збірної перед гонкою.',
+        optA: '🎙️ Погодитись (+€24 000, +6% втоми основі)',
+        optB: '🔕 Зберегти тишу (+XP фокусу, -4% втоми)'
+      },
+      {
+        id: 'academy_talent_tip',
+        title: 'Додатковий збір для академії',
+        text: 'Тренер резерву просить трохи коштів на спаринг і тест лиж для юніорів.',
+        optA: '🎓 Профінансувати (-€14 000, великий +XP усій академії)',
+        optB: '⏳ Перенести на пізніше (без витрат)'
+      },
+      {
+        id: 'frozen_tracks',
+        title: 'Різке похолодання вночі',
+        text: 'Лижня стала жорсткою та льодяною — потрібне додаткове налаштування кантів.',
+        optA: '🧊 Спецобробка лиж (-€12 000, +0.20% ходу на 1 гонку)',
+        optB: '🛡️ Стандартна підготовка (-4% втоми основі)'
+      },
+      {
+        id: 'nutritionist_plan',
+        title: 'Меню спортивного дієтолога',
+        text: 'Нова програма харчування обіцяє швидше відновлення після стартів.',
+        optA: '🥗 Підключити на тиждень (-€15 000, -10% втоми, +XP фокусу)',
+        optB: '🍲 Звичайне меню (+€5 000 економії)'
+      },
+      {
+        id: 'equipment_sponsor_bonus',
+        title: 'Промо-акція лижного партнера',
+        text: 'Бренд пропонує зробити короткий огляд інвентарю для соцмереж.',
+        optA: '📸 Провести огляд (+€28 000, +5% втоми основі)',
+        optB: '💪 Віддати час тренуванню (+XP фокусу)'
+      },
+      {
+        id: 'bus_breakdown',
+        title: 'Поломка командного автобуса',
+        text: 'По дорозі на офіційне тренування автобус не завівся.',
+        optA: '🚕 Викликати трансфер (-€16 000, без втоми)',
+        optB: '🚶 Йти частину шляху пішки (+10% втоми основі)'
+      },
+      {
+        id: 'team_dinner',
+        title: 'Командна вечеря перед етапом',
+        text: 'Атмосфера в збірній робоча, але можна влаштувати вечір єднання.',
+        optA: '🍽️ Організувати вечерю (-€12 000, +форма 2 атлетам)',
+        optB: '🛌 Ранній відбій (-8% втоми основі)'
       }
     ];
 
@@ -1497,6 +1768,7 @@
       get athletes() { return this.gender === 'women' ? this.womenAthletes : this.menAthletes; },
       set athletes(val) { if (this.gender === 'women') this.womenAthletes = val; else this.menAthletes = val; },
       nationsPoints: {},
+      oppNationsPoints: {},
       prevNationsRanks: { men: null, women: null },
       defendingWorldChamps: { men: {}, women: {} },
       raceResults: {},
@@ -1533,6 +1805,7 @@
       unreadNews: 0,
       newsFilter: 'all',
       standingsView: 'overall',
+      selectedSeason: 'current',
       activeTab: 'race',
       teamSubTab: 'roster'
     };
@@ -1559,6 +1832,10 @@
       lastFrameTime: 0,
       lastUiSyncTime: 0,
       waxChoice: 'cold',
+      grindChoice: 'standard',
+      tempC: -5,
+      snowType: 'artificial',
+      optimalWax: 'cold',
       shootingStrategy: 'balanced',
       livePace: 'balanced',
       commentary: 'Готовність до старту.'
@@ -1580,6 +1857,7 @@
         menAthletes: state.menAthletes,
         womenAthletes: state.womenAthletes,
         nationsPoints: state.nationsPoints,
+        oppNationsPoints: state.oppNationsPoints || {},
         prevNationsRanks: state.prevNationsRanks,
         defendingWorldChamps: state.defendingWorldChamps,
         raceResults: state.raceResults,
@@ -1652,6 +1930,7 @@
       state.pendingCoachOffer = parsed.pendingCoachOffer || null;
       state.news = Array.isArray(parsed.news) ? parsed.news : [];
       state.unreadNews = typeof parsed.unreadNews === 'number' ? parsed.unreadNews : 0;
+      ensureAllAthletesStats();
       syncStage6Host();
       return true;
     }
@@ -2165,7 +2444,7 @@
     function renderTeamActionDot() {
       const dot = document.getElementById('teamActionDot');
       if (!dot) return;
-      const needsAttention = !state.sponsor || state.trainingPoints >= 3 || (!state.campCompleted && state.currentRaceIdx <= 2);
+      const needsAttention = !state.sponsor || (!state.campCompleted && state.currentRaceIdx <= 2);
       dot.classList.toggle('hidden', !needsAttention);
       const staffDot = document.getElementById('staffSubDot');
       const staffAttention = !state.sponsor || (!state.campCompleted && state.currentRaceIdx <= 2);
@@ -2527,21 +2806,26 @@
       return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
+    let _toastTimer = null;
     function showToast(msg, type = 'info') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
+      if (_toastTimer) { clearTimeout(_toastTimer); _toastTimer = null; }
+      container.innerHTML = '';
       const el = document.createElement('div');
       const colors = type === 'success'
-        ? 'bg-emerald-900/95 border-emerald-500/60 text-emerald-100'
+        ? 'bg-emerald-950/95 border-emerald-500/55 text-emerald-200'
         : type === 'warn'
-        ? 'bg-amber-900/95 border-amber-500/60 text-amber-100'
-        : 'bg-slate-800/95 border-sky-500/50 text-slate-100';
-      el.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 ${colors}`;
+        ? 'bg-amber-950/95 border-amber-500/55 text-amber-200'
+        : 'bg-slate-900/95 border-sky-500/45 text-slate-100';
+      el.className = `px-3 py-1.5 rounded-full border text-[11px] font-bold shadow-lg backdrop-blur-md transition-all duration-200 max-w-full text-center leading-tight ${colors}`;
       el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => {
+      _toastTimer = setTimeout(() => {
         el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+        el.style.transform = 'translateY(-4px)';
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 220);
+      }, 1800);
     }
 
     function openModal(title, htmlContent) {
@@ -2600,6 +2884,15 @@
       race.elapsedSimSec = 0;
       const wRoll = Math.random();
       race.weatherEvent = wRoll < 0.22 ? 'snow' : wRoll < 0.44 ? 'gusts' : 'clear';
+      race.tempC = cfg.tempC + Math.round((Math.random() - 0.5) * 4);
+      race.snowType = race.weatherEvent === 'snow'
+        ? (race.tempC >= 0 ? 'wet' : 'fresh')
+        : race.tempC >= 0
+        ? 'wet'
+        : race.tempC <= -6
+        ? 'icy'
+        : 'artificial';
+      race.optimalWax = getOptimalWaxByTemp(race.tempC);
       race.wind = cfg.windBase + (race.weatherEvent === 'gusts' ? 0.9 : 0);
       race.windDir = Math.random() > 0.5 ? 1 : -1;
       race.checkpoints = buildCheckpoints(cfg);
@@ -2930,6 +3223,7 @@
 
       if (race.status === 'idle') {
         race.waxChoice = document.getElementById('waxSelect').value;
+        race.grindChoice = document.getElementById('grindSelect')?.value || 'standard';
         race.shootingStrategy = document.getElementById('shootingStrategySelect').value;
         race.livePace = document.getElementById('initialPaceSelect').value;
         const focusP = getFocusParticipant();
@@ -2964,6 +3258,7 @@
       }
       if (race.status === 'idle') {
         race.waxChoice = document.getElementById('waxSelect').value;
+        race.grindChoice = document.getElementById('grindSelect')?.value || 'standard';
         race.shootingStrategy = document.getElementById('shootingStrategySelect').value;
         race.livePace = document.getElementById('initialPaceSelect').value;
         const focusP = getFocusParticipant();
@@ -3074,29 +3369,56 @@
         else if (p.pace === 'aggressive') { paceMult = 1.045; hrTarget = 175; staminaDrain = 0.025; }
 
         let waxBonus = 1.0;
-        const optMult = race.weatherEvent === 'snow' ? 1.018 : 1.012;
-        const badMult = race.weatherEvent === 'snow' ? 0.968 : 0.988;
+        const curTempC = typeof race.tempC === 'number' ? race.tempC : cfg.tempC;
+        const optWax = race.optimalWax || getOptimalWaxByTemp(curTempC);
+        const progress = Math.min(1, p.distance / Math.max(1, cfg.distanceM));
+        const isSnow = race.weatherEvent === 'snow';
+        const isWetSnow = race.snowType === 'wet';
         if (p.nation === state.userNation) {
+          const waxDiff = getWaxDiff(race.waxChoice, optWax);
+          const baseByDiff = isSnow
+            ? [1.016, 0.996, 0.976, 0.960]
+            : [1.012, 1.000, 0.986, 0.972];
+          let baseWax = baseByDiff[Math.min(3, waxDiff)];
+          const grind = race.grindChoice || 'standard';
+          if (grind === 'aggressive') baseWax += progress < 0.5 ? 0.004 : progress > 0.7 ? -0.004 : 0;
+          else if (grind === 'durable') baseWax += progress < 0.5 ? -0.0015 : 0.004;
+          if (progress > 0.5 && waxDiff >= 1) {
+            const decayPerStep = isWetSnow ? 0.008 : 0.004;
+            const decayMult = grind === 'durable' ? 0.5 : 1.0;
+            baseWax -= (progress - 0.5) * 2 * waxDiff * decayPerStep * decayMult;
+          }
           const waxTechBonus = (state.staff.wax - 1) * 0.0018;
           const skiId = state.equipment?.ski || 'base_ski';
           let skiBonus = 0;
-          if (skiId === 'fischer' && cfg.tempC <= -3) skiBonus = 0.004;
-          else if (skiId === 'rossignol' && cfg.tempC >= -2) skiBonus = 0.0045;
+          if (skiId === 'fischer' && curTempC <= -3) skiBonus = 0.004;
+          else if (skiId === 'rossignol' && curTempC >= -2) skiBonus = 0.0045;
           else if (skiId === 'salomon') skiBonus = 0.003;
           const tempBoost = state.nextRaceSpeedBoost || 0;
-          waxBonus = (race.waxChoice === cfg.waxOptimal ? optMult : badMult) + waxTechBonus + skiBonus + tempBoost;
+          waxBonus = baseWax + waxTechBonus + skiBonus + tempBoost;
         } else {
           const tierStr = getNationStrength(p.nation);
           const aiWaxLvl = tierStr >= 87 ? 5 : tierStr >= 84 ? 4 : tierStr >= 80 ? 3 : 2;
           const aiWaxTech = (aiWaxLvl - 1) * 0.0018;
           const aiSkiBonus = tierStr >= 86 ? 0.003 : tierStr >= 81 ? 0.0015 : 0;
-          const aiOptimal = ((p.bib + cfg.id) % 6 !== 0);
-          waxBonus = (aiOptimal ? optMult : badMult) + aiWaxTech + aiSkiBonus;
+          const aiRoll = (p.bib + cfg.id) % 8;
+          const aiDiff = aiRoll === 0 ? 2 : aiRoll <= 2 ? 1 : 0;
+          const baseByDiff = isSnow ? [1.016, 0.996, 0.976, 0.960] : [1.012, 1.000, 0.986, 0.972];
+          let baseWax = baseByDiff[aiDiff];
+          if (progress > 0.5 && aiDiff >= 1) {
+            baseWax -= (progress - 0.5) * 2 * aiDiff * (isWetSnow ? 0.006 : 0.003);
+          }
+          waxBonus = baseWax + aiWaxTech + aiSkiBonus;
         }
 
         const staminaFactor = 0.90 + 0.10 * Math.min(1, p.staminaLeft / 90);
         const lapFactor = p.lapFactors ? (p.lapFactors[p.boutsDone] || 1.0) : 1.0;
-        const currentSpeed = baseSpeed * paceMult * waxBonus * staminaFactor * lapFactor;
+        const progNow = Math.min(1, p.distance / Math.max(1, cfg.distanceM));
+        const clStat = typeof p.athlete.climbing === 'number' ? p.athlete.climbing : p.athlete.speed;
+        const fsStat = typeof p.athlete.finishSprint === 'number' ? p.athlete.finishSprint : p.athlete.speed;
+        const climbMult = (progNow >= 0.25 && progNow <= 0.70) ? (1 + (clStat - 75) * 0.0007) : 1.0;
+        const sprintMult = progNow >= 0.85 ? (1 + (fsStat - 75) * 0.0012) : 1.0;
+        const currentSpeed = baseSpeed * paceMult * waxBonus * staminaFactor * lapFactor * climbMult * sprintMult;
 
         p.staminaLeft = Math.max(5, p.staminaLeft - staminaDrain * simDt * (100 / p.athlete.stamina));
         p.heartRate += (hrTarget - p.heartRate) * Math.min(1, simDt * 0.15);
@@ -3155,7 +3477,9 @@
               if (race.shootingStrategy === 'careful') stratTime = 5;
               else if (race.shootingStrategy === 'fast') stratTime = -4;
             }
-            p.rangeTimer = Math.max(16, 23.5 + stratTime + Math.random() * 4);
+            const rsStat = typeof p.athlete.rangeSpeed === 'number' ? p.athlete.rangeSpeed : 75;
+            const rsAdj = (80 - rsStat) * 0.14;
+            p.rangeTimer = Math.max(12, Math.min(34, 23.5 + stratTime + rsAdj + Math.random() * 4));
           }
         }
 
@@ -3397,21 +3721,31 @@
 
     function resetSeasonBase(ath) {
       if (!ath) return;
+      ensureAthleteStats(ath);
       ath.seasonBase = {
         speed: ath.speed,
         prone: ath.prone,
         standing: ath.standing,
         stamina: ath.stamina,
-        composure: ath.composure || 75,
+        composure: ath.composure,
+        rangeSpeed: ath.rangeSpeed,
+        finishSprint: ath.finishSprint,
+        climbing: ath.climbing,
         ovr: getOvr(ath)
       };
     }
 
     function ensureSeasonBase(ath) {
       if (!ath) return;
+      ensureAthleteStats(ath);
       if (!ath.seasonBase || typeof ath.seasonBase.ovr !== 'number') {
         resetSeasonBase(ath);
+        return;
       }
+      if (typeof ath.seasonBase.rangeSpeed !== 'number') ath.seasonBase.rangeSpeed = ath.rangeSpeed;
+      if (typeof ath.seasonBase.finishSprint !== 'number') ath.seasonBase.finishSprint = ath.finishSprint;
+      if (typeof ath.seasonBase.climbing !== 'number') ath.seasonBase.climbing = ath.climbing;
+      if (typeof ath.seasonBase.composure !== 'number') ath.seasonBase.composure = ath.composure;
     }
 
     function findAthleteById(id) {
@@ -3585,11 +3919,16 @@
           </div>
 
           <div class="p-3 rounded-2xl bg-slate-900/95 border border-slate-800 space-y-2.5">
-            ${statBar('⛷️ Лижний хід', ath.speed, 'bg-gradient-to-r from-sky-500 to-cyan-300', ath.seasonBase?.speed ?? ath.speed)}
-            ${statBar('🎯 Стрільба лежачи', ath.prone, 'bg-gradient-to-r from-emerald-500 to-teal-300', ath.seasonBase?.prone ?? ath.prone)}
-            ${statBar('🎯 Стрільба стоячи', ath.standing, 'bg-gradient-to-r from-indigo-500 to-sky-400', ath.seasonBase?.standing ?? ath.standing)}
-            ${statBar('🫁 Витривалість', ath.stamina, 'bg-gradient-to-r from-amber-500 to-yellow-300', ath.seasonBase?.stamina ?? ath.stamina)}
-            ${statBar('🧠 Холоднокровність', ath.composure || 75, 'bg-gradient-to-r from-fuchsia-500 to-pink-400', ath.seasonBase?.composure ?? (ath.composure || 75))}
+            <div class="grid grid-cols-2 gap-x-3 gap-y-2.5">
+              ${statBar('⛷️ Хід', ath.speed, 'bg-gradient-to-r from-sky-500 to-cyan-300', ath.seasonBase?.speed ?? ath.speed)}
+              ${statBar('🫁 Витрив.', ath.stamina, 'bg-gradient-to-r from-amber-500 to-yellow-300', ath.seasonBase?.stamina ?? ath.stamina)}
+              ${statBar('🎯 Лежачи', ath.prone, 'bg-gradient-to-r from-emerald-500 to-teal-300', ath.seasonBase?.prone ?? ath.prone)}
+              ${statBar('🎯 Стоячи', ath.standing, 'bg-gradient-to-r from-indigo-500 to-sky-400', ath.seasonBase?.standing ?? ath.standing)}
+              ${statBar('🧠 Холоднокр.', ensureAthleteStats(ath).composure, 'bg-gradient-to-r from-fuchsia-500 to-pink-400', ath.seasonBase?.composure ?? ath.composure)}
+              ${statBar('⚡ Швидкостр.', ensureAthleteStats(ath).rangeSpeed, 'bg-gradient-to-r from-lime-500 to-emerald-400', ath.seasonBase?.rangeSpeed ?? ath.rangeSpeed)}
+              ${statBar('🏁 Спурт', ensureAthleteStats(ath).finishSprint, 'bg-gradient-to-r from-rose-500 to-orange-400', ath.seasonBase?.finishSprint ?? ath.finishSprint)}
+              ${statBar('⛰️ Підйоми', ensureAthleteStats(ath).climbing, 'bg-gradient-to-r from-violet-500 to-purple-400', ath.seasonBase?.climbing ?? ath.climbing)}
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 text-center">
@@ -3785,6 +4124,55 @@
       return false;
     }
 
+    function simulateOppositeGenderRace(cfg) {
+      if (!cfg || isRelayDiscipline(cfg.discipline)) return;
+      const oppPool = state.gender === 'women' ? state.menAthletes : state.womenAthletes;
+      if (!Array.isArray(oppPool) || !oppPool.length) return;
+      const bouts = cfg.discipline === 'individual' ? 4 : cfg.discipline === 'sprint' ? 2 : 4;
+      const pool = cfg.discipline === 'mass'
+        ? [...oppPool].sort((a, b) => (b.points || 0) - (a.points || 0) || getOvr(b) - getOvr(a)).slice(0, 30)
+        : [...oppPool];
+      const results = pool.map(a => {
+        ensureAthleteStats(a);
+        const skiScore = a.speed * 0.72 + a.stamina * 0.14 + (a.climbing || 75) * 0.08 + (a.finishSprint || 75) * 0.06;
+        const shootProb = (a.prone * 0.48 + a.standing * 0.52) / 100;
+        const shots = bouts * 5;
+        let misses = 0;
+        const missPenalty = cfg.discipline === 'individual' ? 60 : 22;
+        for (let i = 0; i < shots; i++) {
+          if (Math.random() > Math.min(0.97, Math.max(0.55, shootProb + ((a.composure || 75) - 75) * 0.0012))) misses++;
+        }
+        const formBonus = (a.form || 0) * 0.65;
+        const randNoise = (Math.random() - 0.5) * 9.5;
+        const totalScore = skiScore + formBonus + randNoise - misses * (missPenalty / 10.5);
+        return { a, totalScore };
+      });
+      results.sort((x, y) => y.totalScore - x.totalScore);
+      const ptsTable = cfg.discipline === 'mass' ? IBU_POINTS_30 : IBU_POINTS_40;
+      if (!state.oppNationsPoints) state.oppNationsPoints = {};
+      const oppNationCount = {};
+      results.forEach((r, idx) => {
+        const pts = ptsTable[idx] || 0;
+        r.a.points = (r.a.points || 0) + pts;
+        const nc = r.a.nation;
+        oppNationCount[nc] = (oppNationCount[nc] || 0) + 1;
+        if (oppNationCount[nc] <= 3 && pts > 0) {
+          state.oppNationsPoints[nc] = (state.oppNationsPoints[nc] || 0) + pts;
+        }
+        if (cfg.discipline === 'sprint') r.a.ptsSprint = (r.a.ptsSprint || 0) + pts;
+        else if (cfg.discipline === 'pursuit') r.a.ptsPursuit = (r.a.ptsPursuit || 0) + pts;
+        else if (cfg.discipline === 'individual') r.a.ptsIndividual = (r.a.ptsIndividual || 0) + pts;
+        else if (cfg.discipline === 'mass') r.a.ptsMass = (r.a.ptsMass || 0) + pts;
+        r.a.races = (r.a.races || 0) + 1;
+        if (idx === 0) r.a.wins = (r.a.wins || 0) + 1;
+        if (idx < 3) {
+          r.a.podiums = (r.a.podiums || 0) + 1;
+          if (cfg.isOlympic) r.a.olympicMedals = (r.a.olympicMedals || 0) + 1;
+          else if (cfg.isWorldChamp) r.a.wcMedals = (r.a.wcMedals || 0) + 1;
+        }
+      });
+    }
+
     function finishRace() {
       race.status = 'finished';
       if (race.animFrameId) {
@@ -3821,8 +4209,15 @@
             const basePrize = idx === 0 ? 150000 : idx === 1 ? 110000 : idx === 2 ? 80000 : 40000;
             earnedBudget += Math.round(basePrize * wcMult);
           }
+          const seenLegs = new Set();
           p.legs.forEach(a => {
-            a.fatigue = Math.min(90, a.fatigue + 16);
+            if (!a || seenLegs.has(String(a.id))) return;
+            seenLegs.add(String(a.id));
+            const stamMod = 1 + (80 - (a.stamina || 80)) * 0.008;
+            const ageMod = (a.age || 25) >= 31 ? 1.1 : (a.age || 25) <= 23 ? 0.92 : 1.0;
+            const randMod = 0.9 + Math.random() * 0.2;
+            const legFat = Math.max(8, Math.round(16 * stamMod * ageMod * randMod));
+            a.fatigue = Math.min(90, a.fatigue + legFat);
             if (idx < 3 && (cfg.isOlympic || cfg.isWorldChamp)) {
               const mEmoji = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
               const evTag = cfg.isOlympic ? 'ОІ' : 'ЧС';
@@ -3864,7 +4259,12 @@
             }
           }
 
-          const fatigueGain = cfg.discipline === 'individual' ? 26 : cfg.discipline === 'mass' ? 22 : 16;
+          const baseFatigue = cfg.discipline === 'individual' ? 26 : cfg.discipline === 'mass' ? 22 : 16;
+          const stamMod = 1 + (80 - (p.athlete.stamina || 80)) * 0.008;
+          const ageMod = (p.athlete.age || 25) >= 31 ? 1.1 : (p.athlete.age || 25) <= 23 ? 0.92 : 1.0;
+          const paceMod = p.pace === 'aggressive' ? 1.15 : p.pace === 'conservative' ? 0.88 : 1.0;
+          const randMod = 0.92 + Math.random() * 0.16;
+          const fatigueGain = Math.max(8, Math.round(baseFatigue * stamMod * ageMod * paceMod * randMod));
           p.athlete.fatigue = Math.min(95, p.athlete.fatigue + fatigueGain);
           if (idx < 10) p.athlete.form = Math.min(4, p.athlete.form + 1);
           else if (idx > 45) p.athlete.form = Math.max(-3, p.athlete.form - 1);
@@ -3927,13 +4327,80 @@
       state.athletes.forEach(a => {
         if (a.transferCooldown > 0) a.transferCooldown -= 1;
         if (a.nation === state.userNation) {
-          if (a.rested) { a.fatigue = Math.max(0, a.fatigue - physioRecovery * 2.2); a.rested = false; }
-          else a.fatigue = Math.max(0, a.fatigue - physioRecovery * 0.45);
+          const restFocusBonus = a.trainFocus === 'rest' ? 6 : 0;
+          if (a.rested) { a.fatigue = Math.max(0, a.fatigue - physioRecovery * 2.2 - restFocusBonus); a.rested = false; }
+          else a.fatigue = Math.max(0, a.fatigue - physioRecovery * 0.45 - restFocusBonus);
         } else {
           a.fatigue = Math.max(0, a.fatigue - 10);
         }
       });
 
+      // Automatic focus-based training progression after every race
+      const rankMap = new Map();
+      const isRel = isRelayDiscipline(cfg.discipline);
+      ranked.forEach((p, idx) => {
+        const pos = idx + 1;
+        if (isRel && Array.isArray(p.legs)) {
+          p.legs.forEach(la => { if (la && !rankMap.has(String(la.id))) rankMap.set(String(la.id), pos); });
+        } else if (p.athlete) {
+          rankMap.set(String(p.athlete.id), pos);
+        }
+      });
+      const statShortNames = { speed: 'Хід', prone: 'Леж.', standing: 'Стійка', stamina: 'Витрив.', composure: 'Холоднокр.', rangeSpeed: 'Швидкостр.', finishSprint: 'Спурт', climbing: 'Підйоми' };
+      const focusGains = [];
+      const userMain = state.athletes.filter(a => a.nation === state.userNation);
+      const userRes = state.reserveAthletes || [];
+      const applyXp = (ath, isReserve) => {
+        ensureAthleteStats(ath);
+        if (!ath.trainFocus) ath.trainFocus = 'balanced';
+        if (!ath.trainProg) ath.trainProg = {};
+        const focus = TRAINING_FOCUSES[ath.trainFocus] || TRAINING_FOCUSES.balanced;
+        const pos = rankMap.get(String(ath.id));
+        const raced = typeof pos === 'number';
+        let perfMult = 0.35; // did not race -> grows noticeably slower
+        if (raced) {
+          if (pos <= 3) perfMult = 1.65;
+          else if (pos <= 10) perfMult = 1.40;
+          else if (pos <= 25) perfMult = 1.20;
+          else if (pos <= 40) perfMult = 1.10;
+          else perfMult = 1.0;
+        } else if (isReserve) {
+          perfMult = 0.65; // reserve juniors still train regularly in academy
+        }
+        const ovr = getOvr(ath);
+        const pot = ath.pot || ovr;
+        const potGap = Math.max(0, pot - ovr);
+        let potAgeMult = 0.18;
+        if (potGap > 0) {
+          const ageMult = ath.age <= 21 ? 1.40 : ath.age <= 24 ? 1.20 : ath.age <= 27 ? 1.0 : 0.78;
+          const gapMult = Math.min(1.65, 0.72 + potGap * 0.045);
+          const ceilMult = pot >= 88 ? 1.15 : pot >= 82 ? 1.08 : pot >= 74 ? 1.0 : 0.88;
+          potAgeMult = ageMult * gapMult * ceilMult;
+        }
+        const baseXp = 28 * perfMult * potAgeMult * (focus.mult || 1.0);
+        const weights = focus.weights;
+        Object.keys(weights).forEach(st => {
+          const curVal = ath[st] || 0;
+          if (curVal >= 99) return;
+          const statCapMult = curVal >= pot + 3 ? 0.45 : curVal >= pot ? 0.70 : 1.0;
+          const add = baseXp * weights[st] * statCapMult * (0.8 + Math.random() * 0.4);
+          ath.trainProg[st] = (ath.trainProg[st] || 0) + add;
+          if (ath.trainProg[st] >= 100 && (ath[st] || 0) < 99) {
+            ath[st] += 1;
+            ath.trainProg[st] = Math.round(ath.trainProg[st] - 100);
+            focusGains.push(`${ath.name.split(' ')[1] || ath.name} (+1 ${statShortNames[st] || st})`);
+          }
+        });
+      };
+      userMain.forEach(a => applyXp(a, false));
+      userRes.forEach(r => applyXp(r, true));
+      if (focusGains.length) {
+        const preview = focusGains.slice(0, 3).join(', ') + (focusGains.length > 3 ? ` +${focusGains.length - 3}` : '');
+        addNews('career', '📈 Автопрогрес на тренуваннях', `${NATIONS[state.userNation].flag} ${focusGains.join(', ')}.`, true);
+        showToast(`📈 Прогрес: ${preview}`, 'success');
+      }
+
+      simulateOppositeGenderRace(cfg);
       earnedBudget = Math.round(earnedBudget * (1 + ((state.staff.media || 1) - 1) * 0.10));
       state.budget += earnedBudget;
       state.nextRaceSpeedBoost = 0;
@@ -4290,6 +4757,9 @@
             a.standing = clampStat(a.standing + Math.max(1, Math.round(gain * 0.85)));
             a.stamina = clampStat(a.stamina + gain);
             a.composure = clampStat(a.composure + Math.max(1, Math.round(gain * 0.65)));
+            a.rangeSpeed = clampStat((a.rangeSpeed || 72) + Math.max(1, Math.round(gain * 0.65)));
+            a.finishSprint = clampStat((a.finishSprint || 72) + Math.max(1, Math.round(gain * 0.65)));
+            a.climbing = clampStat((a.climbing || 72) + Math.max(1, Math.round(gain * 0.70)));
           }
         } else if (a.age <= 23) {
           const room = Math.max(0, a.pot - oldOvr);
@@ -4303,6 +4773,9 @@
             a.prone = clampStat(a.prone + Math.max(1, Math.round(gain * 0.85)));
             a.standing = clampStat(a.standing + Math.max(1, Math.round(gain * 0.85)));
             a.stamina = clampStat(a.stamina + gain);
+            a.rangeSpeed = clampStat((a.rangeSpeed || 72) + Math.round(gain * 0.55));
+            a.finishSprint = clampStat((a.finishSprint || 72) + Math.round(gain * 0.55));
+            a.climbing = clampStat((a.climbing || 72) + Math.round(gain * 0.65));
           }
         } else if (a.age <= 28) {
           const room = a.pot - oldOvr;
@@ -4388,6 +4861,50 @@
         if (u23Winner.nation === state.userNation) state.managerCareer.u23Globes += 1;
       }
 
+      const snapIbuPool = [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])];
+      const snapIbuDisc = {};
+      const snapIbuPtsTable = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
+      Object.keys(state.ibuCupResults || {}).forEach(cid => {
+        const c = RACES_CALENDAR.find(x => String(x.id) === String(cid));
+        if (!c) return;
+        const mapped = isRelayDiscipline(c.discipline) ? 'sprint' : c.discipline;
+        if (!snapIbuDisc[mapped]) snapIbuDisc[mapped] = {};
+        (state.ibuCupResults[cid] || []).forEach((row, idx) => {
+          if (!snapIbuDisc[mapped][row.id]) snapIbuDisc[mapped][row.id] = { pts: 0, wins: 0, podiums: 0, races: 0 };
+          snapIbuDisc[mapped][row.id].pts += snapIbuPtsTable[idx] || 0;
+          snapIbuDisc[mapped][row.id].races += 1;
+          if (idx === 0) snapIbuDisc[mapped][row.id].wins += 1;
+          if (idx < 3) snapIbuDisc[mapped][row.id].podiums += 1;
+        });
+      });
+      const seasonSnapshot = {
+        wcAthletes: state.athletes.map(a => ({
+          id: a.id, name: a.name, nation: a.nation, ovr: getOvr(a), age: a.age, u23: Boolean(a.u23),
+          points: a.points || 0, ptsSprint: a.ptsSprint || 0, ptsPursuit: a.ptsPursuit || 0,
+          ptsIndividual: a.ptsIndividual || 0, ptsMass: a.ptsMass || 0,
+          wins: a.wins || 0, races: a.races || 0, shotsHit: a.shotsHit || 0, shotsTotal: a.shotsTotal || 0,
+          isRegen: Boolean(a.isRegen)
+        })),
+        nations: Object.values(NATIONS).map(n => {
+          const members = activeWcPool.filter(a => a.nation === n.code);
+          return {
+            code: n.code,
+            points: state.nationsPoints[n.code] || 0,
+            wins: members.reduce((s, a) => s + (a.wins || 0), 0),
+            podiums: members.reduce((s, a) => s + (a.podiums || 0), 0)
+          };
+        }).sort((a, b) => b.points - a.points),
+        medals: Object.entries(state.stage6Medals || {})
+          .map(([code, m]) => ({ code, gold: m.gold || 0, silver: m.silver || 0, bronze: m.bronze || 0, total: (m.gold || 0) + (m.silver || 0) + (m.bronze || 0) }))
+          .filter(r => r.total > 0)
+          .sort((a, b) => b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze),
+        ibuPool: snapIbuPool.map(r => ({
+          id: r.id, name: r.name, nation: r.nation, ovr: getOvr(r), age: r.age, pot: r.pot || getOvr(r),
+          ibuPoints: r.ibuPoints || 0, ibuWins: r.ibuWins || 0, ibuPodiums: r.ibuPodiums || 0, ibuRaces: r.ibuRaces || 0
+        })),
+        ibuDisc: snapIbuDisc
+      };
+
       state.history.unshift({
         season: oldSeasonLabel,
         isOlympic: isOlympicSeason(state.seasonStartYear),
@@ -4398,8 +4915,10 @@
         nationsWinner: nationsWinnerCode,
         nationsPts: state.nationsPoints[nationsWinnerCode] || 0,
         userNation: state.userNation,
-        userPodiums: userPodiumsCount
+        userPodiums: userPodiumsCount,
+        snapshot: seasonSnapshot
       });
+      state.selectedSeason = 'current';
 
       const retiredLog = [];
       const regensLog = [];
@@ -4517,6 +5036,7 @@
       state.seasonStartYear += 1;
       state.currentRaceIdx = 0;
       state.nationsPoints = {};
+      state.oppNationsPoints = {};
       state.stage6Medals = {};
       state.campCompleted = false;
       state.preseasonCamp = null;
@@ -5269,43 +5789,94 @@
       document.getElementById('teamBudgetDisplay').textContent = formatMoney(state.budget);
     }
 
+    let pendingEventsExpanded = true;
+
+    function syncPendingEventsDock() {
+      const dock = document.getElementById('pendingEventsDock');
+      const countEl = document.getElementById('pendingEventsCount');
+      const tagsEl = document.getElementById('pendingEventsTags');
+      const bodyEl = document.getElementById('pendingEventsBody');
+      const chevEl = document.getElementById('pendingEventsChevron');
+      if (!dock) return;
+      const tags = [];
+      if (state.pendingOffer) tags.push('Трансфер');
+      if (state.pendingCoachOffer) tags.push('Контракт тренера');
+      if (state.pendingDilemma) tags.push('Ситуація');
+      const total = tags.length;
+      dock.classList.toggle('hidden', total === 0);
+      if (countEl) countEl.textContent = String(total);
+      if (tagsEl) tagsEl.textContent = tags.join(' • ');
+      if (bodyEl && chevEl) {
+        bodyEl.classList.toggle('hidden', !pendingEventsExpanded);
+        chevEl.textContent = pendingEventsExpanded ? 'Сховати ▴' : 'Відкрити ▾';
+      }
+    }
+
     function renderTransferOfferBanner() {
       const banner = document.getElementById('transferOfferBanner');
-      if (!state.pendingOffer) { banner.classList.add('hidden'); return; }
+      if (!banner) return;
+      if (!state.pendingOffer) { banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       const isRes = !!state.pendingOffer.isReserve;
       const ath = isRes
         ? (state.reserveAthletes || []).find(a => a.id === state.pendingOffer.athId)
         : state.athletes.find(a => a.id === state.pendingOffer.athId);
-      if (!ath) { state.pendingOffer = null; banner.classList.add('hidden'); return; }
+      if (!ath) { state.pendingOffer = null; banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       const buyer = NATIONS[state.pendingOffer.toNation];
+      const seller = NATIONS[state.userNation];
+      const feeStr = `+€${formatMoney(state.pendingOffer.fee)}`;
+      const feeBadge = document.getElementById('transferOfferFeeBadge');
+      if (feeBadge) feeBadge.textContent = feeStr;
+      const titleEl = document.getElementById('transferOfferTitle');
+      if (titleEl) titleEl.textContent = `${buyer.flag} ${buyer.name} хоче підписати вашого ${isRes ? 'юніора' : 'біатлоніста'}`;
       document.getElementById('transferOfferText').textContent = isRes
-        ? `${buyer.flag} Збірна ${buyer.name} пропонує €${formatMoney(state.pendingOffer.fee)} за перехід вашого юніора з резерву: ${ath.name} (OVR ${getOvr(ath)}, Пот. ${ath.pot}, ${ath.age} р.).`
-        : `${buyer.flag} Збірна ${buyer.name} пропонує €${formatMoney(state.pendingOffer.fee)} за перехід вашого біатлоніста: ${ath.name} (${getOvr(ath)}, ${ath.age} р.).`;
+        ? `Офіційна пропозиція на викуп таланта з вашого резерву. Натисніть на картку спортсмена, щоб переглянути профіль.`
+        : `Офіційна пропозиція на викуп гравця основи. Натисніть на картку спортсмена, щоб переглянути профіль.`;
+      const athCard = document.getElementById('transferOfferAthCard');
+      if (athCard) {
+        athCard.classList.remove('hidden');
+        athCard.dataset.athId = ath.id;
+        const nameEl = document.getElementById('transferOfferAthName');
+        const metaEl = document.getElementById('transferOfferAthMeta');
+        const routeEl = document.getElementById('transferOfferRoute');
+        if (nameEl) nameEl.textContent = `${seller?.flag || ''} ${ath.name}`;
+        if (metaEl) metaEl.textContent = `OVR ${getOvr(ath)} • Пот. ${ath.pot || getOvr(ath)} • ${ath.age} р. • ${isRes ? 'Резерв' : 'Основа'}`;
+        if (routeEl) routeEl.textContent = `${seller?.flag || ''} → ${buyer.flag}`;
+      }
+      const acceptBtn = document.getElementById('acceptOfferBtn');
+      if (acceptBtn) acceptBtn.textContent = `Продати (${feeStr})`;
       banner.classList.remove('hidden');
+      syncPendingEventsDock();
     }
 
     function renderDilemmaBanner() {
       const banner = document.getElementById('dilemmaBanner');
       if (!banner) return;
-      if (!state.pendingDilemma) { banner.classList.add('hidden'); return; }
+      if (!state.pendingDilemma) { banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       const d = DILEMMAS.find(x => x.id === state.pendingDilemma);
-      if (!d) { state.pendingDilemma = null; banner.classList.add('hidden'); return; }
+      if (!d) { state.pendingDilemma = null; banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       document.getElementById('dilemmaTitle').textContent = d.title;
       document.getElementById('dilemmaText').textContent = d.text;
       document.getElementById('dilemmaOptABtn').textContent = d.optA;
       document.getElementById('dilemmaOptBBtn').textContent = d.optB;
       banner.classList.remove('hidden');
+      syncPendingEventsDock();
     }
 
     function renderCoachOfferBanner() {
       const banner = document.getElementById('coachOfferBanner');
       if (!banner) return;
-      if (!state.pendingCoachOffer) { banner.classList.add('hidden'); return; }
+      if (!state.pendingCoachOffer) { banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       const n = NATIONS[state.pendingCoachOffer.nation];
-      if (!n) { state.pendingCoachOffer = null; banner.classList.add('hidden'); return; }
+      if (!n) { state.pendingCoachOffer = null; banner.classList.add('hidden'); syncPendingEventsDock(); return; }
+      const bonusStr = `+€${formatMoney(state.pendingCoachOffer.bonus)}`;
+      const titleEl = document.getElementById('coachOfferTitle');
+      const bonusBadge = document.getElementById('coachOfferBonusBadge');
+      if (titleEl) titleEl.textContent = `${n.flag} Збірна ${n.name}`;
+      if (bonusBadge) bonusBadge.textContent = bonusStr;
       document.getElementById('coachOfferText').textContent =
-        `${n.flag} Збірна ${n.name} високо оцінила вашу роботу і пропонує контракт головного тренера (+€${formatMoney(state.pendingCoachOffer.bonus)} до бюджету).`;
+        `Федерація високо оцінила вашу роботу і пропонує очолити національну команду з підписним бонусом до бюджету.`;
       banner.classList.remove('hidden');
+      syncPendingEventsDock();
     }
 
     function getFocusParticipant() {
@@ -5314,28 +5885,90 @@
       return race.participants.find(p => p.id === state.focusAthleteId) || race.participants.find(p => p.nation === state.userNation);
     }
 
+    const WAX_ORDER = ['arctic', 'cold', 'universal', 'wet'];
+    const WAX_META = {
+      arctic: { name: 'Арктика', range: '≤-7°C' },
+      cold: { name: 'Холод', range: '-6…-3°C' },
+      universal: { name: 'Універсал', range: '-2…0°C' },
+      wet: { name: 'Волога', range: '≥+1°C' }
+    };
+    const SNOW_META = {
+      fresh: { label: 'Свіжий сніг', short: 'Свіжий' },
+      wet: { label: 'Вологий сніг', short: 'Вологий' },
+      icy: { label: 'Жорсткий / лід', short: 'Лід' },
+      artificial: { label: 'Штучний сніг', short: 'Штучний' }
+    };
+    const GRIND_META = {
+      standard: 'Звичайна',
+      aggressive: 'Агресивна',
+      durable: 'Стійка'
+    };
+
+    function getOptimalWaxByTemp(tempC) {
+      if (tempC <= -7) return 'arctic';
+      if (tempC <= -3) return 'cold';
+      if (tempC <= 0) return 'universal';
+      return 'wet';
+    }
+
+    function getWaxDiff(choice, optimal) {
+      const i = WAX_ORDER.indexOf(choice);
+      const j = WAX_ORDER.indexOf(optimal);
+      if (i < 0 || j < 0) return 1;
+      return Math.abs(i - j);
+    }
+
+    function updateWaxFeedbackUI() {
+      const cfg = RACES_CALENDAR[state.currentRaceIdx];
+      const curTempC = typeof race.tempC === 'number' ? race.tempC : cfg.tempC;
+      const optWax = race.optimalWax || getOptimalWaxByTemp(curTempC);
+      const waxSel = document.getElementById('waxSelect');
+      const choice = waxSel ? waxSel.value : (race.waxChoice || optWax);
+      const diff = getWaxDiff(choice, optWax);
+      const badge = document.getElementById('waxFeedbackBadge');
+      if (badge) {
+        if (diff === 0) {
+          badge.textContent = '✅ Ідеально';
+          badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
+        } else if (diff === 1) {
+          badge.textContent = '🟡 Сусідня';
+          badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-amber-500/15 text-amber-300 border-amber-500/35';
+        } else {
+          badge.textContent = '⚠️ Ризик';
+          badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-rose-500/15 text-rose-300 border-rose-500/35';
+        }
+      }
+      const waxRecBadge = document.getElementById('waxRecBadge');
+      if (waxRecBadge) {
+        const mark = (state.staff?.wax || 1) >= 2 ? '✓' : '≈';
+        waxRecBadge.textContent = mark;
+        waxRecBadge.title = `Рекомендовано: ${WAX_META[optWax]?.name || optWax} (${WAX_META[optWax]?.range || ''})`;
+      }
+    }
+
     function renderStageHeader() {
       const cfg = RACES_CALENDAR[state.currentRaceIdx];
       const stagePrefix = cfg.isOlympic ? '🥇 Олімпійські ігри' : cfg.isWorldChamp ? '🏆 Чемпіонат світу' : 'Етап ' + cfg.stageNum;
       document.getElementById('stageBadge').textContent = `${stagePrefix} • Гонка ${state.currentRaceIdx + 1}/${RACES_CALENDAR.length}`;
       document.getElementById('disciplineBadge').textContent = cfg.disciplineName;
+      const curTempC = typeof race.tempC === 'number' ? race.tempC : cfg.tempC;
+      const snowInfo = SNOW_META[race.snowType] || SNOW_META.artificial;
       const wIcon = race.weatherEvent === 'snow' ? '🌨️ Снігопад' : race.weatherEvent === 'gusts' ? '💨 Пориви вітру' : '❄️ Ясно';
-      document.getElementById('weatherBadge').textContent = `${wIcon} • ${cfg.tempC}°C • Вітер ${race.wind.toFixed(1)} м/с`;
+      document.getElementById('weatherBadge').textContent = `${wIcon} • ${curTempC > 0 ? '+' : ''}${curTempC}°C • ${snowInfo.short} • Вітер ${race.wind.toFixed(1)} м/с`;
       document.getElementById('stageTitle').textContent = `${cfg.city}, ${cfg.country}`;
       document.getElementById('stageDesc').textContent = cfg.desc;
       document.getElementById('waxLevelLabel').textContent = `Сервіс рів. ${state.staff.wax}`;
-      const recWax = cfg.tempC <= -4 ? 'cold' : cfg.tempC <= 0 ? 'universal' : 'wet';
-      const waxNames = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' };
-      const waxRecBadge = document.getElementById('waxRecBadge');
-      if (waxRecBadge) waxRecBadge.textContent = `✓`;
-      if (waxRecBadge) waxRecBadge.title = `Рекомендовано: ${waxNames[recWax]}`;
+      const recWax = race.optimalWax || getOptimalWaxByTemp(curTempC);
       const waxSel = document.getElementById('waxSelect');
       if (waxSel) {
-        const labels = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' };
         Array.from(waxSel.options).forEach(opt => {
-          opt.textContent = opt.value === recWax ? `${labels[opt.value]} ✓` : labels[opt.value];
+          const meta = WAX_META[opt.value];
+          opt.textContent = opt.value === recWax ? `${meta.name} ✓` : meta.name;
         });
       }
+      const grindSel = document.getElementById('grindSelect');
+      if (grindSel && race.grindChoice) grindSel.value = race.grindChoice;
+      updateWaxFeedbackUI();
 
       const select = document.getElementById('focusAthleteSelect');
       const relayBox = document.getElementById('relayLineupBox');
@@ -5352,34 +5985,82 @@
         select.classList.add('hidden');
         relayBox.classList.remove('hidden');
 
+        const updateRelayCardMeta = (idx, ath, badgeText, badgeCls) => {
+          const badge = document.querySelector(`[data-leg-badge="${idx}"]`);
+          const meta = document.querySelector(`[data-leg-meta="${idx}"]`);
+          const profBtn = document.querySelector(`[data-leg-profile="${idx}"]`);
+          if (badge) {
+            badge.textContent = badgeText;
+            badge.className = `w-7 h-7 rounded-lg text-[11px] font-black flex items-center justify-center shrink-0 border ${badgeCls}`;
+          }
+          if (!ath) { if (meta) meta.textContent = 'Не обрано'; return; }
+          const fat = Math.round(ath.fatigue || 0);
+          const fatWarn = fat >= 65 ? 'text-rose-300 font-bold' : fat >= 40 ? 'text-amber-300' : 'text-slate-400';
+          const formIcon = (ath.form || 0) > 0 ? ' • 🔥' : (ath.form || 0) < 0 ? ' • 🥶' : '';
+          const shootAvg = Math.round(((ath.prone || 75) + (ath.standing || 75)) / 2);
+          if (meta) meta.innerHTML = `OVR <span class="text-sky-300 font-bold">${getOvr(ath)}</span> • Хід ${ath.speed} • Стр ${shootAvg} • <span class="${fatWarn}">Втома ${fat}%${fat >= 65 ? ' ⚠️' : ''}</span>${formIcon}`;
+          if (profBtn) { profBtn.dataset.athId = ath.id; profBtn.dataset.profileAth = ath.id; }
+        };
+
         if (isSingleMixed) {
           const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
           const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
           const lineup = state.singleMixedLineups[state.userNation] || [wAths[0]?.id, mAths[0]?.id];
           document.querySelectorAll('.relay-leg-select').forEach((sel, idx) => {
-            if (idx >= 2) { sel.classList.add('hidden'); return; }
+            const card = document.querySelector(`[data-leg-card="${idx}"]`);
+            if (idx >= 2) { if (card) card.classList.add('hidden'); sel.classList.add('hidden'); return; }
+            if (card) card.classList.remove('hidden');
             sel.classList.remove('hidden');
             const pool = idx === 0 ? wAths : mAths;
             const gTag = idx === 0 ? 'Ж' : 'Ч';
-            sel.innerHTML = pool.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''}>${idx + 1}(${gTag}). ${a.name.split(' ')[1] || a.name} (${getOvr(a)})</option>`).join('');
+            sel.innerHTML = pool.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''} class="bg-slate-950">${a.name} (${getOvr(a)})</option>`).join('');
+            const picked = pool.find(a => String(a.id) === String(sel.value || lineup[idx])) || pool[0];
+            updateRelayCardMeta(idx, picked, `${idx + 1}${gTag}`, idx === 0 ? 'bg-pink-500/20 border-pink-400/40 text-pink-300' : 'bg-sky-500/20 border-sky-400/40 text-sky-300');
           });
           document.getElementById('focusAthleteStats').textContent = '1 жінка + 1 чоловік по черзі (Ж→Ч→Ж→Ч) • 3 дод. патрони';
         } else if (isMixed) {
           const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
           const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
-          const lineup = state.mixedRelayLineups[state.userNation] || [wAths[0]?.id, wAths[1]?.id, mAths[0]?.id, mAths[1]?.id];
+          const rawLineup = state.mixedRelayLineups[state.userNation] || [wAths[0]?.id, wAths[1]?.id, mAths[0]?.id, mAths[1]?.id];
+          const usedIds = new Set();
+          const lineup = rawLineup.map((id, i) => {
+            const pool = i < 2 ? wAths : mAths;
+            const valid = pool.find(a => String(a.id) === String(id) && !usedIds.has(String(a.id)));
+            const chosen = valid || pool.find(a => !usedIds.has(String(a.id))) || pool[0];
+            if (chosen) usedIds.add(String(chosen.id));
+            return chosen?.id;
+          });
+          state.mixedRelayLineups[state.userNation] = lineup;
           document.querySelectorAll('.relay-leg-select').forEach((sel, idx) => {
+            const card = document.querySelector(`[data-leg-card="${idx}"]`);
+            if (card) card.classList.remove('hidden');
             sel.classList.remove('hidden');
             const pool = idx < 2 ? wAths : mAths;
             const gTag = idx < 2 ? 'Ж' : 'Ч';
-            sel.innerHTML = pool.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''}>${idx + 1}(${gTag}). ${a.name.split(' ')[1] || a.name} (${getOvr(a)})</option>`).join('');
+            sel.innerHTML = pool.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''} class="bg-slate-950">${a.name} (${getOvr(a)})</option>`).join('');
+            const picked = pool.find(a => String(a.id) === String(sel.value || lineup[idx])) || pool[0];
+            const bCls = idx < 2 ? 'bg-pink-500/20 border-pink-400/40 text-pink-300' : (idx === 3 ? 'bg-amber-500/20 border-amber-400/40 text-amber-300' : 'bg-sky-500/20 border-sky-400/40 text-sky-300');
+            updateRelayCardMeta(idx, picked, `${idx + 1}${gTag}`, bCls);
           });
           document.getElementById('focusAthleteStats').textContent = '4 етапи по 6 км (2 жінки + 2 чоловіки) • 3 дод. патрони';
         } else {
-          const lineup = state.relayLineups[state.userNation] || teamAthletes.slice(0, 4).map(a => a.id);
+          const rawLineup = state.relayLineups[state.userNation] || teamAthletes.slice(0, 4).map(a => a.id);
+          const usedIds = new Set();
+          const lineup = rawLineup.map((id) => {
+            const valid = teamAthletes.find(a => String(a.id) === String(id) && !usedIds.has(String(a.id)));
+            const chosen = valid || teamAthletes.find(a => !usedIds.has(String(a.id))) || teamAthletes[0];
+            if (chosen) usedIds.add(String(chosen.id));
+            return chosen?.id;
+          });
+          state.relayLineups[state.userNation] = lineup;
           document.querySelectorAll('.relay-leg-select').forEach((sel, idx) => {
+            const card = document.querySelector(`[data-leg-card="${idx}"]`);
+            if (card) card.classList.remove('hidden');
             sel.classList.remove('hidden');
-            sel.innerHTML = teamAthletes.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''}>${idx + 1}. ${a.name.split(' ')[1] || a.name} (${getOvr(a)})</option>`).join('');
+            sel.innerHTML = teamAthletes.map(a => `<option value="${a.id}" ${a.id === lineup[idx] ? 'selected' : ''} class="bg-slate-950">${a.name} (${getOvr(a)})</option>`).join('');
+            const picked = teamAthletes.find(a => String(a.id) === String(sel.value || lineup[idx])) || teamAthletes[0];
+            const bCls = idx === 3 ? 'bg-amber-500/20 border-amber-400/40 text-amber-300' : 'bg-sky-500/20 border-sky-400/40 text-sky-300';
+            updateRelayCardMeta(idx, picked, `${idx + 1}`, bCls);
           });
           document.getElementById('focusAthleteStats').textContent = '4 етапи по 7.5 км • До 3 додаткових патронів на рубежі';
         }
@@ -5662,6 +6343,48 @@
       const tableWrap = document.getElementById('standingsTableWrap');
       const analyticsPanel = document.getElementById('analyticsPanel');
       const view = state.standingsView;
+      const viewGender = state.standingsGender || state.gender || 'men';
+      const isViewingOtherGender = viewGender !== state.gender;
+      const activeWcPool = viewGender === 'women' ? state.womenAthletes : state.menAthletes;
+      const activeIbuPool = viewGender === 'women' ? state.ibuCupWomen : state.ibuCupMen;
+      document.querySelectorAll('.st-gender-btn').forEach(btn => {
+        const g = btn.dataset.stgender;
+        const active = g === viewGender;
+        btn.className = 'st-gender-btn px-2 py-1 rounded-md text-[10px] font-extrabold transition whitespace-nowrap ' +
+          (active ? (g === 'women' ? 'bg-pink-600 text-white' : 'bg-sky-600 text-white') : 'text-slate-400 hover:text-white');
+      });
+      const seasonSel = document.getElementById('stSeasonSelect');
+      if (state.selectedSeason !== 'current') {
+        const idxCheck = Number(String(state.selectedSeason || '').replace('hist_', ''));
+        if (!String(state.selectedSeason || '').startsWith('hist_') || isNaN(idxCheck) || !state.history[idxCheck]) {
+          state.selectedSeason = 'current';
+        }
+      }
+      if (seasonSel) {
+        const opts = [`<option value="current" ${state.selectedSeason === 'current' ? 'selected' : ''}>${getSeasonLabel()} (поточний)</option>`];
+        (state.history || []).forEach((h, i) => {
+          const val = `hist_${i}`;
+          const olTag = h.isOlympic ? ' 🥇' : '';
+          opts.push(`<option value="${val}" ${state.selectedSeason === val ? 'selected' : ''}>${h.season}${olTag}</option>`);
+        });
+        seasonSel.innerHTML = opts.join('');
+      }
+      const archivedEntry = state.selectedSeason !== 'current'
+        ? state.history[Number(String(state.selectedSeason).slice(5))] || null
+        : null;
+      const archiveViews = ['overall', 'sprint', 'pursuit', 'individual', 'mass', 'u23', 'nations', 'medals', 'ibucup'];
+      const isArchiveActive = Boolean(archivedEntry) && archiveViews.includes(view);
+      const archiveSnap = isArchiveActive ? (archivedEntry.snapshot || null) : null;
+      const archiveBanner = document.getElementById('stArchiveBanner');
+      const archiveBannerText = document.getElementById('stArchiveBannerText');
+      if (archiveBanner && archiveBannerText) {
+        archiveBanner.classList.toggle('hidden', !archivedEntry);
+        if (archivedEntry) {
+          const gLabel = archivedEntry.gender === 'women' ? 'Жінки' : 'Чоловіки';
+          const olLabel = archivedEntry.isOlympic ? ' • 🥇 ОІ' : '';
+          archiveBannerText.textContent = `📅 Архів ${archivedEntry.season} (${gLabel})${olLabel}`;
+        }
+      }
       const supportsUserFilter = ['overall', 'sprint', 'pursuit', 'individual', 'mass', 'u23', 'ibucup'].includes(view);
       const stOnlyUserBtn = document.getElementById('stOnlyUserBtn');
       if (stOnlyUserBtn) {
@@ -5713,23 +6436,62 @@
       tableWrap.classList.remove('hidden');
       analyticsPanel.classList.add('hidden');
 
+      if (isArchiveActive && !archiveSnap) {
+        if (ibuBar) ibuBar.classList.add('hidden');
+        renderTop3Strip([]);
+        head.innerHTML = `<tr><th class="px-3 py-2.5 text-left" colspan="2">Підсумки сезону ${archivedEntry.season}</th></tr>`;
+        const chFlag = NATIONS[archivedEntry.championNation]?.flag || '';
+        const nw = NATIONS[archivedEntry.nationsWinner] || { flag: '', name: archivedEntry.nationsWinner };
+        const unFlag = NATIONS[archivedEntry.userNation]?.flag || '';
+        body.innerHTML = `
+          <tr>
+            <td colspan="2" class="p-3.5 space-y-2.5">
+              <div class="p-3 rounded-xl bg-amber-500/12 border border-amber-500/35 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">🏆 Великий Кришталевий глобус</div>
+                  <div class="text-sm font-black text-white mt-0.5">${chFlag} ${archivedEntry.championName}</div>
+                </div>
+                <div class="text-right font-mono text-sm font-black text-amber-300">${archivedEntry.championPts} оч.</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="text-[10px] font-bold text-slate-400">Кубок націй</div>
+                  <div class="text-xs font-extrabold text-white mt-0.5">${nw.flag} ${nw.name}</div>
+                  <div class="text-[10px] font-mono text-sky-300">${archivedEntry.nationsPts} оч.</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                  <div class="text-[10px] font-bold text-slate-400">Ваші подіуми</div>
+                  <div class="text-xs font-extrabold text-emerald-300 mt-0.5">${unFlag} ${archivedEntry.userPodiums} подіумів</div>
+                  <div class="text-[10px] text-slate-400">${archivedEntry.isOlympic ? '🥇 Олімпійський сезон' : 'Сезон Кубка світу'}</div>
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-400 text-center leading-snug pt-1">Цей сезон завершено до оновлення архіву. Повні таблиці за дисциплінами, націями, медалями та Кубком IBU зберігаються автоматично для кожного наступного сезону.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
       if (view === 'ibucup') {
         ensureIbuCupPools();
         const sel = document.getElementById('ibuRaceSelect');
         if (sel) {
-          const completedIds = Object.keys(state.ibuCupResults || {}).map(Number).sort((a, b) => b - a);
-          const opts = [`<option value="overall" ${state.ibuViewMode === 'overall' ? 'selected' : ''}>Загальний залік Кубка IBU</option>`];
-          completedIds.forEach(cid => {
-            const c = RACES_CALENDAR.find(x => x.id === cid);
-            if (c) {
-              const dLabel = c.disciplineName;
-              opts.push(`<option value="${cid}" ${String(state.ibuViewMode) === String(cid) ? 'selected' : ''}>Гонка ${cid}: ${c.city} — ${dLabel}</option>`);
-            }
-          });
-          sel.innerHTML = opts.join('');
+          sel.classList.toggle('hidden', Boolean(archiveSnap));
+          if (!archiveSnap) {
+            const completedIds = Object.keys(state.ibuCupResults || {}).map(Number).sort((a, b) => b - a);
+            const opts = [`<option value="overall" ${state.ibuViewMode === 'overall' ? 'selected' : ''}>Загальний залік Кубка IBU</option>`];
+            completedIds.forEach(cid => {
+              const c = RACES_CALENDAR.find(x => x.id === cid);
+              if (c) {
+                const dLabel = c.disciplineName;
+                opts.push(`<option value="${cid}" ${String(state.ibuViewMode) === String(cid) ? 'selected' : ''}>Гонка ${cid}: ${c.city} — ${dLabel}</option>`);
+              }
+            });
+            sel.innerHTML = opts.join('');
+          }
         }
 
-        if (state.ibuViewMode !== 'overall' && state.ibuCupResults[state.ibuViewMode]) {
+        if (!archiveSnap && state.ibuViewMode !== 'overall' && state.ibuCupResults[state.ibuViewMode]) {
           const raceRows = state.ibuCupResults[state.ibuViewMode];
           const winTime = raceRows[0]?.time || 0;
           head.innerHTML = `
@@ -5761,23 +6523,29 @@
 
         const discNames = { overall: 'Загальний', sprint: 'Спринт', pursuit: 'Персьют', individual: 'Інд. гонка', mass: 'Мас-старт' };
         const ibuDisc = discNames[state.ibuViewMode] ? state.ibuViewMode : 'overall';
-        const fullIbuPool = [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])];
+        const fullIbuPool = archiveSnap
+          ? (archiveSnap.ibuPool || [])
+          : (isViewingOtherGender ? [...(activeIbuPool || [])] : [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])]);
         const discStats = {};
         if (ibuDisc !== 'overall') {
-          const ibuPtsTable = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
-          Object.keys(state.ibuCupResults || {}).forEach(cid => {
-            const c = RACES_CALENDAR.find(x => String(x.id) === String(cid));
-            if (!c) return;
-            const mapped = isRelayDiscipline(c.discipline) ? 'sprint' : c.discipline;
-            if (mapped !== ibuDisc) return;
-            (state.ibuCupResults[cid] || []).forEach((row, idx) => {
-              if (!discStats[row.id]) discStats[row.id] = { pts: 0, wins: 0, podiums: 0, races: 0 };
-              discStats[row.id].pts += ibuPtsTable[idx] || 0;
-              discStats[row.id].races += 1;
-              if (idx === 0) discStats[row.id].wins += 1;
-              if (idx < 3) discStats[row.id].podiums += 1;
+          if (archiveSnap) {
+            Object.assign(discStats, (archiveSnap.ibuDisc && archiveSnap.ibuDisc[ibuDisc]) || {});
+          } else {
+            const ibuPtsTable = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
+            Object.keys(state.ibuCupResults || {}).forEach(cid => {
+              const c = RACES_CALENDAR.find(x => String(x.id) === String(cid));
+              if (!c) return;
+              const mapped = isRelayDiscipline(c.discipline) ? 'sprint' : c.discipline;
+              if (mapped !== ibuDisc) return;
+              (state.ibuCupResults[cid] || []).forEach((row, idx) => {
+                if (!discStats[row.id]) discStats[row.id] = { pts: 0, wins: 0, podiums: 0, races: 0 };
+                discStats[row.id].pts += ibuPtsTable[idx] || 0;
+                discStats[row.id].races += 1;
+                if (idx === 0) discStats[row.id].wins += 1;
+                if (idx < 3) discStats[row.id].podiums += 1;
+              });
             });
-          });
+          }
         }
         head.innerHTML = `
           <tr>
@@ -5792,7 +6560,7 @@
           const st = discStats[r.id] || { pts: 0, wins: 0, podiums: 0, races: 0 };
           return { ...r, _pts: st.pts, _wins: st.wins, _podiums: st.podiums, _races: st.races };
         });
-        const sortedRes = rowsWithPts.sort((a, b) => b._pts - a._pts || b._wins - a._wins || getOvr(b) - getOvr(a));
+        const sortedRes = rowsWithPts.sort((a, b) => b._pts - a._pts || b._wins - a._wins || (archiveSnap ? (b.ovr || 0) - (a.ovr || 0) : getOvr(b) - getOvr(a)));
         renderTop3Strip(sortedRes.slice(0, 3).map(r => ({
           athId: r.id,
           flag: NATIONS[r.nation]?.flag || '',
@@ -5810,7 +6578,7 @@
             <tr data-ath="${r.id}" class="ath-row cursor-pointer hover:bg-slate-800/60 transition tabular-nums ${rowBg}">
               <td class="px-2 py-2"><span class="inline-flex items-center justify-center w-6 h-5 rounded text-[11px] font-black ${rankCls}">${idx + 1}</span></td>
               <td class="px-1.5 py-2">
-                <div class="text-xs font-bold text-white">${NATIONS[r.nation]?.flag || ''} ${r.name} <span class="text-emerald-300">(${getOvr(r)})</span></div>
+                <div class="text-xs font-bold text-white">${NATIONS[r.nation]?.flag || ''} ${r.name} <span class="text-emerald-300">(${archiveSnap ? (r.ovr || 0) : getOvr(r)})</span></div>
                 <div class="text-[10px] text-slate-400">${r.age} р. • Пот ${r.pot} • ${r._races} стартів • Подіуми: ${r._podiums}</div>
               </td>
               <td class="px-1.5 py-2 text-center text-xs font-bold text-slate-300">${r._wins || 0}</td>
@@ -5927,7 +6695,7 @@
       }
 
       if (view === 'medals') {
-        const isOl = isOlympicSeason();
+        const isOl = archiveSnap ? Boolean(archivedEntry.isOlympic) : isOlympicSeason();
         const evTitle = isOl ? 'Олімпійських ігор' : 'Чемпіонату світу';
         head.innerHTML = `
           <tr>
@@ -5939,10 +6707,12 @@
             <th class="px-2.5 py-2.5 text-right">Σ</th>
           </tr>
         `;
-        const medalRows = Object.entries(state.stage6Medals || {})
-          .map(([code, m]) => ({ code, ...m, total: (m.gold || 0) + (m.silver || 0) + (m.bronze || 0) }))
-          .filter(r => r.total > 0)
-          .sort((a, b) => b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze);
+        const medalRows = archiveSnap
+          ? (archiveSnap.medals || [])
+          : Object.entries(state.stage6Medals || {})
+              .map(([code, m]) => ({ code, ...m, total: (m.gold || 0) + (m.silver || 0) + (m.bronze || 0) }))
+              .filter(r => r.total > 0)
+              .sort((a, b) => b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze);
 
         if (!medalRows.length) {
           body.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400 text-xs">Медальний залік ${evTitle} відкриється на 6-му етапі сезону.</td></tr>`;
@@ -5975,22 +6745,29 @@
             <th class="px-2.5 py-2.5 text-right">Очки</th>
           </tr>
         `;
-        const nationStats = Object.values(NATIONS).map(n => {
-          const members = state.athletes.filter(a => a.nation === n.code);
-          return {
-            ...n,
-            points: state.nationsPoints[n.code] || 0,
-            wins: members.reduce((s, a) => s + a.wins, 0),
-            podiums: members.reduce((s, a) => s + a.podiums, 0)
-          };
-        }).sort((a, b) => b.points - a.points);
+        const nationStats = archiveSnap
+          ? (archiveSnap.nations || []).map(rn => ({ ...(NATIONS[rn.code] || { code: rn.code, name: rn.code, flag: '' }), points: rn.points || 0, wins: rn.wins || 0, podiums: rn.podiums || 0 }))
+          : Object.values(NATIONS).map(n => {
+              const members = activeWcPool.filter(a => a.nation === n.code);
+              const pts = isViewingOtherGender
+                ? (state.oppNationsPoints && typeof state.oppNationsPoints[n.code] === 'number'
+                    ? state.oppNationsPoints[n.code]
+                    : members.reduce((s, a) => s + (a.points || 0), 0))
+                : (state.nationsPoints[n.code] || 0);
+              return {
+                ...n,
+                points: pts,
+                wins: members.reduce((s, a) => s + (a.wins || 0), 0),
+                podiums: members.reduce((s, a) => s + (a.podiums || 0), 0)
+              };
+            }).sort((a, b) => b.points - a.points || b.wins - a.wins);
 
         renderTop3Strip(nationStats.slice(0, 3).map(n => ({
           flag: n.flag,
           label: n.name,
           val: n.points
         })));
-        const prevRanks = ensurePrevNationsRanks(state.gender);
+        const prevRanks = archiveSnap ? {} : ensurePrevNationsRanks(viewGender);
         body.innerHTML = nationStats.map((n, idx) => {
           const rankCls = idx === 0 ? 'ibu-rank-1' : idx === 1 ? 'ibu-rank-2' : idx === 2 ? 'ibu-rank-3' : 'bg-slate-800/80 text-slate-400';
           const projQuota = getQuotaByRank(idx + 1).wc;
@@ -6022,11 +6799,13 @@
 
       const keyMap = { overall: 'points', sprint: 'ptsSprint', pursuit: 'ptsPursuit', individual: 'ptsIndividual', mass: 'ptsMass', u23: 'points' };
       const ptKey = keyMap[view] || 'points';
-      let list = view === 'u23' ? state.athletes.filter(a => a.u23) : [...state.athletes];
-      list.sort((a, b) => b[ptKey] - a[ptKey] || b.wins - a.wins || getOvr(b) - getOvr(a));
+      const srcPool = archiveSnap ? (archiveSnap.wcAthletes || []) : activeWcPool;
+      const ovrOf = (x) => archiveSnap ? (x.ovr || 0) : getOvr(x);
+      let list = view === 'u23' ? srcPool.filter(a => a.u23) : [...srcPool];
+      list.sort((a, b) => (b[ptKey] || 0) - (a[ptKey] || 0) || (b.wins || 0) - (a.wins || 0) || ovrOf(b) - ovrOf(a));
 
-      const overallLeaderId = [...state.athletes].sort((a, b) => b.points - a.points)[0]?.id;
-      const u23LeaderId = state.athletes.filter(a => a.u23).sort((a, b) => b.points - a.points)[0]?.id;
+      const overallLeaderId = [...srcPool].sort((a, b) => (b.points || 0) - (a.points || 0))[0]?.id;
+      const u23LeaderId = srcPool.filter(a => a.u23).sort((a, b) => (b.points || 0) - (a.points || 0))[0]?.id;
 
       head.innerHTML = `
         <tr>
@@ -6077,7 +6856,7 @@
               <div class="flex items-center gap-1 flex-wrap text-xs font-bold text-white leading-tight">
                 <span>${NATIONS[a.nation].flag}</span>
                 <span>${a.name}</span>
-                <span class="text-sky-300 font-extrabold">(${getOvr(a)})</span>
+                <span class="text-sky-300 font-extrabold">(${ovrOf(a)})</span>
                 ${bib}
                 ${a.isRegen ? '<span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">Реген</span>' : ''}
               </div>
@@ -6178,7 +6957,6 @@
         const un = NATIONS[state.userNation];
         teamBadge.textContent = `${un.flag} ${un.name} (${state.gender === 'women' ? 'Жінки' : 'Чоловіки'})`;
       }
-      document.getElementById('trainingPointsDisplay').textContent = state.trainingPoints;
       renderHeaderBudget();
 
       const staffConfigs = [
@@ -6254,20 +7032,32 @@
               </div>
               <span class="shrink-0 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-300 text-sm font-black tabular-nums">${getOvr(a)}</span>
             </button>
-            <div class="flex items-center justify-end gap-1.5">
-              ${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
-              <button data-rest-ath="${a.id}" class="rest-btn px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
-                a.rested ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
-              }">
-                ${a.rested ? 'Відпочинок' : 'У старті'}
-              </button>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px] font-bold text-slate-400 shrink-0">Фокус:</span>
+                <select data-focus-ath="${a.id}" class="train-focus-select px-2 py-1 rounded-lg bg-slate-950/90 border border-sky-500/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+                  ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(a.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
+                <button data-rest-ath="${a.id}" class="rest-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition ${
+                  a.rested ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+                }">
+                  ${a.rested ? 'Відпочинок' : 'У старті'}
+                </button>
+              </div>
             </div>
           </div>
-          <div class="space-y-2 text-xs">
-            ${renderStatBar(a.id, 'speed', 'Лижний хід', a.speed, 'bg-sky-500')}
-            ${renderStatBar(a.id, 'prone', 'Лежачи', a.prone, 'bg-emerald-500')}
-            ${renderStatBar(a.id, 'standing', 'Стоячи', a.standing, 'bg-amber-500')}
-            ${renderStatBar(a.id, 'stamina', 'Витривалість', a.stamina, 'bg-indigo-500')}
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+            ${renderStatBar(a.id, 'speed', '⛷️ Хід', a.speed, 'bg-sky-500')}
+            ${renderStatBar(a.id, 'stamina', '🫁 Витрив.', a.stamina, 'bg-indigo-500')}
+            ${renderStatBar(a.id, 'prone', '🎯 Лежачи', a.prone, 'bg-emerald-500')}
+            ${renderStatBar(a.id, 'standing', '🎯 Стоячи', a.standing, 'bg-amber-500')}
+            ${renderStatBar(a.id, 'composure', '🧠 Холоднокр.', ensureAthleteStats(a).composure, 'bg-fuchsia-500')}
+            ${renderStatBar(a.id, 'rangeSpeed', '⚡ Швидкостр.', ensureAthleteStats(a).rangeSpeed, 'bg-lime-500')}
+            ${renderStatBar(a.id, 'finishSprint', '🏁 Спурт', ensureAthleteStats(a).finishSprint, 'bg-rose-500')}
+            ${renderStatBar(a.id, 'climbing', '⛰️ Підйоми', ensureAthleteStats(a).climbing, 'bg-violet-500')}
           </div>
         </div>
       `).join('');
@@ -6349,11 +7139,16 @@
               const trainsUsed = r.seasonTrains || 0;
               const atLim = trainsUsed >= 5;
               const atCap = getOvr(r) >= Math.min(99, r.pot + 2);
+              ensureAthleteStats(r);
               const statsMeta = [
                 { key: 'speed', label: 'Хід', val: r.speed },
                 { key: 'prone', label: 'Леж', val: r.prone },
                 { key: 'standing', label: 'Ст', val: r.standing },
-                { key: 'stamina', label: 'Вит', val: r.stamina }
+                { key: 'stamina', label: 'Вит', val: r.stamina },
+                { key: 'composure', label: 'Хол', val: r.composure },
+                { key: 'rangeSpeed', label: 'Шв', val: r.rangeSpeed },
+                { key: 'finishSprint', label: 'Сп', val: r.finishSprint },
+                { key: 'climbing', label: 'Під', val: r.climbing }
               ];
               return `
               <div class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
@@ -6361,29 +7156,36 @@
                   <div data-ath-id="${r.id}" class="flex items-center justify-between gap-2 cursor-pointer group">
                     <div class="min-w-0">
                       <div class="text-xs font-extrabold text-white group-hover:text-sky-300 transition truncate">${NATIONS[state.userNation].flag} ${r.name}</div>
-                      <div class="text-[10px] text-slate-400 mt-0.5">Вік ${r.age} • Пот ${r.pot} • IBU ${r.ibuPoints || 0} оч. • Трен. ${trainsUsed}/5</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">Вік ${r.age} • Пот ${r.pot} • IBU ${r.ibuPoints || 0} оч.</div>
                     </div>
                     <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-black tabular-nums">${getOvr(r)}</span>
                   </div>
-                  <div class="flex items-center justify-end gap-1.5">
-                    ${canPromote
-                      ? `<button data-promote-ath="${r.id}" class="promote-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white transition">↑ В основу</button>`
-                      : `<button data-swap-reserve="${r.id}" class="swap-reserve-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">⇄ Обмін</button>`
-                    }
-                    <button data-release-reserve="${r.id}" title="Відрахувати з резерву" class="release-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <select data-focus-res="${r.id}" class="train-focus-res-select px-2 py-1 rounded-lg bg-slate-900 border border-emerald-500/35 text-[10px] font-bold text-emerald-200 focus:outline-none cursor-pointer">
+                      ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(r.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
+                    </select>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${canPromote
+                        ? `<button data-promote-ath="${r.id}" class="promote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white transition">↑ В основу</button>`
+                        : `<button data-swap-reserve="${r.id}" class="swap-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">⇄ Обмін</button>`
+                      }
+                      <button data-release-reserve="${r.id}" title="Відрахувати з резерву" class="release-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>
+                    </div>
                   </div>
                 </div>
                 <div class="grid grid-cols-4 gap-1">
                   ${statsMeta.map(s => {
-                    const cost = getTrainCost(r, s.val);
-                    const canTrain = state.trainingPoints >= cost && s.val < 99 && !atLim && !atCap;
-                    const txt = atLim ? 'Лім' : atCap ? 'Макс' : `+1(${cost})`;
+                    const base = r.seasonBase?.[s.key];
+                    const d = typeof base === 'number' ? Math.round(s.val) - Math.round(base) : 0;
+                    const xp = Math.min(99, Math.round(r.trainProg?.[s.key] || 0));
                     return `
-                      <button data-train-res="${r.id}" data-train-stat="${s.key}" ${canTrain ? '' : 'disabled'}
-                        class="train-reserve-btn px-1 py-1 rounded-lg text-[10px] font-bold border transition text-center ${canTrain ? 'bg-slate-900 border-sky-500/40 text-sky-300 hover:bg-sky-600 hover:text-white' : 'bg-slate-900/60 border-slate-800 text-slate-600 cursor-not-allowed'}">
-                        <div>${s.label} ${s.val}</div>
-                        <div class="text-[9px] opacity-90">${txt}</div>
-                      </button>
+                      <div class="px-1 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-center">
+                        <div class="text-[9px] text-slate-400 font-semibold">${s.label}</div>
+                        <div class="text-[11px] font-black text-white tabular-nums">${s.val}${d > 0 ? `<span class="text-[8px] text-emerald-400 ml-0.5">+${d}</span>` : ''}</div>
+                        <div class="h-0.5 w-full rounded-full bg-slate-800 overflow-hidden mt-0.5">
+                          <div class="h-full bg-emerald-400/75 rounded-full" style="width: ${xp}%"></div>
+                        </div>
+                      </div>
                     `;
                   }).join('')}
                 </div>
@@ -6573,23 +7375,27 @@
     }
 
     function renderStatBar(athId, statKey, label, val, barColor) {
-      const ath = state.athletes.find(a => a.id === athId);
-      const cost = ath ? getTrainCost(ath, val) : 2;
-      const trainsUsed = ath ? (ath.seasonTrains || 0) : 0;
-      const atSeasonLimit = trainsUsed >= 5;
-      const atPotCap = ath && getOvr(ath) >= Math.min(99, ath.pot + 2);
-      const canTrain = ath && state.trainingPoints >= cost && val < 99 && !atSeasonLimit && !atPotCap;
-      const btnText = atSeasonLimit ? 'Ліміт' : atPotCap ? 'Макс' : `+1 (${cost})`;
+      const ath = state.athletes.find(a => String(a.id) === String(athId));
+      const base = ath?.seasonBase?.[statKey];
+      const delta = typeof base === 'number' ? Math.round(val) - Math.round(base) : 0;
+      const deltaHtml = delta > 0
+        ? `<span class="text-[9px] font-black text-emerald-400 ml-0.5">+${delta}</span>`
+        : delta < 0
+        ? `<span class="text-[9px] font-black text-rose-400 ml-0.5">${delta}</span>`
+        : '';
+      const xp = Math.min(99, Math.round(ath?.trainProg?.[statKey] || 0));
       return `
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-slate-300 font-medium w-24">${label}</span>
-          <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full ${barColor}" style="width: ${val}%"></div>
+        <div class="space-y-0.5">
+          <div class="flex items-center justify-between text-[11px] leading-tight">
+            <span class="text-slate-300 font-semibold truncate">${label}</span>
+            <span class="font-black text-white tabular-nums shrink-0">${val}${deltaHtml}</span>
           </div>
-          <span class="font-bold text-white w-6 text-right">${val}</span>
-          <button data-train-ath="${athId}" data-train-stat="${statKey}" ${canTrain ? '' : 'disabled'}
-            title="${atSeasonLimit ? 'Вичерпано ліміт 5 тренувань за сезон' : atPotCap ? 'Досягнуто стелі потенціалу' : 'Вартість: ' + cost + ' оч. тренувань (+8% втоми)'}"
-            class="train-btn px-2 py-0.5 rounded-lg text-[10px] font-bold transition ${canTrain ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-600 cursor-not-allowed'}">${btnText}</button>
+          <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full ${barColor} rounded-full" style="width: ${val}%"></div>
+          </div>
+          <div class="h-0.5 w-full rounded-full bg-slate-900 overflow-hidden" title="Прогрес до +1: ${xp}%">
+            <div class="h-full bg-emerald-400/70 rounded-full" style="width: ${xp}%"></div>
+          </div>
         </div>
       `;
     }
@@ -6872,7 +7678,9 @@
         state.ibuCupResults = {};
         state.ibuViewMode = 'overall';
         state.history = [];
+        state.selectedSeason = 'current';
         state.records = {};
+        ensureAllAthletesStats();
         syncStage6Host();
         state.news = [];
         state.unreadNews = 0;
@@ -7003,11 +7811,30 @@
         if (!sel) return;
         const cfg = RACES_CALENDAR[state.currentRaceIdx];
         const selects = Array.from(document.querySelectorAll('.relay-leg-select'));
-        if (cfg.discipline === 'single_mixed') state.singleMixedLineups[state.userNation] = [selects[0].value, selects[1].value];
-        else if (cfg.discipline === 'mixed_relay') state.mixedRelayLineups[state.userNation] = selects.map(s => s.value);
-        else state.relayLineups[state.userNation] = selects.map(s => s.value);
+        const changedIdx = Number(sel.dataset.leg);
+        if (cfg.discipline === 'single_mixed') {
+          state.singleMixedLineups[state.userNation] = [selects[0].value, selects[1].value];
+        } else {
+          const vals = selects.map(s => s.value);
+          const dupIdx = vals.findIndex((v, i) => i !== changedIdx && String(v) === String(sel.value));
+          if (dupIdx >= 0) {
+            const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
+            const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
+            const pool = cfg.discipline === 'mixed_relay'
+              ? (dupIdx < 2 ? wAths : mAths)
+              : state.athletes.filter(a => a.nation === state.userNation);
+            const replacement = pool.find(a => !vals.some((v, i) => i !== dupIdx && String(v) === String(a.id)));
+            if (replacement) {
+              vals[dupIdx] = String(replacement.id);
+              showToast(`Автозаміна дубля на етапі ${dupIdx + 1}: ${replacement.name.split(' ')[1] || replacement.name}`, 'info');
+            }
+          }
+          if (cfg.discipline === 'mixed_relay') state.mixedRelayLineups[state.userNation] = vals;
+          else state.relayLineups[state.userNation] = vals;
+        }
         saveState();
         if (race.status === 'idle') initRaceForCurrentStage();
+        else renderStageHeader();
       });
 
       document.getElementById('checkpointTabs').addEventListener('click', (e) => {
@@ -7107,23 +7934,51 @@
         if (!state.pendingDilemma) return;
         const dId = state.pendingDilemma;
         const userMembers = state.athletes.filter(a => a.nation === state.userNation);
+        const pickRnd = (arr) => arr.length ? arr[Math.floor(Math.random() * arr.length)] : null;
+        const statLabel = { speed: 'хід', prone: 'лежачи', standing: 'стоячи', stamina: 'витрив.', composure: 'холоднокр.', rangeSpeed: 'швидкостр.', finishSprint: 'спурт', climbing: 'підйоми' };
+        const boostFocusXp = (list, totalXp) => {
+          const ups = [];
+          (list || []).forEach(ath => {
+            ensureAthleteStats(ath);
+            if (!ath.trainFocus) ath.trainFocus = 'balanced';
+            if (!ath.trainProg) ath.trainProg = {};
+            const focus = TRAINING_FOCUSES[ath.trainFocus] || TRAINING_FOCUSES.balanced;
+            Object.keys(focus.weights).forEach(st => {
+              if ((ath[st] || 0) >= 99) return;
+              ath.trainProg[st] = (ath.trainProg[st] || 0) + totalXp * focus.weights[st];
+              if (ath.trainProg[st] >= 100 && (ath[st] || 0) < 99) {
+                ath[st] += 1;
+                ath.trainProg[st] = Math.round(ath.trainProg[st] - 100);
+                ups.push(`${ath.name.split(' ')[1] || ath.name} +1 ${statLabel[st] || st}`);
+              }
+            });
+          });
+          return ups;
+        };
+        const bumpStat = (ath, key) => {
+          if (!ath) return false;
+          ensureAthleteStats(ath);
+          if ((ath[key] || 0) < 99) { ath[key] = (ath[key] || 0) + 1; return true; }
+          return false;
+        };
         if (dId === 'press_criticism') {
           if (choice === 'A') {
             state.budget = Math.max(0, state.budget - 15000);
-            state.trainingPoints += 1;
-            userMembers.forEach(a => { a.form = Math.min(2, (a.form || 0) + 1); });
-            showToast('Команду захищено! +1 оч. тренувань та підйом тонусу.', 'success');
+            const t = pickRnd(userMembers);
+            if (t) t.form = Math.min(2, (t.form || 0) + 1);
+            const ups = boostFocusXp(userMembers, 38);
+            showToast(ups.length ? `Захист команди: ${ups[0]}!` : 'Команду захищено! +XP фокусу та форма.', 'success');
           } else {
-            const target = userMembers[Math.floor(Math.random() * userMembers.length)];
-            if (target && target.standing < 99) target.standing += 1;
+            const target = pickRnd(userMembers);
+            bumpStat(target, 'standing');
             userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 12); });
-            showToast(`${target ? target.name : 'Атлет'}: +1 до стійки, +12% втоми основі.`, 'info');
+            showToast(`${target ? target.name : 'Атлет'}: +1 до стійки, +12% втоми.`, 'info');
           }
         } else if (dId === 'wax_test') {
           if (choice === 'A') {
             state.budget = Math.max(0, state.budget - 25000);
-            state.nextRaceSpeedBoost = 0.015;
-            showToast('Тест-бригада найнята! +1.5% швидкості на наступну гонку.', 'success');
+            state.nextRaceSpeedBoost = 0.0035;
+            showToast('Тест-бригада: +0.35% ходу на наступну гонку.', 'success');
           } else {
             state.budget += 10000;
             showToast('Бюджет зекономлено (+€10 000).', 'info');
@@ -7132,27 +7987,248 @@
           if (choice === 'A') {
             state.budget += 45000;
             userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 12); });
-            showToast('Участь у шоу-гонці принесла +€45 000!', 'success');
+            showToast('Шоу-гонка принесла +€45 000!', 'success');
           } else {
-            state.trainingPoints += 2;
-            showToast('Проведено якісний збір: +2 оч. тренувань!', 'success');
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 6); });
+            const ups = boostFocusXp(userMembers, 40);
+            showToast(ups.length ? `Тренування: ${ups[0]}, -6% втоми!` : 'Спокійне тренування: +XP та -6% втоми.', 'success');
           }
         } else if (dId === 'minor_cold') {
           if (choice === 'A') {
-            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 18); a.form = Math.min(2, (a.form || 0) + 1); });
-            showToast('Основа відпочила (-18% втоми) та набрала тонус!', 'success');
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 16); });
+            showToast('Основа відпочила (-16% втоми).', 'success');
           } else {
             state.budget = Math.max(0, state.budget - 15000);
-            state.trainingPoints += 1;
-            showToast('Інтенсивне відновлення: -€15 000, +1 оч. тренувань.', 'info');
+            const ups = boostFocusXp(userMembers, 42);
+            showToast(ups.length ? `Відновлення: ${ups[0]}!` : 'Відновлення: -€15 000, +XP фокусу.', 'info');
+          }
+        } else if (dId === 'ammo_batch') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 20000);
+            showToast('Партію набоїв замінено (-€20 000).', 'success');
+          } else {
+            const t = pickRnd(userMembers);
+            if (t) t.form = Math.max(-2, (t.form || 0) - 1);
+            showToast(`${t ? t.name : 'Атлет'}: -1 форма через старі набої.`, 'warn');
+          }
+        } else if (dId === 'altitude_camp') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 20000);
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 14); });
+            const t = pickRnd(userMembers);
+            bumpStat(t, 'stamina');
+            showToast(`${t ? t.name : 'Атлет'}: +1 витривалість (втома +14%).`, 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 10); });
+            showToast('Команда лишилась унизу (-10% втоми).', 'info');
+          }
+        } else if (dId === 'sponsor_shoot') {
+          if (choice === 'A') {
+            state.budget += 35000;
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 10); });
+            showToast('Зйомка завершена: +€35 000!', 'success');
+          } else {
+            const ups = boostFocusXp(userMembers, 38);
+            showToast(ups.length ? `Фокус: ${ups[0]}!` : 'Фокус на тренуванні: +XP.', 'info');
+          }
+        } else if (dId === 'rifle_service') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 18000);
+            const t = pickRnd(userMembers);
+            if (t) {
+              const stat = Math.random() < 0.5 ? 'prone' : 'standing';
+              bumpStat(t, stat);
+              showToast(`${t.name}: +1 ${stat === 'prone' ? 'лежачи' : 'стоячи'}!`, 'success');
+            }
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 4); });
+            showToast('Швидке налаштування (+4% втоми).', 'info');
+          }
+        } else if (dId === 'youth_sparring') {
+          if (choice === 'A') {
+            const jr = pickRnd(state.reserveAthletes || []);
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 6); });
+            if (jr) {
+              const st = Math.random() < 0.5 ? 'speed' : 'prone';
+              bumpStat(jr, st);
+              showToast(`Юніор ${jr.name}: +1 ${statLabel[st]}!`, 'success');
+            } else {
+              boostFocusXp(userMembers, 35);
+              showToast('Спаринг проведено (+XP фокусу).', 'info');
+            }
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 8); });
+            showToast('Закрите тренування (-8% втоми).', 'info');
+          }
+        } else if (dId === 'flight_delay') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 30000);
+            const t = pickRnd(userMembers);
+            if (t) t.form = Math.min(2, (t.form || 0) + 1);
+            showToast('Чартер врятував від втоми (-€30 000).', 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 12); });
+            showToast('Затримка рейсу: +12% втоми основі.', 'warn');
+          }
+        } else if (dId === 'fans_meet') {
+          if (choice === 'A') {
+            state.budget += 22000;
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 7); });
+            const t = pickRnd(userMembers);
+            if (t) t.form = Math.min(2, (t.form || 0) + 1);
+            showToast('Зустріч із фанами: +€22 000 та тонус!', 'success');
+          } else {
+            state.budget += 8000;
+            showToast('Отримано +€8 000 без втоми основи.', 'info');
+          }
+        } else if (dId === 'poles_promo') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 12000);
+            state.nextRaceSpeedBoost = 0.0025;
+            showToast('Нові палиці: +0.25% ходу на 1 гонку.', 'success');
+          } else {
+            state.budget += 5000;
+            showToast('Залишили перевірені палиці (+€5 000).', 'info');
+          }
+        } else if (dId === 'psychologist_visit') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 18000);
+            const t = pickRnd(userMembers);
+            bumpStat(t, 'composure');
+            showToast(`${t ? t.name : 'Атлет'}: +1 холоднокровність!`, 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 5); });
+            showToast('Команда заспокоїлась (-5% втоми).', 'info');
+          }
+        } else if (dId === 'massage_therapist') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 16000);
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 18); });
+            showToast('Масажист: -18% втоми основі!', 'success');
+          } else {
+            state.budget += 4000;
+            showToast('Економія штабу (+€4 000).', 'info');
+          }
+        } else if (dId === 'video_analysis') {
+          if (choice === 'A') {
+            const t = pickRnd(userMembers);
+            bumpStat(t, 'rangeSpeed');
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 8); });
+            showToast(`${t ? t.name : 'Атлет'}: +1 швидкострільність (+8% втоми).`, 'success');
+          } else {
+            const ups = boostFocusXp(userMembers, 32);
+            showToast(ups.length ? `Брифінг: ${ups[0]}!` : 'Короткий брифінг: +XP фокусу.', 'info');
+          }
+        } else if (dId === 'sprint_finish_drill') {
+          if (choice === 'A') {
+            const t = pickRnd(userMembers);
+            bumpStat(t, 'finishSprint');
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 10); });
+            showToast(`${t ? t.name : 'Атлет'}: +1 фінішний спурт!`, 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 7); });
+            showToast('Легка заминка (-7% втоми).', 'info');
+          }
+        } else if (dId === 'hill_intervals') {
+          if (choice === 'A') {
+            const t = pickRnd(userMembers);
+            bumpStat(t, 'climbing');
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 11); });
+            showToast(`${t ? t.name : 'Атлет'}: +1 підйоми!`, 'success');
+          } else {
+            const ups = boostFocusXp(userMembers, 30);
+            showToast(ups.length ? `Катання: ${ups[0]}!` : 'Рівнинне катання: +XP фокусу.', 'info');
+          }
+        } else if (dId === 'hotel_upgrade') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 22000);
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 10); });
+            const t = pickRnd(userMembers);
+            if (t) t.form = Math.min(2, (t.form || 0) + 1);
+            showToast('Новий готель: -10% втоми та тонус!', 'success');
+          } else {
+            state.budget += 6000;
+            showToast('Залишили старий готель (+€6 000).', 'info');
+          }
+        } else if (dId === 'wind_tunnel') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 14000);
+            state.nextRaceSpeedBoost = 0.0025;
+            showToast('Аерокомбінезони: +0.25% ходу на 1 гонку.', 'success');
+          } else {
+            state.budget += 4000;
+            showToast('Бонус екіпірувальника (+€4 000).', 'info');
+          }
+        } else if (dId === 'local_tv_interview') {
+          if (choice === 'A') {
+            state.budget += 24000;
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 6); });
+            showToast('Прямий ефір: +€24 000!', 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 4); });
+            boostFocusXp(userMembers, 28);
+            showToast('Тиша перед стартом: +XP та -4% втоми.', 'info');
+          }
+        } else if (dId === 'academy_talent_tip') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 14000);
+            const ups = boostFocusXp(state.reserveAthletes || [], 68);
+            showToast(ups.length ? `Академія: ${ups[0]}!` : 'Збір академії: великий +XP юніорам!', 'success');
+          } else {
+            showToast('Збір академії відкладено.', 'info');
+          }
+        } else if (dId === 'frozen_tracks') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 12000);
+            state.nextRaceSpeedBoost = 0.0020;
+            showToast('Спецобробка лиж: +0.20% ходу на 1 гонку.', 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 4); });
+            showToast('Спокійна підготовка (-4% втоми).', 'info');
+          }
+        } else if (dId === 'nutritionist_plan') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 15000);
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 10); });
+            boostFocusXp(userMembers, 34);
+            showToast('Дієтолог: -10% втоми та +XP фокусу!', 'success');
+          } else {
+            state.budget += 5000;
+            showToast('Звичайне меню (+€5 000 економії).', 'info');
+          }
+        } else if (dId === 'equipment_sponsor_bonus') {
+          if (choice === 'A') {
+            state.budget += 28000;
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 5); });
+            showToast('Огляд інвентарю: +€28 000!', 'success');
+          } else {
+            const ups = boostFocusXp(userMembers, 36);
+            showToast(ups.length ? `Тренування: ${ups[0]}!` : 'Додатковий час на тренуванні (+XP).', 'info');
+          }
+        } else if (dId === 'bus_breakdown') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 16000);
+            showToast('Трансфер приїхав вчасно (-€16 000).', 'info');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.min(95, a.fatigue + 10); });
+            showToast('Довелось йти пішки (+10% втоми).', 'warn');
+          }
+        } else if (dId === 'team_dinner') {
+          if (choice === 'A') {
+            state.budget = Math.max(0, state.budget - 12000);
+            const shuffled = [...userMembers].sort(() => Math.random() - 0.5).slice(0, 2);
+            shuffled.forEach(t => { t.form = Math.min(2, (t.form || 0) + 1); });
+            showToast('Командна вечеря: +форма 2 атлетам!', 'success');
+          } else {
+            userMembers.forEach(a => { a.fatigue = Math.max(0, a.fatigue - 8); });
+            showToast('Ранній відбій (-8% втоми).', 'info');
           }
         }
         state.pendingDilemma = null;
         saveState();
-        renderHeaderBudget();
         renderDilemmaBanner();
+        renderHeaderBudget();
         renderTeamRoster();
-        renderStageHeader();
       }
       document.getElementById('dilemmaOptABtn').addEventListener('click', () => resolveDilemma('A'));
       document.getElementById('dilemmaOptBBtn').addEventListener('click', () => resolveDilemma('B'));
@@ -7297,10 +8373,13 @@
         btn.textContent = collapsed ? 'Змінити' : 'Згорнути';
         sum.classList.toggle('hidden', !collapsed);
         if (collapsed) {
-          const waxLbl = { cold: 'Холод', universal: 'Універсал', wet: 'Волога' }[document.getElementById('waxSelect')?.value || race.waxChoice] || '—';
+          const waxVal = document.getElementById('waxSelect')?.value || race.waxChoice;
+          const waxLbl = WAX_META[waxVal]?.name || '—';
+          const grindVal = document.getElementById('grindSelect')?.value || race.grindChoice || 'standard';
+          const grindLbl = GRIND_META[grindVal] || 'Звичайна';
           const paceLbl = { conservative: 'Економ', balanced: 'Оптимум', aggressive: 'Спурт' }[race.livePace || document.getElementById('initialPaceSelect')?.value] || '—';
           const shootLbl = { careful: 'Обережно', balanced: 'Баланс', fast: 'Швидко' }[document.getElementById('shootingStrategySelect')?.value || race.shootingStrategy] || '—';
-          sum.textContent = `${waxLbl} • ${paceLbl} • ${shootLbl}`;
+          sum.textContent = `${waxLbl} (${grindLbl}) • ${paceLbl} • ${shootLbl}`;
         }
       }
 
@@ -7452,6 +8531,53 @@
       document.getElementById('stOnlyUserBtn')?.addEventListener('click', () => {
         state.standingsOnlyUser = !state.standingsOnlyUser;
         renderStandings();
+      });
+      document.querySelectorAll('.st-gender-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.standingsGender = btn.dataset.stgender;
+          renderStandings();
+        });
+      });
+
+      document.getElementById('stSeasonSelect')?.addEventListener('change', (e) => {
+        state.selectedSeason = e.target.value || 'current';
+        renderStandings();
+      });
+      document.getElementById('stBackToCurrentBtn')?.addEventListener('click', () => {
+        state.selectedSeason = 'current';
+        renderStandings();
+      });
+      document.getElementById('waxSelect')?.addEventListener('change', (e) => {
+        race.waxChoice = e.target.value;
+        updateWaxFeedbackUI();
+      });
+      document.getElementById('grindSelect')?.addEventListener('change', (e) => {
+        race.grindChoice = e.target.value;
+      });
+      document.getElementById('pendingEventsToggle')?.addEventListener('click', () => {
+        pendingEventsExpanded = !pendingEventsExpanded;
+        syncPendingEventsDock();
+      });
+      document.addEventListener('change', (e) => {
+        const mainSel = e.target.closest('.train-focus-select');
+        if (mainSel) {
+          const ath = state.athletes.find(a => String(a.id) === String(mainSel.dataset.focusAth));
+          if (ath) {
+            ath.trainFocus = mainSel.value;
+            saveState();
+            showToast(`${ath.name.split(' ')[1] || ath.name}: ${TRAINING_FOCUSES[mainSel.value]?.label || mainSel.value}`, 'info');
+          }
+          return;
+        }
+        const resSel = e.target.closest('.train-focus-res-select');
+        if (resSel) {
+          const r = (state.reserveAthletes || []).find(a => String(a.id) === String(resSel.dataset.focusRes));
+          if (r) {
+            r.trainFocus = resSel.value;
+            saveState();
+            showToast(`${r.name.split(' ')[1] || r.name}: ${TRAINING_FOCUSES[resSel.value]?.label || resSel.value}`, 'info');
+          }
+        }
       });
 
       document.getElementById('lbOnlyUserBtn')?.addEventListener('click', () => {
@@ -7915,6 +9041,7 @@
         }
       }
       const hasSave = loadState();
+      ensureAllAthletesStats();
       bindEvents();
       renderHeaderBudget();
       resizeCanvas(document.getElementById('raceCanvas'));
