@@ -511,11 +511,12 @@
             </div>
           </div>
         </div>
-        <div class="grid grid-cols-4 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
-          <button type="button" data-teamsub="roster" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition bg-sky-600 text-white truncate">Склад</button>
-          <button type="button" data-teamsub="quotas" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Квоти</button>
-          <button type="button" data-teamsub="staff" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Штаб<span id="staffSubDot" class="hidden absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400"></span></button>
-          <button type="button" data-teamsub="market" class="team-sub-btn relative py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition text-slate-400 hover:text-white truncate">Ринок</button>
+        <div class="grid grid-cols-5 gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+          <button type="button" data-teamsub="roster" class="team-sub-btn relative py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition bg-sky-600 text-white truncate">Склад</button>
+          <button type="button" data-teamsub="quotas" class="team-sub-btn relative py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-slate-400 hover:text-white truncate">Квоти</button>
+          <button type="button" data-teamsub="staff" class="team-sub-btn relative py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-slate-400 hover:text-white truncate">Штаб<span id="staffSubDot" class="hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400"></span></button>
+          <button type="button" data-teamsub="sponsors" class="team-sub-btn relative py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-slate-400 hover:text-white truncate">Спонсори</button>
+          <button type="button" data-teamsub="market" class="team-sub-btn relative py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-slate-400 hover:text-white truncate">Ринок</button>
         </div>
       </div>
 
@@ -541,14 +542,15 @@
       </div>
 
       <div id="teamSubStaff" class="team-sub-panel hidden space-y-3">
-        <div id="trainingCampSection" class="hidden panel-accent rounded-2xl p-4 space-y-3"></div>
-        <div id="sponsorSection" class="panel rounded-2xl p-4 space-y-3"></div>
-        <div id="equipmentSection" class="panel rounded-2xl p-4 space-y-3"></div>
         <div class="panel rounded-2xl p-3.5 space-y-2.5">
           <h3 class="text-sm font-extrabold text-white">Тренерський штаб</h3>
           <div id="staffBonusSummary" class="flex flex-wrap gap-1.5"></div>
           <div id="staffGrid" class="grid grid-cols-1 gap-2"></div>
         </div>
+      </div>
+
+      <div id="teamSubSponsors" class="team-sub-panel hidden space-y-3">
+        <div id="partnersBoard" class="space-y-3"></div>
       </div>
 
       <div id="teamSubMarket" class="team-sub-panel hidden space-y-3">
@@ -595,7 +597,7 @@
         <div>
           <h2 class="text-xl font-black text-white flex items-center gap-2">
             <i data-lucide="newspaper" class="w-5 h-5 text-sky-400"></i>
-            <span>Новини Кубка Світу IBU</span>
+            <span id="newsHeaderTitle">Новини Кубка Світу IBU</span>
           </h2>
           <p class="text-xs sm:text-sm text-slate-400">Трансфери між збірними, травми, завершення кар'єри, регени та події сезону</p>
         </div>
@@ -723,8 +725,22 @@
       </div>
 
       <div class="space-y-2">
-        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">2. Оберіть збірну</label>
-        <div id="setupNationsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto scrollbar-thin pr-1"></div>
+        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">2. Оберіть лігу</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" data-setup-league="wc" class="setup-league-btn p-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-left transition">
+            <div class="text-xs sm:text-sm font-black text-white">🏆 Кубок світу</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Головний тренер збірної</div>
+          </button>
+          <button type="button" data-setup-league="ibu" class="setup-league-btn p-3 rounded-xl border-2 border-slate-700 bg-slate-900/80 text-left transition hover:border-slate-500">
+            <div class="text-xs sm:text-sm font-black text-emerald-300">🎓 Кубок IBU</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">Резерв • тренер КС над вами</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">3. Оберіть збірну</label>
+        <div id="setupNationsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto scrollbar-thin pr-1"></div>
       </div>
 
       <div class="flex items-center justify-end gap-2 pt-2">
@@ -756,9 +772,9 @@
       20, 18, 16, 14, 12, 10,  8,  6,  4,  2
     ];
     const IBU_PRIZES_30 = [
-      100000, 80000, 65000, 50000, 40000, 35000, 30000, 25000, 22500, 20000,
-      17500, 15000, 13500, 12500, 11000, 10000, 9000, 8000, 7000, 6000,
-      5500, 5000, 4500, 4000, 3500, 3000, 2500, 2000, 1500, 1000
+      28000, 22000, 17000, 13500, 11000, 9500, 8200, 7200, 6500, 6000,
+      5200, 4600, 4100, 3700, 3300, 3000, 2700, 2400, 2100, 1800,
+      1600, 1400, 1250, 1100, 950, 850, 750, 650, 550, 450
     ];
     const RELAY_NATIONS_POINTS = [420, 390, 360, 330, 310, 290, 270, 250, 230, 210];
 
@@ -1459,10 +1475,10 @@
     ];
 
     const SPONSORS = [
-      { id: 'madshus', name: 'Madshus', badge: '🔴', upfront: 90000, bonus: 125000, targetType: 'podiums', targetVal: 3, desc: 'Аванс €90 000 • +€125 000 за 3+ подіуми в сезоні' },
-      { id: 'rossignol', name: 'Rossignol', badge: '🟠', upfront: 120000, bonus: 175000, targetType: 'wins', targetVal: 2, desc: 'Аванс €120 000 • +€175 000 за 2+ перемоги в сезоні' },
-      { id: 'fischer', name: 'Fischer Racing', badge: '🟡', upfront: 75000, bonus: 225000, targetType: 'top5_nations', targetVal: 5, desc: 'Аванс €75 000 • +€225 000 за топ-5 Кубка націй' },
-      { id: 'salomon', name: 'Salomon', badge: '🔵', upfront: 150000, bonus: 100000, targetType: 'podiums', targetVal: 1, desc: 'Аванс €150 000 • +€100 000 за 1+ подіум у сезоні' }
+      { id: 'madshus', name: 'Madshus', badge: '🔴', upfront: 35000, bonus: 50000, targetType: 'podiums', targetVal: 3, desc: 'Аванс €35 000 • +€50 000 за 3+ подіуми в сезоні' },
+      { id: 'rossignol', name: 'Rossignol', badge: '🟠', upfront: 45000, bonus: 70000, targetType: 'wins', targetVal: 2, desc: 'Аванс €45 000 • +€70 000 за 2+ перемоги в сезоні' },
+      { id: 'fischer', name: 'Fischer Racing', badge: '🟡', upfront: 30000, bonus: 90000, targetType: 'top5_nations', targetVal: 5, desc: 'Аванс €30 000 • +€90 000 за топ-5 Кубка націй' },
+      { id: 'salomon', name: 'Salomon', badge: '🔵', upfront: 55000, bonus: 40000, targetType: 'podiums', targetVal: 1, desc: 'Аванс €55 000 • +€40 000 за 1+ подіум у сезоні' }
     ];
 
     function isOlympicSeason(year = state.seasonStartYear) {
@@ -1757,12 +1773,14 @@
     let state = {
       seasonStartYear: 2026,
       gender: 'men',
+      careerLeague: 'wc',
       userNation: 'UKR',
       hasChosenCareer: false,
       currentRaceIdx: 0,
       budget: 250000,
       trainingPoints: 2,
       staff: { wax: 1, shooting: 1, physio: 1, psych: 1, scout: 1, media: 1 },
+      staffProfiles: {},
       menAthletes: createInitialAthletes(),
       womenAthletes: createInitialWomenAthletes(),
       get athletes() { return this.gender === 'women' ? this.womenAthletes : this.menAthletes; },
@@ -1848,12 +1866,17 @@
       return {
         seasonStartYear: state.seasonStartYear,
         gender: state.gender,
+        careerLeague: state.careerLeague || 'wc',
         userNation: state.userNation,
         hasChosenCareer: state.hasChosenCareer,
         currentRaceIdx: state.currentRaceIdx,
         budget: state.budget,
         trainingPoints: state.trainingPoints,
         staff: state.staff,
+        staffProfiles: state.staffProfiles || {},
+        partners: state.partners || [],
+        sponsorRequestsLeft: typeof state.sponsorRequestsLeft === 'number' ? state.sponsorRequestsLeft : 6,
+        partnerDeclined: state.partnerDeclined || [],
         menAthletes: state.menAthletes,
         womenAthletes: state.womenAthletes,
         nationsPoints: state.nationsPoints,
@@ -1899,6 +1922,7 @@
       state.budget = typeof parsed.budget === 'number' ? parsed.budget : 250000;
       state.trainingPoints = typeof parsed.trainingPoints === 'number' ? parsed.trainingPoints : 2;
       state.staff = { wax: 1, shooting: 1, physio: 1, psych: 1, scout: 1, media: 1, ...(parsed.staff || {}) };
+      state.staffProfiles = parsed.staffProfiles && typeof parsed.staffProfiles === 'object' ? parsed.staffProfiles : {};
       state.menAthletes = parsed.menAthletes;
       state.womenAthletes = parsed.womenAthletes;
       state.nationsPoints = parsed.nationsPoints || {};
@@ -1912,6 +1936,9 @@
       state.mixedRelayLineups = parsed.mixedRelayLineups || {};
       state.singleMixedLineups = parsed.singleMixedLineups || {};
       state.sponsor = parsed.sponsor || null;
+      state.partners = Array.isArray(parsed.partners) ? parsed.partners : [];
+      state.sponsorRequestsLeft = typeof parsed.sponsorRequestsLeft === 'number' ? parsed.sponsorRequestsLeft : 6;
+      state.partnerDeclined = Array.isArray(parsed.partnerDeclined) ? parsed.partnerDeclined : [];
       state.equipment = { ski: 'base_ski', rifle: 'base_rifle', ...(parsed.equipment || {}) };
       state.pendingDilemma = parsed.pendingDilemma || null;
       state.nextRaceSpeedBoost = Number(parsed.nextRaceSpeedBoost) || 0;
@@ -2000,6 +2027,7 @@
       renderTeamRoster();
       renderCalendar();
       renderNews();
+      if (state.careerLeague === 'ibu') document.querySelector('[data-rostertab="academy"]')?.click();
       renderTeamActionDot();
       showToast(`Завантажено Слот ${slotIdx + 1}: ${NATIONS[state.userNation]?.flag || ''} ${NATIONS[state.userNation]?.name || ''}`, 'success');
       return true;
@@ -2202,7 +2230,7 @@
         const compBonus = (a.composure - 75) * 0.0025;
         shots.forEach(st => {
           const accStat = st === 'P' ? a.prone : a.standing;
-          let hitProb = 0.66 + ((accStat - 60) * 0.0082) + compBonus - wind * (st === 'S' ? 0.014 : 0.007);
+          let hitProb = 0.71 + ((accStat - 60) * 0.0078) + compBonus - wind * (st === 'S' ? 0.010 : 0.005);
           hitProb = Math.max(0.45, Math.min(0.97, hitProb));
           let misses = 0;
           for (let i = 0; i < 5; i++) {
@@ -2444,11 +2472,12 @@
     function renderTeamActionDot() {
       const dot = document.getElementById('teamActionDot');
       if (!dot) return;
-      const needsAttention = !state.sponsor || (!state.campCompleted && state.currentRaceIdx <= 2);
+      const noPartners = !Array.isArray(state.partners) || state.partners.length === 0;
+      const hasVacantStaff = state.staffProfiles && Object.values(state.staffProfiles).some(p => p && p.vacant);
+      const needsAttention = noPartners || hasVacantStaff || (!state.campCompleted && state.currentRaceIdx <= 2);
       dot.classList.toggle('hidden', !needsAttention);
       const staffDot = document.getElementById('staffSubDot');
-      const staffAttention = !state.sponsor || (!state.campCompleted && state.currentRaceIdx <= 2);
-      if (staffDot) staffDot.classList.toggle('hidden', !staffAttention);
+      if (staffDot) staffDot.classList.toggle('hidden', !hasVacantStaff);
     }
 
     function getNationStrength(nationCode, genderKey = null) {
@@ -2596,7 +2625,10 @@
       if (!box) return;
       const ranks = ensurePrevNationsRanks(state.gender);
       const uq = getNationQuota(state.userNation);
-      const userMembers = state.athletes.filter(a => a.nation === state.userNation).sort((a, b) => getOvr(b) - getOvr(a));
+      const isIbuCareer = state.careerLeague === 'ibu';
+      const userMembers = isIbuCareer
+        ? [...(state.reserveAthletes || [])].sort((a, b) => getOvr(b) - getOvr(a))
+        : state.athletes.filter(a => a.nation === state.userNation).sort((a, b) => getOvr(b) - getOvr(a));
       const rbEl = document.getElementById('rosterReadinessBar');
       if (rbEl) {
         const avgFat = userMembers.length ? Math.round(userMembers.reduce((s, a) => s + (a.fatigue || 0), 0) / userMembers.length) : 0;
@@ -2654,13 +2686,13 @@
         <div class="panel rounded-2xl p-3.5 space-y-2.5">
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300">Старт на гонку (квота КС)</h4>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider ${isIbuCareer ? 'text-emerald-300' : 'text-sky-300'}">${isIbuCareer ? 'Старт на гонку (Кубок IBU)' : 'Старт на гонку (квота КС)'}</h4>
               <div class="flex items-center gap-1.5">
                 <button type="button" id="quotaAutoBestBtn" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition whitespace-nowrap">⚡ Найсвіжіші</button>
                 <span class="text-[11px] font-bold ${activeCount === uq.wc ? 'text-emerald-300' : activeCount > uq.wc ? 'text-rose-400' : 'text-amber-300'}">${activeCount}/${uq.wc}</span>
               </div>
             </div>
-            <p class="text-[10px] text-slate-400">В основі ${userMembers.length}/${MAX_MAIN_SQUAD} — на гонку максимум <strong class="text-white">${uq.wc}</strong>. Тап на ім’я — профіль.</p>
+            <p class="text-[10px] text-slate-400">${isIbuCareer ? `У складі IBU ${userMembers.length} — квота IBU: <strong class="text-white">${uq.ibuStart}</strong>.` : `В основі ${userMembers.length}/${MAX_MAIN_SQUAD} — на гонку максимум <strong class="text-white">${uq.wc}</strong>.`} Тап на ім’я — профіль.</p>
           </div>
           <div class="divide-y divide-slate-800/70">
             ${userMembers.map(a => {
@@ -2724,9 +2756,39 @@
       `;
     }
 
+    function getStaffRating(roleKey) {
+      const p = state.staffProfiles && state.staffProfiles[roleKey];
+      if (!p || p.vacant) return 0;
+      return Math.max(0, Math.min(99, Number(p.rating) || 60));
+    }
+
+    function getStaffRatingRatio(roleKey) {
+      const r = getStaffRating(roleKey);
+      if (r <= 0) return 0;
+      // 55 -> 0.05, 70 -> 0.38, 85 -> 0.72, 96 -> 0.97, 99 -> 1.04
+      return Math.max(0.05, (r - 53) / 44);
+    }
+
+    function getStaffEffects() {
+      const waxR = getStaffRatingRatio('wax');
+      const shootR = getStaffRatingRatio('shooting');
+      const psychR = getStaffRatingRatio('psych');
+      const physR = getStaffRatingRatio('physio');
+      const scoutR = getStaffRatingRatio('scout');
+      const mediaR = getStaffRatingRatio('media');
+      return {
+        waxSpeedPct: +(waxR * 0.80).toFixed(2),          // 0% .. +0.80% (у топ-AI ~0.72%)
+        shootingAcc: +(shootR * 1.40).toFixed(2),        // 0 .. +1.40 (у топ-AI 1.20)
+        psychAcc: +(psychR * 1.30).toFixed(2),           // 0 .. +1.30 (у топ-AI 1.20)
+        physioRec: Math.round(physR * 14),               // +0% .. +14% відновлення втоми
+        scoutDiscPct: Math.min(28, Math.round(scoutR * 28)), // -0% .. -28% ціни трансферів
+        mediaBonusPct: Math.round(mediaR * 30)           // +0% .. +30% призових
+      };
+    }
+
     function getTransferFee(ath) {
       const ovr = getOvr(ath);
-      const scoutDisc = Math.max(0.60, 1 - ((state.staff.scout || 1) - 1) * 0.08);
+      const scoutDisc = Math.max(0.60, 1 - (getStaffEffects().scoutDiscPct / 100));
       let base = ovr * 2000 + (ath.points || 0) * 150;
       if (ovr >= 90) base *= 3.2;
       else if (ovr >= 86) base *= 2.15;
@@ -2955,19 +3017,25 @@
     }
 
     function initIndividualParticipants(cfg) {
-      enforceUserQuotaRest();
+      if (state.careerLeague !== 'ibu') enforceUserQuotaRest();
       let pool = [];
-      const byNation = {};
-      state.athletes.forEach(a => {
-        if (a.nation === state.userNation && a.rested) return;
-        if (!byNation[a.nation]) byNation[a.nation] = [];
-        byNation[a.nation].push(a);
-      });
-      Object.keys(byNation).forEach(nCode => {
-        const q = getNationQuota(nCode).wc;
-        const list = byNation[nCode].sort((a, b) => getOvr(b) - getOvr(a));
-        pool.push(...list.slice(0, q));
-      });
+      if (state.careerLeague === 'ibu') {
+        const userIbu = (state.reserveAthletes || []).filter(a => !a.rested);
+        const aiIbu = (state.ibuCupAthletes || []).filter(a => a.nation !== state.userNation);
+        pool = [...userIbu, ...aiIbu];
+      } else {
+        const byNation = {};
+        state.athletes.forEach(a => {
+          if (a.nation === state.userNation && a.rested) return;
+          if (!byNation[a.nation]) byNation[a.nation] = [];
+          byNation[a.nation].push(a);
+        });
+        Object.keys(byNation).forEach(nCode => {
+          const q = getNationQuota(nCode).wc;
+          const list = byNation[nCode].sort((a, b) => getOvr(b) - getOvr(a));
+          pool.push(...list.slice(0, q));
+        });
+      }
       if (cfg.discipline === 'mass') {
         const overallSorted = [...pool].sort((a, b) => b.points - a.points || getOvr(b) - getOvr(a));
         const { ptsById, medalists } = getCurrentStageScores(cfg.stageNum);
@@ -3121,8 +3189,11 @@
         .map((nCode, idx) => {
           let legs = [];
           if (isSingleMixed) {
-            const wPool = state.womenAthletes.filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a));
-            const mPool = state.menAthletes.filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a));
+            const useIbuR = state.careerLeague === 'ibu';
+          const wSrc = useIbuR ? (nCode === state.userNation ? state.reserveWomen : state.ibuCupWomen) : state.womenAthletes;
+          const mSrc = useIbuR ? (nCode === state.userNation ? state.reserveMen : state.ibuCupMen) : state.menAthletes;
+          const wPool = ((wSrc || []).filter(a => a.nation === nCode).length ? (wSrc || []).filter(a => a.nation === nCode) : state.womenAthletes.filter(a => a.nation === nCode)).sort((a, b) => getOvr(b) - getOvr(a));
+          const mPool = ((mSrc || []).filter(a => a.nation === nCode).length ? (mSrc || []).filter(a => a.nation === nCode) : state.menAthletes.filter(a => a.nation === nCode)).sort((a, b) => getOvr(b) - getOvr(a));
             let lineupIds = state.singleMixedLineups[nCode];
             const validSM = lineupIds && lineupIds.length === 2 &&
               wPool.some(a => a.id === lineupIds[0]) && mPool.some(a => a.id === lineupIds[1]);
@@ -3134,8 +3205,11 @@
             const mAth = mPool.find(a => a.id === lineupIds[1]);
             legs = [wAth, mAth, wAth, mAth];
           } else if (isMixed) {
-            const wPool = state.womenAthletes.filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a));
-            const mPool = state.menAthletes.filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a));
+            const useIbuR = state.careerLeague === 'ibu';
+          const wSrc = useIbuR ? (nCode === state.userNation ? state.reserveWomen : state.ibuCupWomen) : state.womenAthletes;
+          const mSrc = useIbuR ? (nCode === state.userNation ? state.reserveMen : state.ibuCupMen) : state.menAthletes;
+          const wPool = ((wSrc || []).filter(a => a.nation === nCode).length ? (wSrc || []).filter(a => a.nation === nCode) : state.womenAthletes.filter(a => a.nation === nCode)).sort((a, b) => getOvr(b) - getOvr(a));
+          const mPool = ((mSrc || []).filter(a => a.nation === nCode).length ? (mSrc || []).filter(a => a.nation === nCode) : state.menAthletes.filter(a => a.nation === nCode)).sort((a, b) => getOvr(b) - getOvr(a));
             let lineupIds = state.mixedRelayLineups[nCode];
             const validMixed = lineupIds && lineupIds.length === 4 &&
               wPool.some(a => a.id === lineupIds[0]) && wPool.some(a => a.id === lineupIds[1]) &&
@@ -3151,13 +3225,17 @@
               mPool.find(a => a.id === lineupIds[3])
             ];
           } else {
-            const nationAthletes = state.athletes.filter(a => a.nation === nCode);
+            const rSrcPool = state.careerLeague === 'ibu'
+            ? (nCode === state.userNation ? (state.reserveAthletes || []) : (state.ibuCupAthletes || []))
+            : state.athletes;
+          const rFiltered = rSrcPool.filter(a => a.nation === nCode);
+          const nationAthletes = rFiltered.length >= 4 ? rFiltered : state.athletes.filter(a => a.nation === nCode);
             let lineupIds = state.relayLineups[nCode];
             if (!lineupIds || lineupIds.length !== 4 || lineupIds.some(id => !nationAthletes.some(a => a.id === id))) {
               lineupIds = nationAthletes.slice(0, 4).map(a => a.id);
               state.relayLineups[nCode] = lineupIds;
             }
-            legs = lineupIds.map(id => state.athletes.find(a => a.id === id));
+            legs = lineupIds.map(id => nationAthletes.find(a => String(a.id) === String(id)) || state.athletes.find(a => String(a.id) === String(id)));
           }
           const teamOvr = Math.round(legs.reduce((s, a) => s + getOvr(a), 0) / 4);
           return {
@@ -3388,7 +3466,7 @@
             const decayMult = grind === 'durable' ? 0.5 : 1.0;
             baseWax -= (progress - 0.5) * 2 * waxDiff * decayPerStep * decayMult;
           }
-          const waxTechBonus = (state.staff.wax - 1) * 0.0018;
+          const waxTechBonus = getStaffEffects().waxSpeedPct / 100;
           const skiId = state.equipment?.ski || 'base_ski';
           let skiBonus = 0;
           if (skiId === 'fischer' && curTempC <= -3) skiBonus = 0.004;
@@ -3401,12 +3479,15 @@
           const aiWaxLvl = tierStr >= 87 ? 5 : tierStr >= 84 ? 4 : tierStr >= 80 ? 3 : 2;
           const aiWaxTech = (aiWaxLvl - 1) * 0.0018;
           const aiSkiBonus = tierStr >= 86 ? 0.003 : tierStr >= 81 ? 0.0015 : 0;
-          const aiRoll = (p.bib + cfg.id) % 8;
-          const aiDiff = aiRoll === 0 ? 2 : aiRoll <= 2 ? 1 : 0;
+          const aiRoll = (p.bib + cfg.id) % 10;
+          const aiDiff = tierStr >= 84
+            ? (aiRoll === 0 ? 1 : 0)
+            : (aiRoll === 0 ? 2 : aiRoll <= 2 ? 1 : 0);
           const baseByDiff = isSnow ? [1.016, 0.996, 0.976, 0.960] : [1.012, 1.000, 0.986, 0.972];
           let baseWax = baseByDiff[aiDiff];
           if (progress > 0.5 && aiDiff >= 1) {
-            baseWax -= (progress - 0.5) * 2 * aiDiff * (isWetSnow ? 0.006 : 0.003);
+            const aiDecay = (isWetSnow ? 0.004 : 0.002) * (tierStr >= 85 ? 0.6 : 1.0);
+            baseWax -= (progress - 0.5) * 2 * aiDiff * aiDecay;
           }
           waxBonus = baseWax + aiWaxTech + aiSkiBonus;
         }
@@ -3551,12 +3632,13 @@
         ? (p.boutsDone % 2 === 0 ? 'prone' : 'standing')
         : cfg.bouts[p.boutsDone];
 
-      const baseAcc = boutType === 'prone' ? p.athlete.prone : p.athlete.standing;
+      const rawAcc = boutType === 'prone' ? p.athlete.prone : p.athlete.standing;
+      const baseAcc = rawAcc + (boutType === 'prone' ? 4.2 : 3.2);
       const rifleId = p.nation === state.userNation ? (state.equipment?.rifle || 'base_rifle') : 'base_rifle';
       const windMult = rifleId === 'steyr' ? 0.75 : 1.0;
-      const windPenalty = race.wind * 1.45 * windMult;
-      const hrPenalty = Math.max(0, (p.heartRate - 154) * 0.22);
-      const composureBonus = (p.athlete.composure - 80) * 0.16;
+      const windPenalty = race.wind * (boutType === 'prone' ? 0.55 : 0.90) * windMult;
+      const hrPenalty = Math.max(0, (p.heartRate - 160) * 0.14);
+      const composureBonus = (p.athlete.composure - 78) * 0.12;
 
       let stratAcc = 0;
       let coachBonus = 0;
@@ -3565,7 +3647,7 @@
         else if (race.shootingStrategy === 'fast') stratAcc = -3.2;
         const rifleAcc = rifleId === 'anschutz' ? 0.6 : 0;
         if (rifleId === 'anschutz') p.timeSec = Math.max(0, p.timeSec - 0.5);
-        coachBonus = (state.staff.shooting - 1) * 0.30 + ((state.staff.psych || 1) - 1) * 0.30 + rifleAcc;
+        const _se = getStaffEffects(); coachBonus = _se.shootingAcc + _se.psychAcc + rifleAcc;
       } else {
         const tierStr = getNationStrength(p.nation);
         const aiLvl = tierStr >= 87 ? 5 : tierStr >= 84 ? 4 : tierStr >= 80 ? 3 : 2;
@@ -3573,7 +3655,7 @@
         coachBonus = (aiLvl - 1) * 0.30 + (aiLvl - 1) * 0.30 + aiRifle;
       }
 
-      const hitProb = Math.max(0.42, Math.min(0.985, (baseAcc - windPenalty - hrPenalty + composureBonus + stratAcc + coachBonus) / 100));
+      const hitProb = Math.max(0.55, Math.min(0.985, (baseAcc - windPenalty - hrPenalty + composureBonus + stratAcc + coachBonus) / 100));
 
       let hits = 0;
       for (let i = 0; i < 5; i++) {
@@ -4135,7 +4217,7 @@
       const results = pool.map(a => {
         ensureAthleteStats(a);
         const skiScore = a.speed * 0.72 + a.stamina * 0.14 + (a.climbing || 75) * 0.08 + (a.finishSprint || 75) * 0.06;
-        const shootProb = (a.prone * 0.48 + a.standing * 0.52) / 100;
+        const shootProb = (a.prone * 0.48 + a.standing * 0.52 + 3.6) / 100;
         const shots = bouts * 5;
         let misses = 0;
         const missPenalty = cfg.discipline === 'individual' ? 60 : 22;
@@ -4206,7 +4288,7 @@
           const pts = RELAY_NATIONS_POINTS[idx] || 150;
           state.nationsPoints[p.nation] = (state.nationsPoints[p.nation] || 0) + pts;
           if (p.nation === state.userNation) {
-            const basePrize = idx === 0 ? 150000 : idx === 1 ? 110000 : idx === 2 ? 80000 : 40000;
+            const basePrize = idx === 0 ? 40000 : idx === 1 ? 30000 : idx === 2 ? 22000 : 10000;
             earnedBudget += Math.round(basePrize * wcMult);
           }
           const seenLegs = new Set();
@@ -4323,7 +4405,7 @@
         }
       }
 
-      const physioRecovery = 10 + (state.staff.physio - 1) * 3;
+      const physioRecovery = 10 + getStaffEffects().physioRec;
       state.athletes.forEach(a => {
         if (a.transferCooldown > 0) a.transferCooldown -= 1;
         if (a.nation === state.userNation) {
@@ -4331,7 +4413,8 @@
           if (a.rested) { a.fatigue = Math.max(0, a.fatigue - physioRecovery * 2.2 - restFocusBonus); a.rested = false; }
           else a.fatigue = Math.max(0, a.fatigue - physioRecovery * 0.45 - restFocusBonus);
         } else {
-          a.fatigue = Math.max(0, a.fatigue - 10);
+          const aiRec = a.fatigue > 55 ? 24 : a.fatigue > 35 ? 18 : 14;
+          a.fatigue = Math.max(0, a.fatigue - aiRec);
         }
       });
 
@@ -4401,8 +4484,22 @@
       }
 
       simulateOppositeGenderRace(cfg);
-      earnedBudget = Math.round(earnedBudget * (1 + ((state.staff.media || 1) - 1) * 0.10));
-      state.budget += earnedBudget;
+      const leaguePrizeMult = state.careerLeague === 'ibu' ? 0.35 : 1.0;
+      const grossBudget = Math.round(earnedBudget * leaguePrizeMult * (1 + getStaffEffects().mediaBonusPct / 100));
+      // Поточні витрати на штаб та логістику за гонку
+      let staffSalary = 0;
+      if (state.staffProfiles) {
+        Object.values(state.staffProfiles).forEach(p => {
+          if (p && !p.vacant) {
+            const r = Number(p.rating) || 60;
+            staffSalary += Math.round(700 + Math.pow(Math.max(0, r - 52), 1.38) * 24);
+          }
+        });
+      }
+      const baseLogistics = state.careerLeague === 'ibu' ? 1500 : 4000;
+      const raceUpkeep = staffSalary + baseLogistics;
+      earnedBudget = grossBudget - raceUpkeep;
+      state.budget = Math.max(0, state.budget + earnedBudget);
       state.nextRaceSpeedBoost = 0;
 
       // Update Manager Career stats
@@ -4454,7 +4551,29 @@
           .slice(0, 60);
       }
       const ibuCupPts = [90, 75, 60, 50, 45, 40, 36, 34, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11];
-      if (isRelayDiscipline(cfg.discipline)) {
+      if (state.careerLeague === 'ibu') {
+        ranked.forEach((p, idx) => {
+          const pts = idx < ibuCupPts.length ? ibuCupPts[idx] : 0;
+          if (!isRelayDiscipline(cfg.discipline) && p.athlete) {
+            p.athlete.ibuRaces = (p.athlete.ibuRaces || 0) + 1;
+            p.athlete.ibuPoints = (p.athlete.ibuPoints || 0) + pts;
+            if (idx === 0) p.athlete.ibuWins = (p.athlete.ibuWins || 0) + 1;
+            if (idx < 3) p.athlete.ibuPodiums = (p.athlete.ibuPodiums || 0) + 1;
+          }
+        });
+        state.ibuCupResults[cfg.id] = ranked.map((p, idx) => ({
+          rank: idx + 1,
+          id: p.id,
+          name: p.name,
+          nation: p.nation,
+          ovr: p.ovr,
+          age: p.athlete ? p.athlete.age : 20,
+          time: p.finishTime || p.timeSec,
+          misses: isRelayDiscipline(cfg.discipline) ? `${p.misses || 0}+${p.sparesUsed || 0}` : (p.misses || 0),
+          isRelay: isRelayDiscipline(cfg.discipline),
+          isUser: p.nation === state.userNation
+        }));
+      } else if (isRelayDiscipline(cfg.discipline)) {
         const isSingleMixed = cfg.discipline === 'single_mixed';
         const isMixed = cfg.discipline === 'mixed_relay' || isSingleMixed;
         const legDistKm = isSingleMixed ? 3.75 : (cfg.discipline === 'mixed_relay' || state.gender === 'women' ? 6.0 : 7.5);
@@ -4523,7 +4642,7 @@
           let misses = 0;
           ibuBouts.forEach(bt => {
             const acc = bt === 'prone' ? a.prone : a.standing;
-            const pHit = Math.max(0.45, Math.min(0.97, (acc - race.wind * 1.3 + (a.composure - 75) * 0.15) / 100));
+            const pHit = Math.max(0.52, Math.min(0.97, (acc + 3.0 - race.wind * 0.72 + (a.composure - 75) * 0.12) / 100));
             let boutMiss = 0;
             for (let s = 0; s < 5; s++) if (Math.random() >= pHit) boutMiss++;
             misses += boutMiss;
@@ -4551,6 +4670,31 @@
           misses: row.misses,
           isUser: row.ath.nation === state.userNation
         }));
+      }
+      if (state.careerLeague === 'ibu' && Array.isArray(state.reserveAthletes) && state.reserveAthletes.length >= 2) {
+        const wcTeam = state.athletes.filter(a => a.nation === state.userNation);
+        if (wcTeam.length >= 2) {
+          const bestRes = [...state.reserveAthletes].sort((a, b) => (getOvr(b) + (b.form || 0) * 1.5 + (b.ibuPoints || 0) * 0.02) - (getOvr(a) + (a.form || 0) * 1.5 + (a.ibuPoints || 0) * 0.02))[0];
+          const worstWc = [...wcTeam].sort((a, b) => (getOvr(a) + (a.form || 0) * 1.5 - (a.fatigue || 0) * 0.08) - (getOvr(b) + (b.form || 0) * 1.5 - (b.fatigue || 0) * 0.08))[0];
+          const outranks = bestRes && worstWc && getOvr(bestRes) >= getOvr(worstWc);
+          const swapChance = outranks ? 0.42 : 0.18;
+          if (bestRes && worstWc && Math.random() < swapChance && state.currentRaceIdx >= 1) {
+            const rIdx = state.reserveAthletes.findIndex(x => String(x.id) === String(bestRes.id));
+            const wIdx = state.athletes.findIndex(x => String(x.id) === String(worstWc.id));
+            if (rIdx >= 0 && wIdx >= 0) {
+              bestRes.nation = state.userNation;
+              bestRes.fatigue = Math.max(0, Math.round((bestRes.fatigue || 0) * 0.6));
+              worstWc.fatigue = Math.max(0, Math.round((worstWc.fatigue || 0) * 0.7));
+              state.athletes[wIdx] = bestRes;
+              state.reserveAthletes[rIdx] = worstWc;
+              if (state.gender === 'women') { state.womenAthletes = state.athletes; state.reserveWomen = state.reserveAthletes; }
+              else { state.menAthletes = state.athletes; state.reserveMen = state.reserveAthletes; }
+              const msg = `Головний тренер КС забрав ${bestRes.name} (OVR ${getOvr(bestRes)}) у головну команду, а вам віддав ${worstWc.name} (OVR ${getOvr(worstWc)}).`;
+              addNews('transfer', '👑 Рокіровка від тренера Кубка світу', msg, true);
+              showToast(`👑 Тренер КС забрав ${bestRes.name.split(' ')[1] || bestRes.name} ↑`, 'warn');
+            }
+          }
+        }
       }
       if (state.sponsor && !state.sponsor.bonusPaid) {
         const userTeamNow = state.athletes.filter(a => a.nation === state.userNation);
@@ -4591,13 +4735,21 @@
             addNews('injury', 'Травма та заміна у збірній', eventMsg, victim.nation === state.userNation);
           }
         } else if (roll < 0.62) {
-          const userList = state.athletes.filter(a => a.nation === state.userNation);
+          const userList = state.careerLeague === 'ibu' && (state.reserveAthletes || []).length
+            ? state.reserveAthletes
+            : state.athletes.filter(a => a.nation === state.userNation);
           const lucky = userList[Math.floor(Math.random() * userList.length)];
           lucky.form = Math.min(4, lucky.form + 2);
           eventMsg = `🔥 ${lucky.name} набрав пікову форму (+2 до форми)!`;
           addNews('event', 'Пік форми атлета', `${NATIONS[state.userNation].flag} ${eventMsg}`, true);
         } else {
-          const pool = Math.random() < 0.5 ? state.athletes.filter(a => a.nation === state.userNation) : state.athletes;
+          const uPool = state.careerLeague === 'ibu' && (state.reserveAthletes || []).length
+            ? state.reserveAthletes
+            : state.athletes.filter(a => a.nation === state.userNation);
+          const allPool = state.careerLeague === 'ibu' && (state.ibuCupAthletes || []).length
+            ? [...uPool, ...state.ibuCupAthletes]
+            : state.athletes;
+          const pool = Math.random() < 0.5 ? uPool : allPool;
           const unlucky = pool[Math.floor(Math.random() * pool.length)];
           unlucky.fatigue = Math.min(90, unlucky.fatigue + 20);
           eventMsg = `🤒 ${NATIONS[unlucky.nation].flag} ${unlucky.name} підхопив застуду після гонки (+20% втоми).`;
@@ -4648,7 +4800,7 @@
       // Chance for another nation to poach one of user's main athletes or reserve juniors
       const userMembers = state.athletes.filter(a => a.nation === state.userNation);
       const poachPool = [];
-      if (userMembers.length > 4) {
+      if (state.careerLeague !== 'ibu' && userMembers.length > 4) {
         userMembers.forEach(a => poachPool.push({ ath: a, isReserve: false }));
       }
       resPool.forEach(r => poachPool.push({ ath: r, isReserve: true }));
@@ -4886,7 +5038,7 @@
           isRegen: Boolean(a.isRegen)
         })),
         nations: Object.values(NATIONS).map(n => {
-          const members = activeWcPool.filter(a => a.nation === n.code);
+          const members = state.athletes.filter(a => a.nation === n.code);
           return {
             code: n.code,
             points: state.nationsPoints[n.code] || 0,
@@ -4920,6 +5072,16 @@
       });
       state.selectedSeason = 'current';
 
+      if (state.careerLeague === 'ibu') {
+        const allIbuNow = [...(state.reserveAthletes || []), ...(state.ibuCupAthletes || [])]
+          .sort((a, b) => (b.ibuPoints || 0) - (a.ibuPoints || 0));
+        const userInTop5 = allIbuNow.slice(0, 5).some(a => a.nation === state.userNation);
+        const userIbuPodiums = (state.reserveAthletes || []).reduce((s, a) => s + (a.ibuPodiums || 0), 0);
+        if (userInTop5 || userIbuPodiums >= 2) {
+          state.pendingCoachOffer = { nation: state.userNation, bonus: 65000, isPromotion: true };
+          addNews('career', '👑 Підвищення до Кубка світу!', `Федерація ${NATIONS[state.userNation].flag} ${NATIONS[state.userNation].name} високо оцінила ваші результати в Кубку IBU та пропонує очолити основну збірну на Кубку світу (+€65 000)!`, true);
+        }
+      }
       const retiredLog = [];
       const regensLog = [];
       const progressedLog = [];
@@ -5035,6 +5197,20 @@
 
       state.seasonStartYear += 1;
       state.currentRaceIdx = 0;
+      if (state.staffProfiles) {
+        Object.keys(state.staffProfiles).forEach(k => {
+          const p = state.staffProfiles[k];
+          if (p && !p.vacant) {
+            p.age = (p.age || 40) + 1;
+            p.contract = Math.max(0, (p.contract || 1) - 1);
+            if (p.contract === 0) {
+              p.vacant = true;
+              state.staff[k] = 1;
+              addNews('career', 'Завершення контракту в штабі', `${p.name} залишив посаду після завершення контракту.`, true);
+            }
+          }
+        });
+      }
       state.nationsPoints = {};
       state.oppNationsPoints = {};
       state.stage6Medals = {};
@@ -5049,6 +5225,18 @@
       state.relayLineups = {};
       state.mixedRelayLineups = {};
       state.singleMixedLineups = {};
+      if (Array.isArray(state.partners) && state.partners.length) {
+        let spBonus = 0;
+        state.partners.forEach(p => {
+          spBonus += Math.round((p.annual || 0) * 0.5);
+          p.yearsLeft = (p.yearsLeft || 1) - 1;
+          p.seasonsTogether = (p.seasonsTogether || 1) + 1;
+        });
+        if (spBonus > 0) state.budget += spBonus;
+        state.partners = state.partners.filter(p => p.yearsLeft > 0);
+      }
+      state.sponsorRequestsLeft = 6;
+      state.partnerDeclined = [];
       state.sponsor = null;
       state.equipment = { ski: 'base_ski', rifle: 'base_rifle' };
       state.pendingDilemma = null;
@@ -5871,7 +6059,7 @@
       const bonusStr = `+€${formatMoney(state.pendingCoachOffer.bonus)}`;
       const titleEl = document.getElementById('coachOfferTitle');
       const bonusBadge = document.getElementById('coachOfferBonusBadge');
-      if (titleEl) titleEl.textContent = `${n.flag} Збірна ${n.name}`;
+      if (titleEl) titleEl.textContent = state.pendingCoachOffer.isPromotion ? `👑 Підвищення: ${n.flag} ${n.name} (КС)` : `${n.flag} Збірна ${n.name}`;
       if (bonusBadge) bonusBadge.textContent = bonusStr;
       document.getElementById('coachOfferText').textContent =
         `Федерація високо оцінила вашу роботу і пропонує очолити національну команду з підписним бонусом до бюджету.`;
@@ -5972,7 +6160,9 @@
 
       const select = document.getElementById('focusAthleteSelect');
       const relayBox = document.getElementById('relayLineupBox');
-      const teamAthletes = state.athletes.filter(a => a.nation === state.userNation);
+      const teamAthletes = state.careerLeague === 'ibu'
+        ? [...(state.reserveAthletes || [])]
+        : state.athletes.filter(a => a.nation === state.userNation);
 
       if (isRelayDiscipline(cfg.discipline)) {
         const isMixed = cfg.discipline === 'mixed_relay';
@@ -6003,8 +6193,8 @@
         };
 
         if (isSingleMixed) {
-          const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
-          const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
+          const wAths = state.careerLeague === 'ibu' && (state.reserveWomen || []).length ? [...state.reserveWomen] : state.womenAthletes.filter(a => a.nation === state.userNation);
+          const mAths = state.careerLeague === 'ibu' && (state.reserveMen || []).length ? [...state.reserveMen] : state.menAthletes.filter(a => a.nation === state.userNation);
           const lineup = state.singleMixedLineups[state.userNation] || [wAths[0]?.id, mAths[0]?.id];
           document.querySelectorAll('.relay-leg-select').forEach((sel, idx) => {
             const card = document.querySelector(`[data-leg-card="${idx}"]`);
@@ -6019,8 +6209,8 @@
           });
           document.getElementById('focusAthleteStats').textContent = '1 жінка + 1 чоловік по черзі (Ж→Ч→Ж→Ч) • 3 дод. патрони';
         } else if (isMixed) {
-          const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
-          const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
+          const wAths = state.careerLeague === 'ibu' && (state.reserveWomen || []).length ? [...state.reserveWomen] : state.womenAthletes.filter(a => a.nation === state.userNation);
+          const mAths = state.careerLeague === 'ibu' && (state.reserveMen || []).length ? [...state.reserveMen] : state.menAthletes.filter(a => a.nation === state.userNation);
           const rawLineup = state.mixedRelayLineups[state.userNation] || [wAths[0]?.id, wAths[1]?.id, mAths[0]?.id, mAths[1]?.id];
           const usedIds = new Set();
           const lineup = rawLineup.map((id, i) => {
@@ -6076,7 +6266,7 @@
           const formTag = a.form > 0 ? ' 🔥' : a.form < 0 ? ' 🥶' : '';
           return `<option value="${a.id}" ${a.id === state.focusAthleteId ? 'selected' : ''}>${NATIONS[a.nation].flag} ${a.name}${formTag} (${getOvr(a)}, ${a.age} р.)</option>`;
         }).join('');
-        const focusAth = state.athletes.find(a => a.id === state.focusAthleteId);
+        const focusAth = list.find(a => String(a.id) === String(state.focusAthleteId)) || list[0];
         document.getElementById('focusAthleteStats').textContent = `Рейтинг: ${getOvr(focusAth)} (Пот. ${focusAth.pot}) • Вік: ${focusAth.age} • Хід: ${focusAth.speed} • Стрільба: ${focusAth.prone}/${focusAth.standing}`;
       }
       lucide.createIcons();
@@ -6425,7 +6615,7 @@
       if (top3Box) top3Box.classList.add('hidden');
 
       const ibuBar = document.getElementById('ibuControlsBar');
-      if (ibuBar) ibuBar.classList.toggle('hidden', view !== 'ibucup');
+      if (ibuBar) ibuBar.classList.add('hidden');
 
       if (view === 'analytics') {
         tableWrap.classList.add('hidden');
@@ -6951,67 +7141,677 @@
       `;
     }
 
+    const STAFF_NAMES_BY_NATION = {
+      UKR: { first: ['Олексій', 'Андрій', 'Ігор', 'Сергій', 'Микола', 'Віктор', 'Ярослав', 'Дмитро', 'Тарас', 'Роман', 'Олена', 'Ірина', 'Юлія', 'Тетяна'], last: ['Коваленко', 'Мельник', 'Бойко', 'Савченко', 'Ткаченко', 'Петренко', 'Бондар', 'Лисенко', 'Кравченко', 'Гнатюк', 'Шевчук'] },
+      NOR: { first: ['Генрік', 'Йонас', 'Ерік', 'Оле', 'Сіндре', 'Андерс', 'Ларс', 'Тор', 'Крістіан', 'Інгрід', 'Маріт'], last: ['Ларсен', 'Солберг', 'Берг', 'Гансен', 'Йохансен', 'Ольсен', 'Нільсен', 'Баккен', 'Свердруп', 'Холм'] },
+      GER: { first: ['Лукас', 'Томас', 'Штефан', 'Маттіас', 'Флоріан', 'Тобіас', 'Даніель', 'Андреас', 'Міхаель', 'Катаріна', 'Анна'], last: ['Мюллер', 'Шмідт', 'Фолькер', 'Вебер', 'Вагнер', 'Беккер', 'Фішер', 'Гоффман', 'Келлер', 'Ріхтер'] },
+      AUT: { first: ['Маркус', 'Штефан', 'Крістоф', 'Домінік', 'Юліан', 'Сімон', 'Александр', 'Давід', 'Сандра', 'Ліза'], last: ['Грубер', 'Губер', 'Бауер', 'Вагнер', 'Штайнер', 'Мозер', 'Пайхер', 'Майр', 'Бергер', 'Ляйтнер'] },
+      FRA: { first: ['Максим', 'Антуан', 'Жюльєн', 'Ніколя', 'Флоран', 'Венсан', 'Лоран', 'П’єр', 'Клеман', 'Софі', 'Марі'], last: ['Моро', 'Лоран', 'Сімон', 'Дюбуа', 'Бернар', 'Мартен', 'Рішар', 'Лефевр', 'Руссо', 'Жіро'] },
+      SWE: { first: ['Ерік', 'Фредрік', 'Йохан', 'Нільс', 'Віктор', 'Аксель', 'Хенрік', 'Петер', 'Юлія', 'Фріда'], last: ['Лінд', 'Юханссон', 'Ларссон', 'Андерссон', 'Нільссон', 'Свенссон', 'Бергстрем', 'Нюстрем', 'Хольм', 'Сандберг'] },
+      ITA: { first: ['Марко', 'Лоренцо', 'Маттео', 'Лука', 'Андреа', 'Давіде', 'Фабіо', 'Альберто', 'К’яра', 'Елена'], last: ['Россі', 'Феррарі', 'Б’янкі', 'Конті', 'Де Лука', 'Моретті', 'Обенхофер', 'Тагліаті', 'Річчі', 'Марконі'] },
+      SUI: { first: ['Марко', 'Фабіан', 'Сімон', 'Ретo', 'Юрг', 'Філіпп', 'Штефан', 'Ніколас', 'Аліна', 'Сара'], last: ['Маєр', 'Шмід', 'Келлер', 'Фрай', 'Брюннер', 'Ціммерман', 'Бауман', 'Гербер', 'Рос', 'Гут'] },
+      CZE: { first: ['Марек', 'Петр', 'Томаш', 'Ян', 'Ондржей', 'Міхал', 'Якуб', 'Давід', 'Луціє', 'Тереза'], last: ['Новак', 'Свобода', 'Дворжак', 'Черний', 'Прохазка', 'Кучера', 'Веселий', 'Горак', 'Краль', 'Моравець'] }
+    };
+    const STAFF_NATIONS = Object.keys(STAFF_NAMES_BY_NATION);
+    const STAFF_MARKET_VERSION = 2;
+
+    function createStaffProfile(key, lvl = 1, forcedNation = null) {
+      const nat = forcedNation || (Math.random() < 0.22 ? (state.userNation || 'UKR') : STAFF_NATIONS[Math.floor(Math.random() * STAFF_NATIONS.length)]);
+      const pool = STAFF_NAMES_BY_NATION[nat] || STAFF_NAMES_BY_NATION.UKR;
+      const fn = pool.first[Math.floor(Math.random() * pool.first.length)];
+      const ln = pool.last[Math.floor(Math.random() * pool.last.length)];
+      const age = 34 + Math.floor(Math.random() * 26);
+      const baseRating = Math.min(96, Math.max(58, 54 + lvl * 8 + Math.floor(Math.random() * 5)));
+      const seed = Math.floor(Math.random() * 10000);
+      return {
+        key, name: `${fn} ${ln}`, nation: nat, age,
+        rating: baseRating, contract: 1 + Math.floor(Math.random() * 3),
+        vacant: false, seed
+      };
+    }
+
+    function ensureStaffProfiles() {
+      if (!state.staffProfiles) state.staffProfiles = {};
+      ['wax', 'shooting', 'physio', 'psych', 'scout', 'media'].forEach(k => {
+        const lvl = state.staff[k] || 1;
+        if (!state.staffProfiles[k]) state.staffProfiles[k] = createStaffProfile(k, lvl);
+        else if (!state.staffProfiles[k].vacant) {
+          const minR = 52 + lvl * 8;
+          if (state.staffProfiles[k].rating < minR) state.staffProfiles[k].rating = minR + (state.staffProfiles[k].seed % 4);
+        }
+      });
+    }
+
+    function getStaffAvatarSvg(seed, accent = '#38bdf8') {
+      const skins = ['#f1c27d', '#e0ac69', '#ffdbac', '#c68642'];
+      const hairs = ['#1e293b', '#451a03', '#78350f', '#475569', '#92400e'];
+      const jackets = ['#0f172a', '#1e293b', '#172554', '#064e3b', '#312e81'];
+      const skin = skins[seed % skins.length];
+      const hair = hairs[(seed >> 2) % hairs.length];
+      const jacket = jackets[(seed >> 4) % jackets.length];
+      return `<svg viewBox="0 0 64 64" class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700/80 shrink-0">
+        <rect width="64" height="64" fill="#0f172a"/>
+        <circle cx="32" cy="56" r="22" fill="${jacket}"/>
+        <path d="M22 44 L32 54 L42 44" stroke="${accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="32" cy="26" r="12" fill="${skin}"/>
+        <path d="M20 25 C20 14, 44 14, 44 25 C41 19, 23 19, 20 25 Z" fill="${hair}"/>
+        <circle cx="28" cy="26" r="1.4" fill="#0f172a"/>
+        <circle cx="36" cy="26" r="1.4" fill="#0f172a"/>
+        <path d="M28.5 31.5 Q32 34 35.5 31.5" stroke="#7c2d12" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    const STAFF_TRAITS = ['Наставник', 'Спокійний', 'Вимогливий', 'Гнучкий', 'Амбітний', 'Старої школи'];
+    const STAFF_ROLE_LABELS = {
+      wax: 'Сервіс-група', shooting: 'Тренер стрільби', physio: 'Фізіотерапевт',
+      psych: 'Психолог', scout: 'Скаут і академія', media: 'Медіа-директор'
+    };
+
+    const STAFF_FREE_BASE_FEES = { 1: 18000, 2: 32000, 3: 58000, 4: 105000, 5: 175000 };
+    const STAFF_BUYOUT_MULT = { 1: 1.45, 2: 1.55, 3: 1.65, 4: 1.75, 5: 1.9 };
+    const STAFF_REFRESH_COST = 5000;
+
+    function pickCandidateStaffLevel(isIbu, i) {
+      const r = Math.random();
+      if (isIbu) {
+        // Резервний тур: переважно 1–3 рівні, 4-й рідко, 5-й топ майже недоступний
+        if (i === 0 && r < 0.22) return 4;
+        if (r < 0.42) return 1;
+        if (r < 0.78) return 2;
+        if (r < 0.96) return 3;
+        return 4;
+      }
+      // Кубок світу: 5-й рівень рідкісний, потрібно полювати й накопичувати бюджет
+      if (r < 0.22) return 1;
+      if (r < 0.50) return 2;
+      if (r < 0.76) return 3;
+      if (r < 0.93) return 4;
+      return 5;
+    }
+
+    function generateStaffCandidates(roleKey, count = 10) {
+      const isIbu = state.careerLeague === 'ibu';
+      const curLvl = state.staff[roleKey] || 1;
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const lvl = pickCandidateStaffLevel(isIbu, i);
+        // Більшість спеціалістів мають чинні контракти; вільних агентів ~1–2 на список
+        const freeChance = lvl >= 4 ? 0.06 : lvl === 3 ? 0.10 : 0.22;
+        const isFree = (i === count - 1 && lvl <= 2 && Math.random() < 0.75) || Math.random() < freeChance;
+        const prof = createStaffProfile(roleKey, lvl);
+        prof.trait = STAFF_TRAITS[Math.floor(Math.random() * STAFF_TRAITS.length)];
+        prof.isFree = isFree;
+        const isYouth = !isFree && (lvl <= 2 || Math.random() < 0.45);
+        prof.employer = isFree
+          ? 'Вільний агент'
+          : (isYouth ? `Молодіжна збірна (${NATIONS[prof.nation]?.name || prof.nation})` : `Збірна ${NATIONS[prof.nation]?.name || prof.nation}`);
+        // Готовність до переходу залежить від ліги, контракту та різниці рівнів
+        let will = isFree ? (68 + Math.floor(Math.random() * 28)) : (30 + Math.floor(Math.random() * 44));
+        if (isIbu) will -= (lvl >= 4 ? 32 : lvl === 3 ? 14 : 0);
+        if (lvl - curLvl >= 2) will -= 14;
+        else if (lvl >= 5) will -= 16;
+        prof.willingness = Math.max(8, Math.min(96, will));
+        const baseFree = STAFF_FREE_BASE_FEES[lvl] || 20000;
+        const jitter = Math.floor((Math.random() - 0.3) * baseFree * 0.22);
+        prof.fee = Math.round(((isFree ? baseFree : baseFree * (STAFF_BUYOUT_MULT[lvl] || 1.6)) + jitter) / 1000) * 1000;
+        prof.targetLvl = lvl;
+        prof.declined = false;
+        list.push(prof);
+      }
+      return list.sort((a, b) => b.rating - a.rating);
+    }
+
+    function openStaffMarketModal(roleKey, filterMode = 'all', searchQ = '') {
+      if (!state.staffMarket || state.staffMarketVersion !== STAFF_MARKET_VERSION) {
+        state.staffMarket = {};
+        state.staffMarketVersion = STAFF_MARKET_VERSION;
+      }
+      if (!Array.isArray(state.staffMarket[roleKey]) || !state.staffMarket[roleKey].length) {
+        state.staffMarket[roleKey] = generateStaffCandidates(roleKey, 10);
+      }
+      const roleTitle = STAFF_ROLE_LABELS[roleKey] || roleKey;
+      const raw = state.staffMarket[roleKey];
+      const q = (searchQ || '').trim().toLowerCase();
+      const filtered = raw.filter(c => {
+        if (filterMode === 'free' && !c.isFree) return false;
+        if (filterMode === 'afford' && state.budget < c.fee) return false;
+        if (q && !c.name.toLowerCase().includes(q) && !(NATIONS[c.nation]?.name || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const chipCls = (active) => `px-2.5 py-1 rounded-lg text-[10px] font-extrabold border transition whitespace-nowrap ${
+        active ? 'bg-sky-600 border-sky-500 text-white' : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
+      }`;
+      const rowsHtml = filtered.length ? filtered.map(c => {
+        const nat = NATIONS[c.nation] || { flag: '', name: c.nation };
+        const canAfford = state.budget >= c.fee;
+        const isLocked = c.declined || c.willingness < 30;
+        const canClick = canAfford && !isLocked;
+        const willLabel = c.declined ? 'Відмовив' : c.willingness < 30 ? 'Не зацікав.' : c.willingness >= 70 ? 'Готовий' : 'Переговори';
+        const btnLabel = c.declined ? 'Відмовив' : c.willingness < 30 ? 'Не піде' : `Найняти (€${Math.round(c.fee / 1000)}к)`;
+        const willCls = c.declined || c.willingness < 30 ? 'bg-rose-500' : c.willingness >= 70 ? 'bg-emerald-400' : 'bg-amber-400';
+        const rCls = c.rating >= 88 ? 'text-emerald-300' : c.rating >= 76 ? 'text-sky-300' : 'text-slate-200';
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-950/95 border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2.5">
+              ${getStaffAvatarSvg(c.seed, c.rating >= 84 ? '#34d399' : '#38bdf8')}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-black text-white truncate">${nat.flag} ${c.name}</div>
+                  <span class="text-sm font-black ${rCls} tabular-nums shrink-0">${c.rating}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${c.age} р. • ${c.trait} • Рів. ${c.targetLvl}/5</div>
+                <div class="text-[10px] ${c.isFree ? 'text-emerald-300 font-bold' : 'text-slate-400'} truncate">${c.employer}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 min-w-0 space-y-0.5">
+                <div class="flex items-center justify-between text-[9px] text-slate-400">
+                  <span>${willLabel}</span>
+                  <span class="font-bold text-slate-200">${c.willingness}%</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full ${willCls} rounded-full" style="width:${c.willingness}%"></div>
+                </div>
+              </div>
+              <button type="button" data-sign-staff-seed="${c.seed}" ${canClick ? '' : 'disabled'}
+                class="sign-staff-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap transition ${
+                  canClick ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                }">
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="py-6 text-center text-xs text-slate-400">За цим фільтром кандидатів не знайдено.</div>';
+
+      const bodyHtml = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-slate-300">Посада: <strong class="text-white">${roleTitle}</strong></span>
+            <span class="font-extrabold text-emerald-300 tabular-nums">€${formatMoney(state.budget)}</span>
+          </div>
+          <input id="staffMarketSearch" type="text" value="${(searchQ || '').replace(/"/g, '&quot;')}" placeholder="Пошук за ім’ям або країною..."
+            class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-sky-500" />
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <button type="button" data-sm-filter="all" class="sm-filter-btn ${chipCls(filterMode === 'all')}">Усі (${raw.length})</button>
+            <button type="button" data-sm-filter="free" class="sm-filter-btn ${chipCls(filterMode === 'free')}">Вільні</button>
+            <button type="button" data-sm-filter="afford" class="sm-filter-btn ${chipCls(filterMode === 'afford')}">По кишені</button>
+            <button type="button" id="smRefreshBtn" class="ml-auto shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 ${state.budget < STAFF_REFRESH_COST ? 'opacity-50 cursor-not-allowed' : ''}" ${state.budget < STAFF_REFRESH_COST ? 'disabled' : ''}>↻ Пошук (€5к)</button>
+          </div>
+          <div id="staffMarketList" class="space-y-2 max-h-[55vh] overflow-y-auto scrollbar-thin pr-0.5">${rowsHtml}</div>
+        </div>
+      `;
+      openModal(`Ринок спеціалістів: ${roleTitle}`, bodyHtml);
+      const modalBody = document.getElementById('modalBody');
+      if (!modalBody) return;
+      modalBody.querySelector('#staffMarketSearch')?.addEventListener('input', (ev) => {
+        openStaffMarketModal(roleKey, filterMode, ev.target.value);
+        const inp = document.getElementById('staffMarketSearch');
+        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      });
+      modalBody.querySelectorAll('.sm-filter-btn').forEach(b => {
+        b.addEventListener('click', () => openStaffMarketModal(roleKey, b.dataset.smFilter, searchQ));
+      });
+      modalBody.querySelector('#smRefreshBtn')?.addEventListener('click', () => {
+        if (state.budget < STAFF_REFRESH_COST) return;
+        state.budget -= STAFF_REFRESH_COST;
+        state.staffMarket[roleKey] = generateStaffCandidates(roleKey, 10);
+        saveState();
+        renderHeaderBudget();
+        openStaffMarketModal(roleKey, filterMode, searchQ);
+      });
+      modalBody.querySelectorAll('.sign-staff-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const seed = Number(b.dataset.signStaffSeed);
+          const cand = (state.staffMarket[roleKey] || []).find(x => x.seed === seed);
+          if (!cand || state.budget < cand.fee || cand.declined || cand.willingness < 30) return;
+          // Перевірка готовності: якщо < 70%, спеціаліст може відмовитися
+          if (cand.willingness < 70 && Math.random() * 100 > cand.willingness) {
+            cand.declined = true;
+            saveState();
+            openStaffMarketModal(roleKey, filterMode, searchQ);
+            showToast(`${cand.name} відхилив пропозицію — спробуйте іншого кандидата.`, 'warn');
+            return;
+          }
+          state.budget -= cand.fee;
+          state.staff[roleKey] = cand.targetLvl;
+          state.staffProfiles[roleKey] = {
+            key: roleKey, name: cand.name, nation: cand.nation, age: cand.age,
+            rating: cand.rating, contract: 2 + Math.floor(Math.random() * 2),
+            vacant: false, seed: cand.seed, trait: cand.trait
+          };
+          state.staffMarket[roleKey] = state.staffMarket[roleKey].filter(x => x.seed !== seed);
+          saveState();
+          closeModal();
+          renderTeamRoster();
+          renderStageHeader();
+          showToast(`Підписано: ${cand.name} (${cand.rating}, Рів. ${cand.targetLvl}/5)!`, 'success');
+        });
+      });
+    }
+
+    const PARTNER_SLOTS = { title: 1, main: 2, support: 3 };
+    const PARTNER_CATALOG = [
+      { id: 'nordbank', name: 'Nordic Bank', mono: 'NB', bg: 'from-sky-500 to-blue-700', tier: 'title', scope: 'intl', industry: 'фінанси', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 56000, maxFee: 68000, reqRep: 72, goal: 'Топ-5 у Кубку націй' },
+      { id: 'alpine_energy', name: 'Alpen Energie', mono: 'AE', bg: 'from-amber-500 to-orange-700', tier: 'title', scope: 'intl', industry: 'енергетика', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 46000, maxFee: 58000, reqRep: 66, goal: 'Мінімум 3 подіуми за сезон' },
+      { id: 'carpathia', name: 'Карпатія Банк', mono: 'КБ', bg: 'from-emerald-500 to-teal-700', tier: 'title', scope: 'local', industry: 'фінанси', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 32000, maxFee: 42000, reqRep: 48, goal: 'Топ-10 у загальному заліку' },
+      { id: 'velox_sport', name: 'Velox Sport', mono: 'VS', bg: 'from-rose-500 to-red-700', tier: 'main', scope: 'intl', industry: 'екіпірування', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 30000, maxFee: 38000, reqRep: 62, goal: 'Мінімум 2 перемоги за сезон' },
+      { id: 'snowline_log', name: 'SnowLine Transit', mono: 'SL', bg: 'from-indigo-500 to-slate-700', tier: 'main', scope: 'intl', industry: 'логістика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 24000, maxFee: 32000, reqRep: 50, goal: 'Топ-8 у Кубку націй' },
+      { id: 'clearview_opt', name: 'ClearView Optik', mono: 'CV', bg: 'from-violet-500 to-purple-700', tier: 'main', scope: 'intl', industry: 'оптика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 22000, maxFee: 29000, reqRep: 46, goal: 'Влучність команди > 78%' },
+      { id: 'aqua_peak', name: 'Aqua Peak', mono: 'AP', bg: 'from-cyan-500 to-sky-700', tier: 'main', scope: 'local', industry: 'мінеральна вода', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 16000, maxFee: 22000, reqRep: 32, goal: '20+ стартів у гонках сезону' },
+      { id: 'shield_ins', name: 'Гарт Страхування', mono: 'ГС', bg: 'from-blue-500 to-indigo-700', tier: 'support', scope: 'local', industry: 'страхування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 11000, maxFee: 15000, reqRep: 24, goal: 'Не більше 3 травм у складі' },
+      { id: 'polar_tel', name: 'Polar Telecom', mono: 'PT', bg: 'from-fuchsia-500 to-pink-700', tier: 'support', scope: 'intl', industry: 'зв’язок', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 12000, maxFee: 16000, reqRep: 34, goal: '4+ фініші в очковій зоні' },
+      { id: 'timber_pro', name: 'Смерека Груп', mono: 'СГ', bg: 'from-lime-600 to-green-800', tier: 'support', scope: 'local', industry: 'деревообробка', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 8000, maxFee: 12000, reqRep: 18, goal: '10+ фінішів у топ-25' },
+      { id: 'auto_nord', name: 'Nordic Motors', mono: 'NM', bg: 'from-slate-500 to-zinc-700', tier: 'support', scope: 'intl', industry: 'авто', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 14000, maxFee: 19000, reqRep: 44, goal: '5+ фінішів у топ-15' },
+      { id: 'thermo_wear', name: 'FrostTex Wear', mono: 'FT', bg: 'from-teal-500 to-emerald-700', tier: 'support', scope: 'local', industry: 'термобілизна', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 9000, maxFee: 13000, reqRep: 20, goal: '8+ фінішів у топ-20' }
+    ];
+
+    let _partnerScopeFilter = 'all';
+    let _partnerTierFilter = 'all';
+
+    function getTeamReputation() {
+      const team = state.careerLeague === 'ibu'
+        ? (state.reserveAthletes || [])
+        : getActiveAthletes().filter(a => a.nation === state.userNation);
+      const avgOvr = team.length ? team.reduce((s, a) => s + getOvr(a), 0) / team.length : 68;
+      const base = state.careerLeague === 'ibu' ? 28 : 48;
+      const winBonus = Math.min(20, (state.managerCareer?.wins || 0) * 1.5 + (state.managerCareer?.podiums || 0) * 0.6);
+      return Math.max(15, Math.min(99, Math.round(base + (avgOvr - 68) * 1.3 + winBonus)));
+    }
+
+    function getPartnerInterestDots(p, rep) {
+      const diff = rep - p.reqRep;
+      if (diff >= 18) return 5;
+      if (diff >= 6) return 4;
+      if (diff >= -6) return 3;
+      if (diff >= -18) return 2;
+      return 1;
+    }
+
+    function renderPartnersBoard() {
+      const box = document.getElementById('partnersBoard');
+      if (!box) return;
+      if (!Array.isArray(state.partners)) state.partners = [];
+      if (typeof state.sponsorRequestsLeft !== 'number') state.sponsorRequestsLeft = 6;
+      if (!Array.isArray(state.partnerDeclined)) state.partnerDeclined = [];
+
+      const rep = getTeamReputation();
+      const totalAnnual = state.partners.reduce((s, p) => s + (p.annual || 0), 0);
+      const usedIndustries = new Set(state.partners.map(p => p.industry));
+      const counts = {
+        title: state.partners.filter(p => p.tier === 'title').length,
+        main: state.partners.filter(p => p.tier === 'main').length,
+        support: state.partners.filter(p => p.tier === 'support').length
+      };
+      const tierNames = { title: 'ТИТУЛЬНИЙ', main: 'ОСНОВНІ', support: 'ПІДТРИМКА' };
+      const tierColor = { title: 'text-amber-300', main: 'text-sky-300', support: 'text-emerald-300' };
+
+      const renderActiveCard = (p, isTitle = false) => {
+        const rel = p.relation || 70;
+        const relCls = rel >= 70 ? 'bg-emerald-400' : rel >= 45 ? 'bg-amber-400' : 'bg-rose-400';
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/95 border border-slate-800 space-y-2">
+            <div class="flex items-start gap-2.5">
+              <div class="${isTitle ? 'w-14 h-11 text-sm' : 'w-10 h-9 text-xs'} shrink-0 rounded-xl bg-gradient-to-br ${p.bg} flex items-center justify-center font-black text-white shadow-inner tracking-wide">${p.mono}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-black text-white truncate">${p.name}</div>
+                  <div class="text-xs font-black text-emerald-300 tabular-nums whitespace-nowrap">€${Math.round(p.annual / 1000)}к/рік</div>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate">${p.industry} • до ${state.seasonStartYear + (p.yearsLeft || 1)} • разом ${p.seasonsTogether || 1}-й сез.</div>
+                <div class="text-[10px] text-slate-200 mt-0.5 leading-snug">${p.goal}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div class="flex-1 flex items-center gap-2 min-w-0">
+                <span class="text-[9px] text-slate-400 shrink-0">Відносини</span>
+                <div class="h-1.5 flex-1 rounded-full bg-slate-800 overflow-hidden"><div class="h-full ${relCls} rounded-full" style="width:${rel}%"></div></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-partner-renew="${p.id}" class="partner-renew-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200">Продовжити</button>
+                <button type="button" data-partner-drop="${p.id}" title="Розірвати" class="partner-drop-btn px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[10px] font-black text-rose-300">×</button>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderTierGroup = (tier) => {
+        const items = state.partners.filter(p => p.tier === tier);
+        const max = PARTNER_SLOTS[tier];
+        const sum = items.reduce((s, p) => s + (p.annual || 0), 0);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[10px] font-black uppercase tracking-wider ${tierColor[tier]}">${tierNames[tier]}</span>
+              <span class="text-[10px] text-slate-400 font-bold">${items.length} із ${max}${sum ? ` • €${Math.round(sum / 1000)}к/рік` : ''}</span>
+            </div>
+            ${items.length
+              ? `<div class="grid grid-cols-1 ${tier === 'main' ? 'sm:grid-cols-2' : tier === 'support' ? 'sm:grid-cols-2' : ''} gap-2">${items.map(p => renderActiveCard(p, tier === 'title')).join('')}</div>`
+              : `<div class="px-3 py-2.5 rounded-xl border border-dashed border-slate-800 text-[11px] text-slate-500 text-center">Немає контракту — оберіть партнера на ринку нижче</div>`
+            }
+          </div>
+        `;
+      };
+
+      const filtered = PARTNER_CATALOG.filter(p => {
+        if (_partnerScopeFilter !== 'all' && p.scope !== _partnerScopeFilter) return false;
+        if (_partnerTierFilter !== 'all' && p.tier !== _partnerTierFilter) return false;
+        return true;
+      });
+
+      const chipCls = (act) => `px-2 py-1 rounded-lg text-[10px] font-extrabold border whitespace-nowrap transition ${act ? 'bg-sky-600 border-sky-500 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'}`;
+
+      const marketRows = filtered.map(p => {
+        const signed = state.partners.some(a => a.id === p.id);
+        const declined = state.partnerDeclined.includes(p.id);
+        const noSlots = counts[p.tier] >= PARTNER_SLOTS[p.tier];
+        const indTaken = !signed && usedIndustries.has(p.industry);
+        const dots = getPartnerInterestDots(p, rep);
+        const dotsHtml = [1, 2, 3, 4, 5].map(i => `<span class="w-1.5 h-1.5 rounded-full ${i <= dots ? 'bg-emerald-400' : 'bg-slate-700'}"></span>`).join('');
+        const diffCls = p.diff === 'hard' ? 'bg-rose-500/20 text-rose-300 border-rose-500/35' : p.diff === 'mid' ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-sky-500/20 text-sky-300 border-sky-500/35';
+
+        let actionHtml = '';
+        if (signed) actionHtml = `<span class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[9px] font-black text-emerald-300 whitespace-nowrap">ПІДПИСАНО</span>`;
+        else if (declined) actionHtml = `<span class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-[9px] font-black text-rose-300 whitespace-nowrap">ВІДМОВА</span>`;
+        else if (indTaken) actionHtml = `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[9px] font-black text-slate-400 whitespace-nowrap">ГАЛУЗЬ ЗАЙНЯТА</span>`;
+        else if (noSlots) actionHtml = `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[9px] font-black text-slate-400 whitespace-nowrap">МІСЦЬ НЕМАЄ</span>`;
+        else {
+          const canReq = state.sponsorRequestsLeft > 0;
+          actionHtml = `<button type="button" data-partner-req="${p.id}" ${canReq ? '' : 'disabled'} class="partner-req-btn px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap transition ${canReq ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">Запит</button>`;
+        }
+
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-950/95 border border-slate-800 flex items-center gap-2.5">
+            <div class="w-10 h-9 shrink-0 rounded-xl bg-gradient-to-br ${p.bg} flex items-center justify-center text-[11px] font-black text-white tracking-wide">${p.mono}</div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-black text-white truncate">${p.name}</span>
+                <span class="px-1.5 py-0.5 rounded border text-[8px] font-black uppercase ${diffCls}">${p.diffLabel}</span>
+              </div>
+              <div class="text-[10px] text-slate-300 truncate">${p.goal}</div>
+              <div class="flex items-center gap-2 text-[9px] text-slate-400">
+                <span>${p.industry} • ${tierNames[p.tier].toLowerCase()}</span>
+                <span class="flex items-center gap-0.5 ml-auto">${dotsHtml}</span>
+              </div>
+            </div>
+            <div class="shrink-0 flex flex-col items-end gap-1">
+              <span class="text-[10px] font-black text-emerald-300 tabular-nums whitespace-nowrap">€${Math.round(p.minFee / 1000)}–${Math.round(p.maxFee / 1000)}к</span>
+              ${actionHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="panel rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Спонсори</h3>
+              <div class="text-[10px] text-slate-400">Репутація <strong class="text-sky-300">${rep}</strong> • Запитів: <strong class="text-amber-300">${state.sponsorRequestsLeft}/6</strong></div>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-black text-emerald-300 tabular-nums">€${Math.round(totalAnnual / 1000)} тис.</div>
+              <div class="text-[9px] font-bold text-slate-400 uppercase tracking-wide">на рік за контрактами</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-sky-300">Наші партнери</h4>
+            <span class="text-[10px] font-bold text-slate-400">місця: 1 + 2 + 3</span>
+          </div>
+          ${renderTierGroup('title')}
+          ${renderTierGroup('main')}
+          ${renderTierGroup('support')}
+          <div class="text-[9px] text-slate-400 pt-1 border-t border-slate-800/80">Одна галузь — один партнер • 50% виплачується авансом, 50% наприкінці сезону.</div>
+        </div>
+
+        <div class="panel rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-emerald-300">Ринок партнерів</h4>
+            <span class="text-[10px] text-slate-400 font-bold">${filtered.length} компаній</span>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto pb-0.5">
+            <button type="button" data-pscope="all" class="p-scope-btn ${chipCls(_partnerScopeFilter === 'all')}">Усі</button>
+            <button type="button" data-pscope="intl" class="p-scope-btn ${chipCls(_partnerScopeFilter === 'intl')}">Міжнародні</button>
+            <button type="button" data-pscope="local" class="p-scope-btn ${chipCls(_partnerScopeFilter === 'local')}">Місцеві</button>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto pb-0.5">
+            <button type="button" data-ptier="all" class="p-tier-btn ${chipCls(_partnerTierFilter === 'all')}">Усі рівні</button>
+            <button type="button" data-ptier="title" class="p-tier-btn ${chipCls(_partnerTierFilter === 'title')}">Титульні</button>
+            <button type="button" data-ptier="main" class="p-tier-btn ${chipCls(_partnerTierFilter === 'main')}">Основні</button>
+            <button type="button" data-ptier="support" class="p-tier-btn ${chipCls(_partnerTierFilter === 'support')}">Підтримка</button>
+          </div>
+          <div class="space-y-1.5">${marketRows}</div>
+        </div>
+      `;
+
+      box.querySelectorAll('.p-scope-btn').forEach(b => b.addEventListener('click', () => {
+        _partnerScopeFilter = b.dataset.pscope;
+        renderPartnersBoard();
+      }));
+      box.querySelectorAll('.p-tier-btn').forEach(b => b.addEventListener('click', () => {
+        _partnerTierFilter = b.dataset.ptier;
+        renderPartnersBoard();
+      }));
+      box.querySelectorAll('.partner-req-btn').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.partnerReq;
+        const p = PARTNER_CATALOG.find(x => x.id === id);
+        if (!p || state.sponsorRequestsLeft <= 0) return;
+        state.sponsorRequestsLeft -= 1;
+        const dots = getPartnerInterestDots(p, rep);
+        const chance = dots === 5 ? 0.95 : dots === 4 ? 0.80 : dots === 3 ? 0.58 : dots === 2 ? 0.30 : 0.12;
+        if (Math.random() > chance) {
+          state.partnerDeclined.push(p.id);
+          saveState();
+          renderPartnersBoard();
+          showToast(`${p.name} відхилив запит (репутації замало).`, 'warn');
+          return;
+        }
+        const annual = Math.round((p.minFee + Math.random() * (p.maxFee - p.minFee)) / 1000) * 1000;
+        const upfront = Math.round(annual * 0.5);
+        state.partners.push({
+          ...p, annual, yearsLeft: 1 + (Math.random() < 0.45 ? 1 : 0),
+          seasonsTogether: 1, relation: 62 + dots * 6
+        });
+        state.budget += upfront;
+        saveState();
+        renderHeaderBudget();
+        renderPartnersBoard();
+        showToast(`Підписано ${p.name}: €${Math.round(annual / 1000)}к/рік (+€${Math.round(upfront / 1000)}к аванс)!`, 'success');
+      }));
+      box.querySelectorAll('.partner-renew-btn').forEach(b => b.addEventListener('click', () => {
+        const p = state.partners.find(x => x.id === b.dataset.partnerRenew);
+        if (!p) return;
+        if ((p.yearsLeft || 1) >= 3) {
+          showToast(`${p.name}: вже максимальний контракт (3 сез.).`, 'info');
+          return;
+        }
+        p.yearsLeft = (p.yearsLeft || 1) + 1;
+        p.relation = Math.min(100, (p.relation || 70) + 8);
+        saveState();
+        renderPartnersBoard();
+        showToast(`Продовжено контракт із ${p.name} (+1 сез.).`, 'success');
+      }));
+      box.querySelectorAll('.partner-drop-btn').forEach(b => b.addEventListener('click', () => {
+        const idx = state.partners.findIndex(x => x.id === b.dataset.partnerDrop);
+        if (idx === -1) return;
+        const dropped = state.partners.splice(idx, 1)[0];
+        saveState();
+        renderPartnersBoard();
+        showToast(`Розірвано контракт із ${dropped.name}.`, 'info');
+      }));
+    }
+
     function renderTeamRoster() {
       const teamBadge = document.getElementById('userTeamBadge');
       if (teamBadge) {
         const un = NATIONS[state.userNation];
-        teamBadge.textContent = `${un.flag} ${un.name} (${state.gender === 'women' ? 'Жінки' : 'Чоловіки'})`;
+        teamBadge.textContent = `${state.careerLeague === 'ibu' ? '🎓 IBU • ' : ''}${un.flag} ${un.name} (${state.gender === 'women' ? 'Жінки' : 'Чоловіки'})`;
+        const mainRT = document.querySelector('[data-rostertab="main"]');
+        const acadRT = document.querySelector('[data-rostertab="academy"]');
+        if (mainRT && acadRT) {
+          if (state.careerLeague === 'ibu') {
+            mainRT.textContent = '👑 Команда КС (інший)';
+            acadRT.textContent = '🎓 Мій склад IBU';
+          } else {
+            mainRT.textContent = '🏃 Основний склад';
+            acadRT.textContent = '🎓 Академія / Резерв';
+          }
+        }
+        const rbNote = document.getElementById('ibuMainLockNotice');
+        const mainWrap = document.getElementById('rosterMainWrap') || mainRT?.closest('.panel, .panel-accent')?.parentElement;
+        if (state.careerLeague === 'ibu') {
+          if (!rbNote && mainRT) {
+            const n = document.createElement('div');
+            n.id = 'ibuMainLockNotice';
+            n.className = 'mt-2 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] font-bold text-amber-200';
+            n.textContent = '🎓 Режим Кубка IBU: керуєте вкладкою «Мій склад IBU». Головний тренер КС може забирати ваших лідерів в основу й спускати вам слабших.';
+            mainRT.parentNode?.parentNode?.insertBefore(n, mainRT.parentNode.nextSibling);
+          }
+        } else if (rbNote) {
+          rbNote.remove();
+        }
       }
       renderHeaderBudget();
 
+      ensureStaffProfiles();
+      const se = getStaffEffects();
       const staffConfigs = [
-        { key: 'wax', title: 'Сервіс-бригада', desc: '+0.18% швидкості лиж', cost: (state.staff.wax || 1) * 75000, icon: 'snowflake' },
-        { key: 'shooting', title: 'Тренер стрільби', desc: '+0.30% до влучності', cost: (state.staff.shooting || 1) * 75000, icon: 'crosshair' },
-        { key: 'physio', title: 'Фізіотерапевт', desc: '+3% відновлення втоми', cost: (state.staff.physio || 1) * 60000, icon: 'heart-pulse' },
-        { key: 'psych', title: 'Психолог', desc: '+0.30% стійкості на рубежі', cost: (state.staff.psych || 1) * 65000, icon: 'brain' },
-        { key: 'scout', title: 'Скаут і академія', desc: '-8% ціни трансферів', cost: (state.staff.scout || 1) * 70000, icon: 'search' },
-        { key: 'media', title: 'Медіа-директор', desc: '+10% до призових гонок', cost: (state.staff.media || 1) * 80000, icon: 'megaphone' }
+        { key: 'wax', title: 'Сервіс-бригада', desc: `Зараз: +${se.waxSpeedPct.toFixed(2)}% швидкості лиж`, cost: (state.staff.wax || 1) * 75000, icon: 'snowflake' },
+        { key: 'shooting', title: 'Тренер стрільби', desc: `Зараз: +${se.shootingAcc.toFixed(2)} до влучності`, cost: (state.staff.shooting || 1) * 75000, icon: 'crosshair' },
+        { key: 'physio', title: 'Фізіотерапевт', desc: `Зараз: +${se.physioRec}% відновлення втоми`, cost: (state.staff.physio || 1) * 60000, icon: 'heart-pulse' },
+        { key: 'psych', title: 'Психолог', desc: `Зараз: +${se.psychAcc.toFixed(2)} стійкості на рубежі`, cost: (state.staff.psych || 1) * 65000, icon: 'brain' },
+        { key: 'scout', title: 'Скаут і академія', desc: `Зараз: -${se.scoutDiscPct}% ціни трансферів`, cost: (state.staff.scout || 1) * 70000, icon: 'search' },
+        { key: 'media', title: 'Медіа-директор', desc: `Зараз: +${se.mediaBonusPct}% до призових гонок`, cost: (state.staff.media || 1) * 80000, icon: 'megaphone' }
       ];
+      const activeRatings = staffConfigs
+        .map(s => state.staffProfiles[s.key])
+        .filter(p => p && !p.vacant)
+        .map(p => p.rating || 62);
+      const prepQuality = activeRatings.length
+        ? Math.min(99, Math.round(activeRatings.reduce((a, b) => a + b, 0) / staffConfigs.length))
+        : 0;
       const sumEl = document.getElementById('staffBonusSummary');
       if (sumEl) {
-        const waxTot = (((state.staff.wax || 1) - 1) * 0.18).toFixed(2);
-        const accTot = ((((state.staff.shooting || 1) - 1) + ((state.staff.psych || 1) - 1)) * 0.30).toFixed(2);
-        const physTot = ((state.staff.physio || 1) - 1) * 3;
-        const scoutTot = Math.min(40, ((state.staff.scout || 1) - 1) * 8);
-        const mediaTot = ((state.staff.media || 1) - 1) * 10;
+        const accTot = (se.shootingAcc + se.psychAcc).toFixed(2);
         const pills = [
-          { label: `⛷️ +${waxTot}% хід`, active: Number(waxTot) > 0 },
-          { label: `🎯 +${accTot}% стрільба`, active: Number(accTot) > 0 },
-          { label: `💓 +${physTot}% віднов.`, active: physTot > 0 },
-          { label: `🏷️ -${scoutTot}% трансф.`, active: scoutTot > 0 },
-          { label: `💰 +${mediaTot}% призові`, active: mediaTot > 0 }
+          { label: `⛷️ +${se.waxSpeedPct.toFixed(2)}% хід`, active: se.waxSpeedPct > 0 },
+          { label: `🎯 +${accTot} стрільба`, active: Number(accTot) > 0 },
+          { label: `💓 +${se.physioRec}% віднов.`, active: se.physioRec > 0 },
+          { label: `🏷️ -${se.scoutDiscPct}% трансф.`, active: se.scoutDiscPct > 0 },
+          { label: `💰 +${se.mediaBonusPct}% призові`, active: se.mediaBonusPct > 0 }
         ];
-        sumEl.innerHTML = pills.map(p =>
-          `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${p.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-900/80 text-slate-400 border-slate-800'}">${p.label}</span>`
-        ).join('');
+        sumEl.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 mb-1">
+            <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wide">Якість підготовки</span>
+            <span class="text-sm font-black ${prepQuality >= 80 ? 'text-emerald-400' : prepQuality >= 65 ? 'text-sky-300' : 'text-amber-300'} tabular-nums">${prepQuality}%</span>
+          </div>
+          <div class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-rose-950/35 border border-rose-500/25 mb-1 text-[10px]">
+            <span class="text-rose-200/90 font-bold">Зарплата штабу / гонку</span>
+            <span class="font-black text-rose-300 tabular-nums">-€${formatMoney(Object.values(state.staffProfiles || {}).reduce((acc, p) => (p && !p.vacant) ? acc + Math.round(700 + Math.pow(Math.max(0, (Number(p.rating) || 60) - 52), 1.38) * 24) : acc, 0))}</span>
+          </div>
+          ${pills.map(p =>
+            `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${p.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-900/80 text-slate-400 border-slate-800'}">${p.label}</span>`
+          ).join('')}
+        `;
       }
-      document.getElementById('staffGrid').innerHTML = staffConfigs.map(s => {
-        const lvl = state.staff[s.key];
-        const maxLvl = lvl >= 5;
-        const canBuy = !maxLvl && state.budget >= s.cost;
-        return `
-          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1 flex items-center gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/25 flex items-center justify-center shrink-0">
-                <i data-lucide="${s.icon}" class="w-4 h-4 text-sky-400"></i>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-xs font-extrabold text-white">${s.title}</span>
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 whitespace-nowrap">Рів. ${lvl}/5</span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${s.desc}</p>
+      const un = NATIONS[state.userNation] || { flag: '', name: '' };
+      const headCoachCard = `
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-sky-500/15 via-slate-950/95 to-slate-950 border border-sky-400/40 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-sky-500 text-white text-[9px] font-black uppercase tracking-wider">Головний тренер</span>
+            <span class="text-[10px] font-bold text-sky-300">${state.careerLeague === 'ibu' ? 'Кубок IBU' : 'Кубок світу'}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            ${getStaffAvatarSvg(777, '#38bdf8')}
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-black text-white truncate">Головний тренер</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">${un.flag} ${un.name} • Сезон ${(state.managerCareer?.seasons || 0) + 1}</div>
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[9px] font-bold text-slate-200">Наставник</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[9px] font-bold text-slate-200">Тактик</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[9px] font-bold text-slate-200">Аналітик</span>
               </div>
             </div>
-            <button data-staff="${s.key}" data-cost="${s.cost}" ${canBuy ? '' : 'disabled'}
-              class="staff-buy-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition ${
-                maxLvl ? 'bg-emerald-900/40 text-emerald-300 cursor-default' : canBuy ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'
-              }">
-              ${maxLvl ? 'Макс.' : `↑ €${formatMoney(s.cost)}`}
-            </button>
+          </div>
+        </div>
+      `;
+      const specialistCards = staffConfigs.map(s => {
+        const lvl = state.staff[s.key] || 1;
+        const maxLvl = lvl >= 5;
+        const canBuy = !maxLvl && state.budget >= s.cost;
+        const prof = state.staffProfiles[s.key];
+        const isVacant = !prof || prof.vacant;
+        const hireCost = 25000;
+        const renewCost = 18000;
+        const replaceCost = 30000;
+        const tierLabel = isVacant
+          ? 'Вакансія'
+          : prof.rating >= 88 ? 'Топ-рівень' : prof.rating >= 78 ? 'Високий клас' : prof.rating >= 68 ? 'Міцний спеціаліст' : 'Початківець';
+        const tierCls = isVacant
+          ? 'bg-amber-500/20 text-amber-300 border-amber-400/35'
+          : prof.rating >= 88 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35'
+          : prof.rating >= 78 ? 'bg-sky-500/20 text-sky-300 border-sky-400/35'
+          : 'bg-slate-800 text-slate-300 border-slate-700';
+        const pNat = prof && NATIONS[prof.nation] ? NATIONS[prof.nation] : un;
+        const lastSeasonBadge = !isVacant && prof.contract <= 1
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/35 text-amber-300 text-[9px] font-bold whitespace-nowrap">останній сезон</span>`
+          : '';
+        if (isVacant) {
+          return `
+            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-dashed border-amber-500/40 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">${s.title}</span>
+                <span class="px-2 py-0.5 rounded-md border text-[9px] font-black uppercase ${tierCls}">${tierLabel}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-snug">Посада вакантна. Бонус: ${s.desc}.</p>
+              <button type="button" data-staff-hire="${s.key}"
+                class="staff-hire-btn w-full py-2 rounded-xl text-[11px] font-extrabold transition ${state.budget >= hireCost ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                Обрати на ринку спеціалістів
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-950/95 border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${s.title} • Рів. ${lvl}/5</span>
+              <span class="text-xl font-black text-white tabular-nums leading-none">${prof.rating}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              ${getStaffAvatarSvg(prof.seed, lvl >= 4 ? '#34d399' : '#38bdf8')}
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-black text-white truncate">${prof.name}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${pNat.flag} ${pNat.name} • ${prof.age} р.</div>
+                <div class="flex flex-wrap items-center gap-1 mt-1">
+                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold ${tierCls}">${tierLabel}</span>
+                  ${lastSeasonBadge}
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-snug">${s.desc}. Контракт ще <strong class="text-slate-200">${prof.contract} сез.</strong></p>
+            <div class="grid ${prof.contract <= 1 ? 'grid-cols-4' : 'grid-cols-3'} gap-1.5">
+              ${prof.contract <= 1 ? `<button type="button" data-staff-renew="${s.key}" data-cost="${renewCost}" ${state.budget >= renewCost ? '' : 'disabled'} class="staff-renew-btn py-1.5 px-1 rounded-lg text-[10px] font-bold transition ${state.budget >= renewCost ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500'}">Продовжити</button>` : ''}
+              <button type="button" data-staff="${s.key}" data-cost="${s.cost}" ${canBuy ? '' : 'disabled'}
+                class="staff-buy-btn py-1.5 px-1 rounded-lg text-[10px] font-bold transition ${maxLvl ? 'bg-emerald-900/40 text-emerald-300 cursor-default' : canBuy ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
+                ${maxLvl ? 'Макс.' : `Курси €${Math.round(s.cost / 1000)}к`}
+              </button>
+              <button type="button" data-staff-replace="${s.key}"
+                class="staff-replace-btn py-1.5 px-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition ${state.budget >= replaceCost ? '' : 'opacity-50 cursor-not-allowed'}">
+                Заміна
+              </button>
+              <button type="button" data-staff-fire="${s.key}"
+                class="staff-fire-btn py-1.5 px-1 rounded-lg text-[10px] font-bold bg-slate-900 hover:bg-rose-600/80 border border-slate-700 text-rose-300 hover:text-white transition">
+                Звільнити
+              </button>
+            </div>
           </div>
         `;
       }).join('');
+      document.getElementById('staffGrid').innerHTML = headCoachCard + specialistCards;
 
       const grid = document.getElementById('teamRosterGrid');
       const members = state.athletes.filter(a => a.nation === state.userNation);
@@ -7035,17 +7835,21 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="text-[10px] font-bold text-slate-400 shrink-0">Фокус:</span>
-                <select data-focus-ath="${a.id}" class="train-focus-select px-2 py-1 rounded-lg bg-slate-950/90 border border-sky-500/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
-                  ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(a.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
-                </select>
+                ${state.careerLeague === 'ibu'
+                  ? `<span class="px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-[10px] font-bold text-slate-300">${TRAINING_FOCUSES[a.trainFocus || 'balanced']?.label || '⚖️ Баланс'}</span>`
+                  : `<select data-focus-ath="${a.id}" class="train-focus-select px-2 py-1 rounded-lg bg-slate-950/90 border border-sky-500/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+                      ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(a.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
+                    </select>`}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                ${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
-                <button data-rest-ath="${a.id}" class="rest-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition ${
-                  a.rested ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
-                }">
-                  ${a.rested ? 'Відпочинок' : 'У старті'}
-                </button>
+                ${state.careerLeague === 'ibu'
+                  ? `<span class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-[10px] font-bold text-amber-200">👑 Тренер КС</span>`
+                  : `${members.length > 4 ? `<button data-demote-ath="${a.id}" title="Відправити в Кубок IBU" class="demote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:text-white">↓ Резерв</button><button data-release-main="${a.id}" title="Відпустити зі збірної" class="release-main-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>` : ''}
+                     <button data-rest-ath="${a.id}" class="rest-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition ${
+                       a.rested ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+                     }">
+                       ${a.rested ? 'Відпочинок' : 'У старті'}
+                     </button>`}
               </div>
             </div>
           </div>
@@ -7064,6 +7868,7 @@
 
       renderTrainingCampSection();
       renderSponsorSection();
+      renderPartnersBoard();
       renderEquipmentSection();
       renderReserveSection();
       renderQuotasSection();
@@ -7073,7 +7878,7 @@
     }
 
     function renderTrainingCampSection() {
-      const box = document.getElementById('trainingCampSection');
+      return; // Видалено разом із вкладкою База
       if (!box) return;
       if (state.campCompleted && state.currentRaceIdx > 2 && !state.preseasonCamp) {
         box.classList.add('hidden');
@@ -7161,33 +7966,31 @@
                     <span class="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-black tabular-nums">${getOvr(r)}</span>
                   </div>
                   <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <select data-focus-res="${r.id}" class="train-focus-res-select px-2 py-1 rounded-lg bg-slate-900 border border-emerald-500/35 text-[10px] font-bold text-emerald-200 focus:outline-none cursor-pointer">
-                      ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(r.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
-                    </select>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-[10px] font-bold text-slate-400 shrink-0">Фокус:</span>
+                      <select data-focus-res="${r.id}" class="train-focus-res-select px-2 py-1 rounded-lg bg-slate-900 border border-emerald-500/35 text-[11px] font-bold text-emerald-200 focus:outline-none cursor-pointer">
+                        ${Object.entries(TRAINING_FOCUSES).map(([k, f]) => `<option value="${k}" ${(r.trainFocus || 'balanced') === k ? 'selected' : ''} class="bg-slate-950">${f.label}</option>`).join('')}
+                      </select>
+                    </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      ${canPromote
-                        ? `<button data-promote-ath="${r.id}" class="promote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white transition">↑ В основу</button>`
-                        : `<button data-swap-reserve="${r.id}" class="swap-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">⇄ Обмін</button>`
-                      }
-                      <button data-release-reserve="${r.id}" title="Відрахувати з резерву" class="release-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>
+                      ${state.careerLeague === 'ibu'
+                        ? `<button data-release-reserve="${r.id}" title="Відрахувати з IBU" class="release-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>`
+                        : `${canPromote
+                            ? `<button data-promote-ath="${r.id}" class="promote-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-600 hover:bg-sky-500 text-white transition">↑ В основу</button>`
+                            : `<button data-swap-reserve="${r.id}" class="swap-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-600 hover:bg-amber-500 text-white transition">⇄ Обмін</button>`}
+                           <button data-release-reserve="${r.id}" title="Відрахувати з резерву" class="release-reserve-btn px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 border border-slate-700 text-rose-400 hover:bg-rose-600 hover:text-white transition">✕</button>`}
                     </div>
                   </div>
                 </div>
-                <div class="grid grid-cols-4 gap-1">
-                  ${statsMeta.map(s => {
-                    const base = r.seasonBase?.[s.key];
-                    const d = typeof base === 'number' ? Math.round(s.val) - Math.round(base) : 0;
-                    const xp = Math.min(99, Math.round(r.trainProg?.[s.key] || 0));
-                    return `
-                      <div class="px-1 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-center">
-                        <div class="text-[9px] text-slate-400 font-semibold">${s.label}</div>
-                        <div class="text-[11px] font-black text-white tabular-nums">${s.val}${d > 0 ? `<span class="text-[8px] text-emerald-400 ml-0.5">+${d}</span>` : ''}</div>
-                        <div class="h-0.5 w-full rounded-full bg-slate-800 overflow-hidden mt-0.5">
-                          <div class="h-full bg-emerald-400/75 rounded-full" style="width: ${xp}%"></div>
-                        </div>
-                      </div>
-                    `;
-                  }).join('')}
+                <div class="grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                  ${renderStatBar(r.id, 'speed', '⛷️ Хід', r.speed, 'bg-sky-500')}
+                  ${renderStatBar(r.id, 'stamina', '🫁 Витрив.', r.stamina, 'bg-indigo-500')}
+                  ${renderStatBar(r.id, 'prone', '🎯 Лежачи', r.prone, 'bg-emerald-500')}
+                  ${renderStatBar(r.id, 'standing', '🎯 Стоячи', r.standing, 'bg-amber-500')}
+                  ${renderStatBar(r.id, 'composure', '🧠 Холоднокр.', ensureAthleteStats(r).composure, 'bg-fuchsia-500')}
+                  ${renderStatBar(r.id, 'rangeSpeed', '⚡ Швидкостр.', ensureAthleteStats(r).rangeSpeed, 'bg-lime-500')}
+                  ${renderStatBar(r.id, 'finishSprint', '🏁 Спурт', ensureAthleteStats(r).finishSprint, 'bg-rose-500')}
+                  ${renderStatBar(r.id, 'climbing', '⛰️ Підйоми', ensureAthleteStats(r).climbing, 'bg-violet-500')}
                 </div>
               </div>
               `;
@@ -7198,7 +8001,7 @@
     }
 
     function renderEquipmentSection() {
-      const box = document.getElementById('equipmentSection');
+      return; // Видалено разом із вкладкою База
       if (!box) return;
       const eq = state.equipment || { ski: 'base_ski', rifle: 'base_rifle' };
       const curSki = SKI_BRANDS.find(s => s.id === eq.ski) || SKI_BRANDS[0];
@@ -7253,7 +8056,7 @@
     }
 
     function renderSponsorSection() {
-      const box = document.getElementById('sponsorSection');
+      return; // Видалено разом із вкладкою База
       if (!box) return;
       if (state.sponsor) {
         const sp = state.sponsor;
@@ -7375,7 +8178,7 @@
     }
 
     function renderStatBar(athId, statKey, label, val, barColor) {
-      const ath = state.athletes.find(a => String(a.id) === String(athId));
+      const ath = state.athletes.find(a => String(a.id) === String(athId)) || (state.reserveAthletes || []).find(a => String(a.id) === String(athId));
       const base = ath?.seasonBase?.[statKey];
       const delta = typeof base === 'number' ? Math.round(val) - Math.round(base) : 0;
       const deltaHtml = delta > 0
@@ -7461,6 +8264,8 @@
     }
 
     function renderNews() {
+      const nTitle = document.getElementById('newsHeaderTitle');
+      if (nTitle) nTitle.textContent = state.careerLeague === 'ibu' ? 'Новини Кубка IBU' : 'Новини Кубка Світу IBU';
       const grid = document.getElementById('newsFeedGrid');
       if (!grid) return;
       const filter = state.newsFilter || 'all';
@@ -7583,6 +8388,7 @@
       });
 
       let setupPendingGender = state.gender || 'men';
+      let setupPendingLeague = state.careerLeague || 'wc';
       let setupPendingNation = state.userNation || 'UKR';
 
       function renderSetupModalChoices() {
@@ -7592,7 +8398,16 @@
             act ? 'border-sky-500 bg-sky-500/15' : 'border-slate-700 bg-slate-900/80 hover:border-slate-500'
           }`;
         });
-        const pool = setupPendingGender === 'women' ? createInitialWomenAthletes() : createInitialAthletes();
+        document.querySelectorAll('.setup-league-btn').forEach(b => {
+          const act = b.dataset.setupLeague === setupPendingLeague;
+          const isIbu = b.dataset.setupLeague === 'ibu';
+          b.className = `setup-league-btn p-3 rounded-xl border-2 text-left transition ${
+            act ? (isIbu ? 'border-emerald-500 bg-emerald-500/15' : 'border-sky-500 bg-sky-500/15') : 'border-slate-700 bg-slate-900/80 hover:border-slate-500'
+          }`;
+        });
+        const pool = setupPendingLeague === 'ibu'
+          ? createInitialIbuCupPool(setupPendingGender)
+          : (setupPendingGender === 'women' ? createInitialWomenAthletes() : createInitialAthletes());
         const playableCodes = ['UKR', 'NOR', 'FRA', 'SWE', 'GER', 'ITA', 'CZE', 'SUI', 'FIN', 'USA', 'AUT', 'POL', 'SLO', 'SVK', 'EST'];
         document.getElementById('setupNationsGrid').innerHTML = playableCodes.map(code => {
           const team = pool.filter(a => a.nation === code).sort((a, b) => getOvr(b) - getOvr(a));
@@ -7617,6 +8432,7 @@
 
       window.openCareerSetup = function(allowCancel) {
         setupPendingGender = state.gender || 'men';
+        setupPendingLeague = state.careerLeague || 'wc';
         setupPendingNation = state.userNation || 'UKR';
         document.getElementById('setupCancelBtn').classList.toggle('hidden', !allowCancel);
         renderSetupModalChoices();
@@ -7627,6 +8443,12 @@
       document.querySelectorAll('.setup-gender-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           setupPendingGender = btn.dataset.setupGender;
+          renderSetupModalChoices();
+        });
+      });
+      document.querySelectorAll('.setup-league-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setupPendingLeague = btn.dataset.setupLeague === 'ibu' ? 'ibu' : 'wc';
           renderSetupModalChoices();
         });
       });
@@ -7646,12 +8468,15 @@
       document.getElementById('setupStartBtn').addEventListener('click', () => {
         state.seasonStartYear = 2026;
         state.gender = setupPendingGender;
+        state.careerLeague = setupPendingLeague === 'ibu' ? 'ibu' : 'wc';
         state.userNation = setupPendingNation;
         state.hasChosenCareer = true;
         state.currentRaceIdx = 0;
-        state.budget = 250000;
+        state.budget = state.careerLeague === 'ibu' ? 95000 : 250000;
         state.trainingPoints = 2;
         state.staff = { wax: 1, shooting: 1, physio: 1, psych: 1, scout: 1, media: 1 };
+        state.staffProfiles = {};
+        state.staffMarket = {};
         state.menAthletes = createInitialAthletes();
         state.womenAthletes = createInitialWomenAthletes();
         state.nationsPoints = {};
@@ -7664,6 +8489,9 @@
         state.mixedRelayLineups = {};
         state.singleMixedLineups = {};
         state.sponsor = null;
+        state.partners = [];
+        state.sponsorRequestsLeft = 6;
+        state.partnerDeclined = [];
         state.equipment = { ski: 'base_ski', rifle: 'base_rifle' };
         state.pendingDilemma = null;
         state.nextRaceSpeedBoost = 0;
@@ -7671,8 +8499,21 @@
         state.campCompleted = false;
         state.preseasonCamp = null;
         state.stage6Medals = {};
-        state.reserveMen = [0, 1, 2].map(i => createRegen(state.userNation, 100 + i * 17 + Math.floor(Math.random() * 50), 'men'));
-        state.reserveWomen = [0, 1, 2].map(i => createRegen(state.userNation, 200 + i * 17 + Math.floor(Math.random() * 50), 'women'));
+        const resCount = state.careerLeague === 'ibu' ? 4 : 3;
+        const boostIbuRes = (r) => {
+          if (state.careerLeague !== 'ibu') return r;
+          r.age = Math.min(22, Math.max(18, r.age + 2));
+          ['speed', 'prone', 'standing', 'stamina', 'composure', 'rangeSpeed', 'finishSprint', 'climbing'].forEach(k => {
+            if (typeof r[k] === 'number') r[k] = Math.min(82, r[k] + 10 + Math.floor(Math.random() * 5));
+          });
+          r.pot = Math.max(r.pot || 75, getOvr(r) + 12);
+          return r;
+        };
+        state.reserveMen = Array.from({ length: resCount }, (_, i) => boostIbuRes(createRegen(state.userNation, 100 + i * 17 + Math.floor(Math.random() * 50), 'men')));
+        state.reserveWomen = Array.from({ length: resCount }, (_, i) => boostIbuRes(createRegen(state.userNation, 200 + i * 17 + Math.floor(Math.random() * 50), 'women')));
+        const targetRosterTab = state.careerLeague === 'ibu' ? 'academy' : 'main';
+        document.querySelector(`[data-rostertab="${targetRosterTab}"]`)?.click();
+        if (state.careerLeague === 'ibu') document.querySelector('[data-stgroup="ibu"]')?.click();
         state.ibuCupMen = createInitialIbuCupPool('men');
         state.ibuCupWomen = createInitialIbuCupPool('women');
         state.ibuCupResults = {};
@@ -7684,7 +8525,9 @@
         syncStage6Host();
         state.news = [];
         state.unreadNews = 0;
-        state.focusAthleteId = getActiveAthletes().find(a => a.nation === state.userNation)?.id;
+        state.focusAthleteId = state.careerLeague === 'ibu'
+          ? (state.reserveAthletes?.[0]?.id || getActiveAthletes().find(a => a.nation === state.userNation)?.id)
+          : getActiveAthletes().find(a => a.nation === state.userNation)?.id;
         document.getElementById('setupOverlay').classList.add('hidden');
         saveState();
         renderHeaderBudget();
@@ -7695,13 +8538,13 @@
         renderCalendar();
         renderNews();
         renderTeamActionDot();
-        showToast(`Кар’єру розпочато: ${NATIONS[state.userNation].flag} ${NATIONS[state.userNation].name} (${state.gender === 'women' ? 'Жінки' : 'Чоловіки'})!`, 'success');
+        showToast(`Кар’єру розпочато (${state.careerLeague === 'ibu' ? 'Кубок IBU' : 'Кубок світу'}): ${NATIONS[state.userNation].flag} ${NATIONS[state.userNation].name}!`, 'success');
       });
 
       const switchTeamSubTab = (sub) => {
         const target = sub === 'reserve' ? 'roster' : sub;
         state.teamSubTab = target;
-        const map = { roster: 'teamSubRoster', quotas: 'teamSubQuotas', staff: 'teamSubStaff', market: 'teamSubMarket' };
+        const map = { roster: 'teamSubRoster', quotas: 'teamSubQuotas', staff: 'teamSubStaff', sponsors: 'teamSubSponsors', market: 'teamSubMarket' };
         document.querySelectorAll('.team-sub-panel').forEach(p => p.classList.add('hidden'));
         const activePanel = document.getElementById(map[target] || 'teamSubRoster');
         if (activePanel) activePanel.classList.remove('hidden');
@@ -7772,20 +8615,6 @@
 
       document.getElementById('advanceSeasonBtn').addEventListener('click', advanceToNextSeason);
 
-      document.getElementById('sponsorSection').addEventListener('click', (e) => {
-        const btn = e.target.closest('.sign-sponsor-btn');
-        if (!btn || state.sponsor) return;
-        const sp = SPONSORS.find(s => s.id === btn.dataset.signSponsor);
-        if (!sp) return;
-        state.sponsor = { ...sp, progress: 0, bonusPaid: false };
-        state.budget += sp.upfront;
-        addNews('event', `Новий спонсор: ${sp.name}`, `${NATIONS[state.userNation].flag} Збірна підписала контракт із ${sp.name} (+€${formatMoney(sp.upfront)} авансу).`, true);
-        saveState();
-        renderHeaderBudget();
-        renderTeamRoster();
-        showToast(`Підписано контракт з ${sp.name} (+€${formatMoney(sp.upfront)})!`, 'success');
-      });
-
       document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           race.speedMult = Number(btn.dataset.speed);
@@ -7818,8 +8647,8 @@
           const vals = selects.map(s => s.value);
           const dupIdx = vals.findIndex((v, i) => i !== changedIdx && String(v) === String(sel.value));
           if (dupIdx >= 0) {
-            const wAths = state.womenAthletes.filter(a => a.nation === state.userNation);
-            const mAths = state.menAthletes.filter(a => a.nation === state.userNation);
+            const wAths = state.careerLeague === 'ibu' && (state.reserveWomen || []).length ? [...state.reserveWomen] : state.womenAthletes.filter(a => a.nation === state.userNation);
+          const mAths = state.careerLeague === 'ibu' && (state.reserveMen || []).length ? [...state.reserveMen] : state.menAthletes.filter(a => a.nation === state.userNation);
             const pool = cfg.discipline === 'mixed_relay'
               ? (dupIdx < 2 ? wAths : mAths)
               : state.athletes.filter(a => a.nation === state.userNation);
@@ -7911,14 +8740,23 @@
         const bonus = state.pendingCoachOffer.bonus;
         const n = NATIONS[nCode];
         if (n) {
+          const isPromo = Boolean(state.pendingCoachOffer.isPromotion);
           state.userNation = nCode;
+          if (isPromo) state.careerLeague = 'wc';
           state.budget += bonus;
           state.sponsor = null;
           state.pendingOffer = null;
           const topAth = state.athletes.filter(a => a.nation === nCode).sort((a, b) => getOvr(b) - getOvr(a))[0];
           if (topAth) state.focusAthleteId = topAth.id;
-          addNews('career', `Новий головний тренер збірної ${n.name}`, `${n.flag} Ви прийняли пропозицію та очолили збірну ${n.name} (+€${formatMoney(bonus)})!`, true);
-          showToast(`Вітаємо! Ви очолили збірну ${n.name} (+€${formatMoney(bonus)})!`, 'success');
+          if (isPromo) {
+            document.querySelector('[data-rostertab="main"]')?.click();
+            document.querySelector('[data-stgroup="wc"]')?.click();
+            addNews('career', `👑 Головний тренер Кубка світу (${n.name})`, `${n.flag} Ви прийняли підвищення та очолили основну збірну ${n.name} (+€${formatMoney(bonus)})!`, true);
+            showToast(`👑 Підвищення! Ви очолили основу ${n.name}!`, 'success');
+          } else {
+            addNews('career', `Новий головний тренер збірної ${n.name}`, `${n.flag} Ви прийняли пропозицію та очолили збірну ${n.name} (+€${formatMoney(bonus)})!`, true);
+            showToast(`Вітаємо! Ви очолили збірну ${n.name} (+€${formatMoney(bonus)})!`, 'success');
+          }
         }
         state.pendingCoachOffer = null;
         saveState();
@@ -7933,7 +8771,9 @@
       function resolveDilemma(choice) {
         if (!state.pendingDilemma) return;
         const dId = state.pendingDilemma;
-        const userMembers = state.athletes.filter(a => a.nation === state.userNation);
+        const userMembers = state.careerLeague === 'ibu' && (state.reserveAthletes || []).length
+          ? state.reserveAthletes
+          : state.athletes.filter(a => a.nation === state.userNation);
         const pickRnd = (arr) => arr.length ? arr[Math.floor(Math.random() * arr.length)] : null;
         const statLabel = { speed: 'хід', prone: 'лежачи', standing: 'стоячи', stamina: 'витрив.', composure: 'холоднокр.', rangeSpeed: 'швидкостр.', finishSprint: 'спурт', climbing: 'підйоми' };
         const boostFocusXp = (list, totalXp) => {
@@ -8232,36 +9072,6 @@
       }
       document.getElementById('dilemmaOptABtn').addEventListener('click', () => resolveDilemma('A'));
       document.getElementById('dilemmaOptBBtn').addEventListener('click', () => resolveDilemma('B'));
-
-      document.getElementById('equipmentSection').addEventListener('click', (e) => {
-        const skiBtn = e.target.closest('[data-buy-ski]');
-        if (skiBtn && !skiBtn.disabled) {
-          const item = SKI_BRANDS.find(s => s.id === skiBtn.dataset.buySki);
-          if (item && state.budget >= item.cost) {
-            state.budget -= item.cost;
-            if (!state.equipment) state.equipment = { ski: 'base_ski', rifle: 'base_rifle' };
-            state.equipment.ski = item.id;
-            saveState();
-            renderHeaderBudget();
-            renderTeamRoster();
-            showToast(`Підписано контракт на лижі: ${item.name}!`, 'success');
-          }
-          return;
-        }
-        const rifleBtn = e.target.closest('[data-buy-rifle]');
-        if (rifleBtn && !rifleBtn.disabled) {
-          const item = RIFLE_BRANDS.find(r => r.id === rifleBtn.dataset.buyRifle);
-          if (item && state.budget >= item.cost) {
-            state.budget -= item.cost;
-            if (!state.equipment) state.equipment = { ski: 'base_ski', rifle: 'base_rifle' };
-            state.equipment.rifle = item.id;
-            saveState();
-            renderHeaderBudget();
-            renderTeamRoster();
-            showToast(`Підписано контракт на гвинтівку: ${item.name}!`, 'success');
-          }
-        }
-      });
 
       document.getElementById('rejectCoachOfferBtn').addEventListener('click', () => {
         state.pendingCoachOffer = null;
@@ -8628,49 +9438,56 @@
 
 
       document.getElementById('staffGrid').addEventListener('click', (e) => {
+        ensureStaffProfiles();
         const btn = e.target.closest('.staff-buy-btn');
-        if (!btn || btn.disabled) return;
-        const key = btn.dataset.staff;
-        const cost = Number(btn.dataset.cost);
-        if (state.budget >= cost && state.staff[key] < 5) {
-          state.budget -= cost;
-          state.staff[key] += 1;
-          saveState();
-          renderTeamRoster();
-          renderStageHeader();
-          showToast('Рівень штабу підвищено!', 'success');
+        if (btn && !btn.disabled) {
+          const key = btn.dataset.staff;
+          const cost = Number(btn.dataset.cost);
+          if (state.budget >= cost && state.staff[key] < 5) {
+            state.budget -= cost;
+            state.staff[key] += 1;
+            if (state.staffProfiles[key] && !state.staffProfiles[key].vacant) {
+              state.staffProfiles[key].rating = Math.min(97, (state.staffProfiles[key].rating || 62) + 8);
+            }
+            saveState(); renderTeamRoster(); renderStageHeader();
+            showToast('Спеціаліст пройшов курси (+1 рівень)!', 'success');
+          }
+          return;
+        }
+        const renewBtn = e.target.closest('.staff-renew-btn');
+        if (renewBtn && !renewBtn.disabled) {
+          const key = renewBtn.dataset.staffRenew;
+          const cost = Number(renewBtn.dataset.cost);
+          if (state.budget >= cost && state.staffProfiles[key]) {
+            state.budget -= cost;
+            state.staffProfiles[key].contract = (state.staffProfiles[key].contract || 1) + 2;
+            saveState(); renderTeamRoster();
+            showToast('Контракт продовжено (+2 сез.)!', 'success');
+          }
+          return;
+        }
+        const repBtn = e.target.closest('.staff-replace-btn');
+        if (repBtn) {
+          openStaffMarketModal(repBtn.dataset.staffReplace);
+          return;
+        }
+        const fireBtn = e.target.closest('.staff-fire-btn');
+        if (fireBtn) {
+          const key = fireBtn.dataset.staffFire;
+          if (state.staffProfiles[key]) state.staffProfiles[key].vacant = true;
+          state.staff[key] = 1;
+          saveState(); renderTeamRoster(); renderStageHeader();
+          showToast('Спеціаліста звільнено (вакансія).', 'warn');
+          return;
+        }
+        const hireBtn = e.target.closest('.staff-hire-btn');
+        if (hireBtn) {
+          openStaffMarketModal(hireBtn.dataset.staffHire);
+          return;
         }
       });
 
       document.getElementById('teamRosterGrid').addEventListener('click', (e) => {
-        const trainBtn = e.target.closest('.train-btn');
-        if (trainBtn && !trainBtn.disabled) {
-          const ath = state.athletes.find(a => a.id === trainBtn.dataset.trainAth);
-          const stat = trainBtn.dataset.trainStat;
-          if (!ath) return;
-          const cost = getTrainCost(ath, ath[stat]);
-          const trainsUsed = ath.seasonTrains || 0;
-          if (trainsUsed >= 5) {
-            showToast(`${ath.name} вже вичерпав ліміт тренувань (5/5) у цьому сезоні!`, 'warn');
-            return;
-          }
-          if (getOvr(ath) >= Math.min(99, ath.pot + 2)) {
-            showToast(`${ath.name} досяг своєї стелі потенціалу (${ath.pot})!`, 'warn');
-            return;
-          }
-          if (state.trainingPoints >= cost && ath[stat] < 99) {
-            ensureSeasonBase(ath);
-            ath[stat] += 1;
-            ath.seasonTrains = trainsUsed + 1;
-            ath.fatigue = Math.min(95, ath.fatigue + 8);
-            state.trainingPoints -= cost;
-            saveState();
-            renderTeamRoster();
-            renderStageHeader();
-            showToast(`${ath.name}: +1 (${cost} оч. тренувань, трен. ${ath.seasonTrains}/5)`, 'success');
-          }
-          return;
-        }
         const profileBtn = e.target.closest('.ath-profile-btn');
         if (profileBtn) {
           const ath = findAthleteById(profileBtn.dataset.profileAth);
@@ -8679,6 +9496,7 @@
         }
         const demoteBtn = e.target.closest('.demote-btn');
         if (demoteBtn) {
+          if (state.careerLeague === 'ibu') { showToast('👑 Склад основи визначає головний тренер Кубка світу!', 'warn'); return; }
           const athId = demoteBtn.dataset.demoteAth;
           const userMembers = state.athletes.filter(a => a.nation === state.userNation);
           if (userMembers.length <= 4) {
@@ -8771,32 +9589,6 @@
           }
         });
       }
-
-      document.getElementById('trainingCampSection').addEventListener('click', (e) => {
-        if (e.target.closest('#openPreseasonFromCampBtn')) {
-          openPreseasonCampModal('overall');
-          return;
-        }
-        const btn = e.target.closest('.camp-btn');
-        if (!btn || state.campCompleted) return;
-        const type = btn.dataset.camp;
-        const team = state.athletes.filter(a => a.nation === state.userNation);
-        if (type === 'ski') {
-          team.forEach(a => { a.speed = Math.min(99, a.speed + 2); a.stamina = Math.min(99, a.stamina + 1); });
-          addNews('event', 'Передсезонний збір: Лижна база', `${NATIONS[state.userNation].flag} Збірна провела потужний збір на лижні (+2 Хід, +1 Витривалість).`, true);
-        } else if (type === 'shoot') {
-          team.forEach(a => { a.prone = Math.min(99, a.prone + 2); a.standing = Math.min(99, a.standing + 2); });
-          addNews('event', 'Передсезонний збір: Стрільба', `${NATIONS[state.userNation].flag} Збірна відпрацювала рубежі (+2 Лежачи, +2 Стоячи).`, true);
-        } else {
-          team.forEach(a => { a.composure = Math.min(99, a.composure + 2); a.form = Math.min(4, a.form + 2); a.fatigue = 0; });
-          addNews('event', 'Передсезонний збір: Тонус', `${NATIONS[state.userNation].flag} Збірна вийшла на пік форми (+2 Стійкість, +2 Форма).`, true);
-        }
-        state.campCompleted = true;
-        saveState();
-        renderTeamRoster();
-        renderStageHeader();
-        showToast('Передсезонний збір завершено!', 'success');
-      });
 
       document.getElementById('reserveSection').addEventListener('click', (e) => {
         const scoutBtn = e.target.closest('#scoutJuniorBtn');
@@ -8917,6 +9709,7 @@
         }
         const promBtn = e.target.closest('.promote-btn');
         if (promBtn && !promBtn.disabled) {
+          if (state.careerLeague === 'ibu') { showToast('👑 Виклик у Кубок світу вирішує головний тренер!', 'warn'); return; }
           const rId = promBtn.dataset.promoteAth;
           const userMembers = state.athletes.filter(a => a.nation === state.userNation);
           if (userMembers.length >= MAX_MAIN_SQUAD) {
@@ -8941,7 +9734,9 @@
         quotasEl.addEventListener('click', (e) => {
           const qBtn = e.target.closest('.quota-rest-btn');
           if (!qBtn) return;
-          const ath = state.athletes.find(a => a.id === qBtn.dataset.quotaRest);
+          const ath = (state.careerLeague === 'ibu'
+            ? (state.reserveAthletes || []).find(a => String(a.id) === String(qBtn.dataset.quotaRest))
+            : null) || state.athletes.find(a => String(a.id) === String(qBtn.dataset.quotaRest));
           if (!ath) return;
           if (ath.rested) {
             const q = getNationQuota(state.userNation).wc;
