@@ -2643,13 +2643,14 @@
         `;
       }
       const activeCount = userMembers.filter(a => !a.rested).length;
+      const qTag = isIbuCareer ? 'IBU' : 'КС';
       const nextTierMsg = uq.rank <= 5
         ? 'Максимальна квота IBU!'
         : uq.rank <= 10
-          ? 'До +1 квоти КС (6): увійти в топ-5 Кубка націй'
+          ? `До +1 квоти ${qTag} (6): увійти в топ-5 Кубка націй`
           : uq.rank <= 17
-            ? 'До +1 квоти КС (5): увійти в топ-10 Кубка націй'
-            : 'До +1 квоти КС (4): увійти в топ-17 Кубка націй';
+            ? `До +1 квоти ${qTag} (5): увійти в топ-10 Кубка націй`
+            : `До +1 квоти ${qTag} (4): увійти в топ-17 Кубка націй`;
 
       const allSorted = Object.keys(NATIONS).sort((a, b) => (ranks[a] || 99) - (ranks[b] || 99));
 
@@ -2661,13 +2662,13 @@
               <p class="text-[11px] text-slate-400">За підсумком минулого Кубка націй: <strong class="text-white">#${uq.rank}</strong> (${uq.tier})</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <div class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/30 text-center">
-                <div class="text-[9px] font-bold text-sky-300 uppercase">КС старт</div>
-                <div class="text-sm font-black text-white tabular-nums">${activeCount}/${uq.wc}</div>
+              <div class="px-2.5 py-1.5 rounded-xl ${isIbuCareer ? 'bg-emerald-500/20 border-emerald-400/30' : 'bg-sky-500/20 border-sky-400/30'} border text-center">
+                <div class="text-[9px] font-bold ${isIbuCareer ? 'text-emerald-300' : 'text-sky-300'} uppercase">${isIbuCareer ? 'IBU старт' : 'КС старт'}</div>
+                <div class="text-sm font-black text-white tabular-nums">${activeCount}/${isIbuCareer ? uq.ibuStart : uq.wc}</div>
               </div>
-              <div class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-center">
-                <div class="text-[9px] font-bold text-emerald-300 uppercase">IBU</div>
-                <div class="text-sm font-black text-white tabular-nums">${uq.ibuStart} <span class="text-[10px] text-slate-400">(${uq.ibuReg})</span></div>
+              <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-center">
+                <div class="text-[9px] font-bold text-slate-300 uppercase">${isIbuCareer ? 'Заявка IBU' : 'IBU'}</div>
+                <div class="text-sm font-black text-white tabular-nums">${isIbuCareer ? uq.ibuReg : `${uq.ibuStart} <span class="text-[10px] text-slate-400">(${uq.ibuReg})</span>`}</div>
               </div>
             </div>
           </div>
@@ -6036,6 +6037,26 @@
       syncPendingEventsDock();
     }
 
+    const DILEMMA_COSTS = {
+      press_criticism: { A: 15000 },
+      wax_test: { A: 25000 },
+      minor_cold: { B: 15000 },
+      ammo_batch: { A: 20000 },
+      altitude_camp: { A: 20000 },
+      rifle_service: { A: 18000 },
+      flight_delay: { A: 30000 },
+      poles_promo: { A: 12000 },
+      psychologist_visit: { A: 18000 },
+      massage_therapist: { A: 16000 },
+      hotel_upgrade: { A: 22000 },
+      wind_tunnel: { A: 14000 },
+      academy_talent_tip: { A: 14000 },
+      frozen_tracks: { A: 12000 },
+      nutritionist_plan: { A: 15000 },
+      bus_breakdown: { A: 16000 },
+      team_dinner: { A: 12000 }
+    };
+
     function renderDilemmaBanner() {
       const banner = document.getElementById('dilemmaBanner');
       if (!banner) return;
@@ -6044,8 +6065,19 @@
       if (!d) { state.pendingDilemma = null; banner.classList.add('hidden'); syncPendingEventsDock(); return; }
       document.getElementById('dilemmaTitle').textContent = d.title;
       document.getElementById('dilemmaText').textContent = d.text;
-      document.getElementById('dilemmaOptABtn').textContent = d.optA;
-      document.getElementById('dilemmaOptBBtn').textContent = d.optB;
+      const costs = DILEMMA_COSTS[d.id] || {};
+      const btnA = document.getElementById('dilemmaOptABtn');
+      const btnB = document.getElementById('dilemmaOptBBtn');
+      const poorA = (costs.A || 0) > state.budget;
+      const poorB = (costs.B || 0) > state.budget;
+      btnA.disabled = poorA;
+      btnB.disabled = poorB;
+      btnA.textContent = poorA ? `${d.optA} (не вистачає коштів)` : d.optA;
+      btnB.textContent = poorB ? `${d.optB} (не вистачає коштів)` : d.optB;
+      btnA.classList.toggle('opacity-50', poorA);
+      btnA.classList.toggle('cursor-not-allowed', poorA);
+      btnB.classList.toggle('opacity-50', poorB);
+      btnB.classList.toggle('cursor-not-allowed', poorB);
       banner.classList.remove('hidden');
       syncPendingEventsDock();
     }
@@ -7517,8 +7549,7 @@
         else if (indTaken) actionHtml = `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[9px] font-black text-slate-400 whitespace-nowrap">ГАЛУЗЬ ЗАЙНЯТА</span>`;
         else if (noSlots) actionHtml = `<span class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[9px] font-black text-slate-400 whitespace-nowrap">МІСЦЬ НЕМАЄ</span>`;
         else {
-          const canReq = state.sponsorRequestsLeft > 0;
-          actionHtml = `<button type="button" data-partner-req="${p.id}" ${canReq ? '' : 'disabled'} class="partner-req-btn px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap transition ${canReq ? 'bg-sky-600 hover:bg-sky-500 text-white' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">Запит</button>`;
+          actionHtml = `<button type="button" data-partner-req="${p.id}" class="partner-req-btn px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold whitespace-nowrap transition bg-sky-600 hover:bg-sky-500 text-white">Підписати</button>`;
         }
 
         return `
@@ -7548,7 +7579,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-white">Спонсори</h3>
-              <div class="text-[10px] text-slate-400">Репутація <strong class="text-sky-300">${rep}</strong> • Запитів: <strong class="text-amber-300">${state.sponsorRequestsLeft}/6</strong></div>
+              <div class="text-[10px] text-slate-400">Репутація <strong class="text-sky-300">${rep}</strong> • Вільний вибір партнерів</div>
             </div>
             <div class="text-right">
               <div class="text-base font-black text-emerald-300 tabular-nums">€${Math.round(totalAnnual / 1000)} тис.</div>
@@ -7599,17 +7630,8 @@
       box.querySelectorAll('.partner-req-btn').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.partnerReq;
         const p = PARTNER_CATALOG.find(x => x.id === id);
-        if (!p || state.sponsorRequestsLeft <= 0) return;
-        state.sponsorRequestsLeft -= 1;
+        if (!p) return;
         const dots = getPartnerInterestDots(p, rep);
-        const chance = dots === 5 ? 0.95 : dots === 4 ? 0.80 : dots === 3 ? 0.58 : dots === 2 ? 0.30 : 0.12;
-        if (Math.random() > chance) {
-          state.partnerDeclined.push(p.id);
-          saveState();
-          renderPartnersBoard();
-          showToast(`${p.name} відхилив запит (репутації замало).`, 'warn');
-          return;
-        }
         const annual = Math.round((p.minFee + Math.random() * (p.maxFee - p.minFee)) / 1000) * 1000;
         const upfront = Math.round(annual * 0.5);
         state.partners.push({
@@ -8405,8 +8427,28 @@
             act ? (isIbu ? 'border-emerald-500 bg-emerald-500/15' : 'border-sky-500 bg-sky-500/15') : 'border-slate-700 bg-slate-900/80 hover:border-slate-500'
           }`;
         });
+        if (!window._setupIbuPoolCache) window._setupIbuPoolCache = {};
+        if (setupPendingLeague === 'ibu' && !window._setupIbuPoolCache[setupPendingGender]) {
+          const existing = setupPendingGender === 'women' ? state.ibuCupWomen : state.ibuCupMen;
+          const base = (Array.isArray(existing) && existing.length > 0)
+            ? [...existing]
+            : createInitialIbuCupPool(setupPendingGender);
+          // Додаємо команду поточної нації для превʼю, щоб не показувало 0 атл.
+          if (state.userNation && !base.some(a => a.nation === state.userNation)) {
+            const ownRes = setupPendingGender === 'women' ? (state.reserveWomen || []) : (state.reserveMen || []);
+            if (ownRes.length) {
+              base.push(...ownRes);
+            } else {
+              const qOwn = getNationQuota(state.userNation, setupPendingGender);
+              for (let i = 0; i < (qOwn.ibuStart || 4); i++) {
+                base.push(makeIbuCupAthlete(state.userNation, 9000 + i, setupPendingGender, qOwn.rank || 10));
+              }
+            }
+          }
+          window._setupIbuPoolCache[setupPendingGender] = base;
+        }
         const pool = setupPendingLeague === 'ibu'
-          ? createInitialIbuCupPool(setupPendingGender)
+          ? window._setupIbuPoolCache[setupPendingGender]
           : (setupPendingGender === 'women' ? createInitialWomenAthletes() : createInitialAthletes());
         const playableCodes = ['UKR', 'NOR', 'FRA', 'SWE', 'GER', 'ITA', 'CZE', 'SUI', 'FIN', 'USA', 'AUT', 'POL', 'SLO', 'SVK', 'EST'];
         document.getElementById('setupNationsGrid').innerHTML = playableCodes.map(code => {
@@ -8771,6 +8813,11 @@
       function resolveDilemma(choice) {
         if (!state.pendingDilemma) return;
         const dId = state.pendingDilemma;
+        const reqCost = (DILEMMA_COSTS[dId] && DILEMMA_COSTS[dId][choice]) || 0;
+        if (reqCost > 0 && state.budget < reqCost) {
+          showToast(`Недостатньо коштів (потрібно €${formatMoney(reqCost)})!`, 'warn');
+          return;
+        }
         const userMembers = state.careerLeague === 'ibu' && (state.reserveAthletes || []).length
           ? state.reserveAthletes
           : state.athletes.filter(a => a.nation === state.userNation);
@@ -9561,13 +9608,17 @@
         }
         const restBtn = e.target.closest('.rest-btn');
         if (restBtn) {
-          const ath = state.athletes.find(a => a.id === restBtn.dataset.restAth);
+          const ath = (state.careerLeague === 'ibu'
+            ? (state.reserveAthletes || []).find(a => String(a.id) === String(restBtn.dataset.restAth))
+            : null) || state.athletes.find(a => String(a.id) === String(restBtn.dataset.restAth));
           if (ath) {
             if (ath.rested) {
-              const q = getNationQuota(state.userNation).wc;
-              const activeCnt = state.athletes.filter(a => a.nation === state.userNation && !a.rested).length;
+              const isIbu = state.careerLeague === 'ibu';
+              const _qObj = getNationQuota(state.userNation); const q = isIbu ? _qObj.ibuStart : _qObj.wc;
+              const pool = isIbu ? (state.reserveAthletes || []) : state.athletes.filter(a => a.nation === state.userNation);
+              const activeCnt = pool.filter(a => !a.rested).length;
               if (activeCnt >= q) {
-                showToast(`Квота КС вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
+                showToast(`Квота ${isIbu ? 'IBU' : 'КС'} вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
                 return;
               }
             }
@@ -9739,10 +9790,12 @@
             : null) || state.athletes.find(a => String(a.id) === String(qBtn.dataset.quotaRest));
           if (!ath) return;
           if (ath.rested) {
-            const q = getNationQuota(state.userNation).wc;
-            const activeCnt = state.athletes.filter(a => a.nation === state.userNation && !a.rested).length;
+            const isIbu = state.careerLeague === 'ibu';
+            const _qObj = getNationQuota(state.userNation); const q = isIbu ? _qObj.ibuStart : _qObj.wc;
+            const pool = isIbu ? (state.reserveAthletes || []) : state.athletes.filter(a => a.nation === state.userNation);
+            const activeCnt = pool.filter(a => !a.rested).length;
             if (activeCnt >= q) {
-              showToast(`Квота КС вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
+              showToast(`Квота ${isIbu ? 'IBU' : 'КС'} вичерпана (${activeCnt}/${q})! Спершу зніміть когось зі старту.`, 'warn');
               return;
             }
           }
