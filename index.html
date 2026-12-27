@@ -64,7 +64,7 @@
     }
     #modalOverlay, #startMenuOverlay, #setupOverlay {
       padding-top: max(3.25rem, calc(env(safe-area-inset-top, 0px) + var(--tg-safe-area-top, 0px) + 2.75rem));
-      padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + var(--tg-safe-area-bottom, 0px) + 0.75rem));
     }
   </style>
 </head>
@@ -296,19 +296,7 @@
           <p id="focusAthleteStats" class="text-[11px] text-slate-400 leading-snug"></p>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 pt-1 border-t border-slate-800/70">
-          <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80 flex flex-col justify-between min-w-0">
-            <div class="flex items-center justify-between gap-1 px-0.5 mb-0.5">
-              <span class="text-[9px] font-extrabold uppercase text-slate-400 whitespace-nowrap">❄️ Мазь</span>
-              <span id="waxRecBadge" class="text-[9px] font-extrabold text-emerald-400 whitespace-nowrap truncate"></span>
-            </div>
-            <select id="waxSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
-              <option value="arctic" class="bg-slate-950">Арктика</option>
-              <option value="cold" class="bg-slate-950">Холод</option>
-              <option value="universal" class="bg-slate-950">Універсал</option>
-              <option value="wet" class="bg-slate-950">Волога</option>
-            </select>
-          </div>
+        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-800/70">
           <div class="bg-slate-950/80 rounded-xl p-1.5 border border-slate-800/80 flex flex-col justify-between min-w-0">
             <div class="text-[9px] font-extrabold uppercase text-slate-400 px-0.5 mb-0.5 whitespace-nowrap">⚡ Темп</div>
             <select id="initialPaceSelect" class="w-full bg-transparent text-[11px] font-bold text-white focus:outline-none px-0.5 truncate">
@@ -361,8 +349,32 @@
               </div>
             </div>
 
-            <div class="relative w-full h-56 sm:h-64 rounded-xl overflow-hidden bg-slate-950 border border-slate-800/90 shadow-inner">
+            <div class="relative w-full h-64 sm:h-80 rounded-xl overflow-hidden bg-slate-950 border border-slate-800/90 shadow-inner">
               <canvas id="raceCanvas" class="w-full h-full block"></canvas>
+              <div class="absolute bottom-2 left-2 z-10 flex items-center gap-1 p-0.5 rounded-lg bg-slate-950/85 backdrop-blur-sm border border-slate-700/80">
+                <button type="button" data-cam="overview" class="cam-mode-btn px-2 py-1 rounded-md text-[10px] font-extrabold bg-sky-600 text-white transition">🗺️ Огляд</button>
+                <button type="button" data-cam="leader" class="cam-mode-btn px-2 py-1 rounded-md text-[10px] font-extrabold text-slate-300 hover:text-white transition">👑 Лідер</button>
+                <button type="button" data-cam="focus" class="cam-mode-btn px-2 py-1 rounded-md text-[10px] font-extrabold text-slate-300 hover:text-white transition">🎯 Мій</button>
+              </div>
+            </div>
+
+            <!-- Quick switcher for user's athletes -->
+            <div id="myAthletesBar" class="hidden flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-thin"></div>
+
+            <!-- Compact Live Shooting Range Strip (only athletes currently shooting) -->
+            <div id="liveRangeBoard" class="hidden rounded-xl bg-slate-950/90 border border-sky-500/30 px-2.5 py-1.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>
+                  <span>Рубіж зараз</span>
+                  <span id="liveRangeCount" class="text-[10px] font-bold text-slate-400 normal-case"></span>
+                </span>
+                <div class="flex items-center gap-1">
+                  <button type="button" id="rangeFilterMineBtn" class="px-1.5 py-0.5 rounded text-[9px] font-extrabold border border-slate-700 text-slate-400 hover:text-white transition">Мої</button>
+                  <button type="button" id="rangeFilterAllBtn" class="px-1.5 py-0.5 rounded text-[9px] font-extrabold border border-sky-500/60 bg-sky-600/30 text-sky-200 transition">Всі</button>
+                </div>
+              </div>
+              <div id="liveRangeList" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-thin"></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -376,17 +388,6 @@
             </div>
           </div>
 
-          <!-- Split Checkpoints -->
-          <div class="panel rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                <i data-lucide="timer" class="w-4 h-4 text-sky-400"></i>
-                <span>Відмітки на позначках</span>
-              </h3>
-              <span id="focusSplitLabel" class="text-xs font-bold text-amber-300"></span>
-            </div>
-            <div id="focusSplitsBar" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center"></div>
-          </div>
         </div>
 
         <!-- Right 5 cols: Live Protocol -->
@@ -412,6 +413,18 @@
             <button type="button" id="lbQuickNextBtn" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-extrabold transition">➡️ Далі</button>
           </div>
         </div>
+      </div>
+
+      <!-- Split Checkpoints (below Live Protocol so Protocol is immediately visible on mobile) -->
+      <div class="panel rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Відмітки на позначках</span>
+          </h3>
+          <span id="focusSplitLabel" class="text-[11px] font-bold text-amber-300 truncate"></span>
+        </div>
+        <div id="focusSplitsBar" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-1.5 text-center"></div>
       </div>
     </section>
 
@@ -698,52 +711,54 @@
   </div>
 
   <!-- Career Setup Modal -->
-  <div id="setupOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-    <div class="panel-accent rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-5 border border-sky-500/40 shadow-2xl">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg">
+  <div id="setupOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center px-3 pt-[calc(env(safe-area-inset-top,0px)+var(--tg-safe-area-top,0px)+0.75rem)] pb-[calc(env(safe-area-inset-bottom,0px)+var(--tg-safe-area-bottom,0px)+1rem)] sm:p-4">
+    <div class="panel-accent rounded-2xl max-w-2xl w-full max-h-full flex flex-col overflow-hidden p-4 sm:p-6 gap-3.5 border border-sky-500/40 shadow-2xl">
+      <div class="shrink-0 flex items-center gap-3">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg">
           <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
         </div>
-        <div>
-          <h3 class="text-lg sm:text-xl font-black text-white">Нова кар'єра менеджера IBU</h3>
-          <p class="text-xs text-slate-300">Оберіть категорію (чоловіки чи жінки) та національну збірну</p>
+        <div class="min-w-0">
+          <h3 class="text-base sm:text-xl font-black text-white leading-tight">Нова кар'єра менеджера IBU</h3>
+          <p class="text-[11px] text-slate-300">Оберіть категорію, лігу та національну збірну</p>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">1. Оберіть тур</label>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" data-setup-gender="men" class="setup-gender-btn p-3.5 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-left transition">
-            <div class="text-sm font-black text-white">👨 Чоловічий тур</div>
-            <div class="text-[11px] text-slate-300 mt-0.5">110+ біатлоністів • 20 км, 10 км</div>
-          </button>
-          <button type="button" data-setup-gender="women" class="setup-gender-btn p-3.5 rounded-xl border-2 border-slate-700 bg-slate-900/80 text-left transition hover:border-slate-500">
-            <div class="text-sm font-black text-white">👩 Жіночий тур</div>
-            <div class="text-[11px] text-slate-300 mt-0.5">100+ біатлоністок • 15 км, 7.5 км</div>
-          </button>
+      <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin space-y-3.5 pr-0.5">
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">1. Оберіть тур</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-setup-gender="men" class="setup-gender-btn p-2.5 sm:p-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-left transition">
+              <div class="text-xs sm:text-sm font-black text-white">👨 Чоловічий тур</div>
+              <div class="text-[10px] text-slate-300 mt-0.5">110+ біатлоністів • 20 км, 10 км</div>
+            </button>
+            <button type="button" data-setup-gender="women" class="setup-gender-btn p-2.5 sm:p-3 rounded-xl border-2 border-slate-700 bg-slate-900/80 text-left transition hover:border-slate-500">
+              <div class="text-xs sm:text-sm font-black text-white">👩 Жіночий тур</div>
+              <div class="text-[10px] text-slate-300 mt-0.5">100+ біатлоністок • 15 км, 7.5 км</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">2. Оберіть лігу</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-setup-league="wc" class="setup-league-btn p-2.5 sm:p-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-left transition">
+              <div class="text-xs sm:text-sm font-black text-white">🏆 Кубок світу</div>
+              <div class="text-[10px] text-slate-300 mt-0.5">Головний тренер збірної</div>
+            </button>
+            <button type="button" data-setup-league="ibu" class="setup-league-btn p-2.5 sm:p-3 rounded-xl border-2 border-slate-700 bg-slate-900/80 text-left transition hover:border-slate-500">
+              <div class="text-xs sm:text-sm font-black text-emerald-300">🎓 Кубок IBU</div>
+              <div class="text-[10px] text-slate-300 mt-0.5">Резерв • тренер КС над вами</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">3. Оберіть збірну</label>
+          <div id="setupNationsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">2. Оберіть лігу</label>
-        <div class="grid grid-cols-2 gap-3">
-          <button type="button" data-setup-league="wc" class="setup-league-btn p-3 rounded-xl border-2 border-sky-500 bg-sky-500/15 text-left transition">
-            <div class="text-xs sm:text-sm font-black text-white">🏆 Кубок світу</div>
-            <div class="text-[10px] text-slate-300 mt-0.5">Головний тренер збірної</div>
-          </button>
-          <button type="button" data-setup-league="ibu" class="setup-league-btn p-3 rounded-xl border-2 border-slate-700 bg-slate-900/80 text-left transition hover:border-slate-500">
-            <div class="text-xs sm:text-sm font-black text-emerald-300">🎓 Кубок IBU</div>
-            <div class="text-[10px] text-slate-300 mt-0.5">Резерв • тренер КС над вами</div>
-          </button>
-        </div>
-      </div>
-
-      <div class="space-y-2">
-        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400">3. Оберіть збірну</label>
-        <div id="setupNationsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto scrollbar-thin pr-1"></div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
+      <div class="shrink-0 flex items-center justify-end gap-2 pt-2.5 border-t border-slate-800/80">
         <button id="setupCancelBtn" class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold">Скасувати</button>
         <button id="setupStartBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg">Почати сезон 2026/27</button>
       </div>
@@ -802,7 +817,8 @@
       ROU: { code: 'ROU', name: 'Румунія', flag: '🇷🇴', color: '#ca8a04', playable: false },
       SVK: { code: 'SVK', name: 'Словаччина', flag: '🇸🇰', color: '#2563eb', playable: false },
       MDA: { code: 'MDA', name: 'Молдова', flag: '🇲🇩', color: '#4f46e5', playable: false },
-      CHN: { code: 'CHN', name: 'Китай', flag: '🇨🇳', color: '#be123c', playable: false }
+      CHN: { code: 'CHN', name: 'Китай', flag: '🇨🇳', color: '#be123c', playable: true },
+      JPN: { code: 'JPN', name: 'Японія', flag: '🇯🇵', color: '#e11d48', playable: true }
     };
 
     const REGEN_NAMES = {
@@ -848,6 +864,7 @@
       BEL: [['Артур', 'Луїс', 'Ноа', 'Люка', 'Лєо', 'Віктор', 'Жюль', 'Філіпп', 'Мілан', 'Адам'], ['Пеетерс', 'Янссенс', 'Маес', 'Якобс', 'Мертенс', 'Віллемс', 'Клес', 'Гус', 'Вутерс', 'Де Вріс']],
       MDA: [['Олександр', 'Сергій', 'Андрій', 'Іон', 'Раду', 'Дан', 'Міхай', 'Максим', 'Олег', 'Віктор'], ['Русу', 'Попа', 'Мунтяну', 'Лунгу', 'Кептару', 'Сірбу', 'Морару', 'Гросу', 'Боцан', 'Чобану']],
       CHN: [['Вей', 'Цзюнь', 'Лі', 'Чен', 'Хао', 'Фан', 'Сян', 'Юй', 'Мін', 'Чжень'], ['Ван', 'Чжан', 'Лю', 'Чень', 'Ян', 'Чжао', 'Хуан', 'Чжоу', 'У', 'Сюй']],
+      JPN: [['Кенто', 'Харуто', 'Сота', 'Рен', 'Юто', 'Дайкі', 'Кадзукі', 'Такумі', 'Шота', 'Рьома'], ['Танака', 'Сато', 'Судзукі', 'Такахасі', 'Ватанабе', 'Іто', 'Ямамото', 'Накамура', 'Кобаясі', 'Като']],
       DEFAULT: [['Алекс', 'Давід', 'Мартін', 'Томас', 'Лука', 'Ян', 'Роберт', 'Стефан', 'Олівер', 'Філіп'], ['Новак', 'Ковач', 'Міллер', 'Петров', 'Сміт', 'Гофман', 'Бергер', 'Ланг', 'Гансен', 'Вебер']]
     };
 
@@ -894,6 +911,7 @@
       BEL: [['Емма', 'Олівія', 'Міла', 'Луїза', 'Аліс', 'Елена', 'Шарлотта', 'Клое', 'Ліна', 'Нор'], ['Пеетерс', 'Янссенс', 'Маес', 'Якобс', 'Мертенс', 'Віллемс', 'Клес', 'Гус', 'Вутерс', 'Де Вріс']],
       MDA: [['Анастасія', 'Марія', 'Александра', 'Софія', 'Дар’я', 'Вікторія', 'Ірина', 'Олена', 'Валерія', 'Крістіна'], ['Русу', 'Попа', 'Мунтяну', 'Лунгу', 'Кептару', 'Сірбу', 'Морару', 'Гросу', 'Боцан', 'Чобану']],
       CHN: [['Мей', 'Лінь', 'Юй', 'Сяо', 'Цзя', 'Вень', 'Ін', 'Фей', 'Нін', 'Чжень'], ['Ван', 'Чжан', 'Лю', 'Чень', 'Ян', 'Чжао', 'Хуан', 'Чжоу', 'У', 'Сюй']],
+      JPN: [['Фуюко', 'Аой', 'Сарі', 'Юкі', 'Хіна', 'Місакі', 'Ріна', 'Ая', 'Юна', 'Сакура'], ['Танака', 'Сато', 'Судзукі', 'Такахасі', 'Ватанабе', 'Іто', 'Ямамото', 'Накамура', 'Кобаясі', 'Като']],
       DEFAULT: [['Анна', 'Єва', 'Лара', 'Ніна', 'Клара', 'Сара', 'Міа', 'Елена', 'Юлія', 'Ліза'], ['Новак', 'Ковач', 'Міллер', 'Петрова', 'Сміт', 'Гофман', 'Бергер', 'Ланг', 'Гансен', 'Вебер']]
     };
 
@@ -1087,6 +1105,10 @@
         ['sui5', 'Сандро Бовізі', 'SUI', 29, 71, 74, 72, 72, 71, 75],
         ['usa5', 'Джейк Браун', 'USA', 34, 73, 73, 71, 74, 72, 74],
         ['lat4', 'Едгарс Місе', 'LAT', 28, 67, 72, 69, 69, 68, 72],
+        ['jpn1', 'Косуке Одзакі', 'JPN', 33, 72, 75, 72, 74, 73, 75],
+        ['jpn2', 'Мікіто Тачізакі', 'JPN', 31, 70, 74, 71, 72, 71, 74],
+        ['jpn3', 'Кійоміса Цукумо', 'JPN', 24, 67, 71, 68, 69, 68, 77],
+        ['jpn4', 'Рьома Абе', 'JPN', 21, 64, 69, 66, 66, 67, 78],
         ['pol4', 'Марцін Завул', 'POL', 24, 68, 71, 68, 69, 68, 75],
         ['ltu4', 'Нікіта Романов', 'LTU', 24, 64, 70, 67, 67, 66, 72],
         ['bel4', 'Марек Мацкелс', 'BEL', 26, 65, 70, 67, 67, 67, 72],
@@ -1259,6 +1281,10 @@
         ['wmda4', 'Олена Гордєєва', 'MDA', 25, 58, 65, 62, 61, 62, 67],
         ['wlat3', 'Саніта Буліня', 'LAT', 25, 66, 70, 67, 67, 66, 73],
         ['wlat4', 'Сандра Буліня', 'LAT', 25, 65, 69, 66, 66, 65, 72],
+        ['wjpn1', 'Фуюко Тачізакі', 'JPN', 34, 74, 77, 74, 76, 75, 76],
+        ['wjpn2', 'Аой Сато', 'JPN', 25, 68, 72, 69, 70, 70, 77],
+        ['wjpn3', 'Сарі Маеда', 'JPN', 32, 69, 71, 68, 71, 70, 72],
+        ['wjpn4', 'Юкі Танака', 'JPN', 21, 65, 70, 67, 67, 68, 79],
         ['wltu2', 'Лідія Жураускайте', 'LTU', 27, 63, 70, 67, 66, 66, 71],
         ['wltu3', 'Наталія Кочергіна', 'LTU', 41, 61, 68, 65, 62, 66, 65],
         ['wrou2', 'Олена Чиркова', 'ROU', 32, 62, 69, 66, 64, 66, 67],
@@ -1292,6 +1318,21 @@
       return Math.abs(h);
     }
 
+    const ATHLETE_TRAITS = {
+      clutch:       { icon: '🎯', name: 'Холодна голова', desc: '+1.5 влучності на останньому рубежі', cls: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/35' },
+      finisher:     { icon: '🏁', name: 'Фінішер',        desc: '+1.0% ходу на фінішному колі', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35' },
+      cold_lover:   { icon: '❄️', name: 'Морозний',       desc: '+0.7% ходу при температурі ≤ -6°C', cls: 'bg-sky-500/20 text-sky-200 border-sky-400/35' },
+      wind_tamer:   { icon: '💨', name: 'Гроза вітру',    desc: '-20% штрафу від вітру на стрільбі', cls: 'bg-cyan-500/20 text-cyan-200 border-cyan-400/35' },
+      iron_lungs:   { icon: '🫁', name: 'Залізні легені', desc: '-15% накопичення втоми після гонки', cls: 'bg-teal-500/20 text-teal-200 border-teal-400/35' },
+      fast_trigger: { icon: '⚡', name: 'Скоростріл',     desc: '-1.4 с часу на кожному рубежі', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/35' },
+      climber:      { icon: '⛰️', name: 'Гірський король', desc: '+0.8% ходу на підйомах', cls: 'bg-violet-500/20 text-violet-200 border-violet-400/35' },
+      fragile:      { icon: '😓', name: 'Схильний до втоми', desc: '+12% втоми після гонки', cls: 'bg-rose-500/20 text-rose-200 border-rose-400/35' }
+    };
+    const ATHLETE_TRAIT_KEYS = Object.keys(ATHLETE_TRAITS);
+    function hasTrait(a, key) {
+      return !!(a && Array.isArray(a.traits) && a.traits.includes(key));
+    }
+
     function ensureAthleteStats(a) {
       if (!a) return a;
       if (typeof a.composure !== 'number') a.composure = Math.max(42, Math.min(99, Math.round(((a.prone || 70) + (a.standing || 70)) / 2)));
@@ -1309,6 +1350,24 @@
         const base = (a.speed || 70) * 0.55 + (a.stamina || 70) * 0.45;
         const delta = (_statHash(a.id, 'cl') % 13) - 6;
         a.climbing = Math.max(42, Math.min(99, Math.round(base + delta)));
+      }
+      if (!Array.isArray(a.traits)) {
+        const h0 = _statHash(a.id || a.name, 'tr0');
+        const h1 = _statHash(a.id || a.name, 'tr1');
+        const h2 = _statHash(a.id || a.name, 'tr2');
+        const posPool = ['clutch', 'finisher', 'cold_lover', 'wind_tamer', 'iron_lungs', 'fast_trigger', 'climber'];
+        const picked = [];
+        const youngBlank = (a.age || 25) <= 22 && (h0 % 2 === 0);
+        const anyBlank = h0 % 3 === 0;
+        if (!youngBlank && !anyBlank) {
+          if (h1 % 11 === 0) picked.push('fragile');
+          else picked.push(posPool[h1 % posPool.length]);
+          if (h2 % 4 === 0 && picked.length < 2) {
+            const second = posPool[h2 % posPool.length];
+            if (!picked.includes(second)) picked.push(second);
+          }
+        }
+        a.traits = picked;
       }
       return a;
     }
@@ -2759,8 +2818,13 @@
 
     function getStaffRating(roleKey) {
       const p = state.staffProfiles && state.staffProfiles[roleKey];
-      if (!p || p.vacant) return 0;
-      return Math.max(0, Math.min(99, Number(p.rating) || 60));
+      if (p) {
+        if (p.vacant) return 0;
+        return Math.max(0, Math.min(99, Number(p.rating) || 60));
+      }
+      const lvl = (state.staff && Number(state.staff[roleKey])) || 0;
+      if (lvl > 0) return Math.min(99, 52 + lvl * 8);
+      return 0;
     }
 
     function getStaffRatingRatio(roleKey) {
@@ -3127,11 +3191,11 @@
         let startDelay = 0;
         if (cfg.discipline === 'pursuit' && state.lastSprintResults) {
           const found = state.lastSprintResults.find(r => r.id === ath.id);
-          startDelay = found ? Math.max(0, found.time - state.lastSprintResults[0].time) : idx * 2;
+          startDelay = found ? Math.max(0, found.time - state.lastSprintResults[0].time) : idx * 30;
         } else if (cfg.discipline === 'pursuit') {
-          startDelay = idx * 2;
+          startDelay = idx * 30;
         } else if (cfg.discipline === 'sprint' || cfg.discipline === 'individual') {
-          startDelay = idx * 1.5;
+          startDelay = idx * 30;
         }
 
         return {
@@ -3296,12 +3360,22 @@
       lucide.createIcons();
     }
 
+    function rollAutoWaxDiff() {
+      const r = getStaffRating('wax');
+      const roll = Math.random() * 100;
+      if (r <= 0) return roll < 40 ? 1 : roll < 80 ? 2 : 3;
+      if (r >= 88) return roll < 90 ? 0 : 1;
+      if (r >= 79) return roll < 78 ? 0 : roll < 99 ? 1 : 2;
+      if (r >= 69) return roll < 58 ? 0 : roll < 94 ? 1 : 2;
+      return roll < 35 ? 0 : roll < 80 ? 1 : 2;
+    }
+
     function startOrToggleRace() {
       AudioEngine.init();
       if (race.status === 'finished') return;
 
       if (race.status === 'idle') {
-        race.waxChoice = document.getElementById('waxSelect').value;
+        race.autoWaxDiff = rollAutoWaxDiff();
         race.grindChoice = document.getElementById('grindSelect')?.value || 'standard';
         race.shootingStrategy = document.getElementById('shootingStrategySelect').value;
         race.livePace = document.getElementById('initialPaceSelect').value;
@@ -3336,7 +3410,7 @@
         race.animFrameId = null;
       }
       if (race.status === 'idle') {
-        race.waxChoice = document.getElementById('waxSelect').value;
+        race.autoWaxDiff = rollAutoWaxDiff();
         race.grindChoice = document.getElementById('grindSelect')?.value || 'standard';
         race.shootingStrategy = document.getElementById('shootingStrategySelect').value;
         race.livePace = document.getElementById('initialPaceSelect').value;
@@ -3359,7 +3433,7 @@
       const realDt = Math.min((now - race.lastFrameTime) / 1000, 0.08);
       race.lastFrameTime = now;
 
-      const simDt = realDt * 24 * race.speedMult;
+      const simDt = realDt * 6 * race.speedMult;
       stepSimulation(simDt);
       drawRaceCanvas();
 
@@ -3454,7 +3528,7 @@
         const isSnow = race.weatherEvent === 'snow';
         const isWetSnow = race.snowType === 'wet';
         if (p.nation === state.userNation) {
-          const waxDiff = getWaxDiff(race.waxChoice, optWax);
+          const waxDiff = typeof race.autoWaxDiff === 'number' ? race.autoWaxDiff : rollAutoWaxDiff();
           const baseByDiff = isSnow
             ? [1.016, 0.996, 0.976, 0.960]
             : [1.012, 1.000, 0.986, 0.972];
@@ -3496,6 +3570,11 @@
         const staminaFactor = 0.90 + 0.10 * Math.min(1, p.staminaLeft / 90);
         const lapFactor = p.lapFactors ? (p.lapFactors[p.boutsDone] || 1.0) : 1.0;
         const progNow = Math.min(1, p.distance / Math.max(1, cfg.distanceM));
+        let traitSpeedMult = 1.0;
+        if (progress > 0.78 && hasTrait(p.athlete, 'finisher')) traitSpeedMult *= 1.010;
+        if (curTempC <= -6 && hasTrait(p.athlete, 'cold_lover')) traitSpeedMult *= 1.007;
+        if (progress > 0.30 && progress < 0.75 && hasTrait(p.athlete, 'climber')) traitSpeedMult *= 1.008;
+        waxBonus *= traitSpeedMult;
         const clStat = typeof p.athlete.climbing === 'number' ? p.athlete.climbing : p.athlete.speed;
         const fsStat = typeof p.athlete.finishSprint === 'number' ? p.athlete.finishSprint : p.athlete.speed;
         const climbMult = (progNow >= 0.25 && progNow <= 0.70) ? (1 + (clStat - 75) * 0.0007) : 1.0;
@@ -3561,7 +3640,12 @@
             }
             const rsStat = typeof p.athlete.rangeSpeed === 'number' ? p.athlete.rangeSpeed : 75;
             const rsAdj = (80 - rsStat) * 0.14;
-            p.rangeTimer = Math.max(12, Math.min(34, 23.5 + stratTime + rsAdj + Math.random() * 4));
+            const baseRangeTime = Math.max(12, Math.min(34, 23.5 + stratTime + rsAdj + Math.random() * 4));
+            p.pendingBout = prepareBoutPlan(p, cfg, baseRangeTime);
+            const spareTime = (isRelayLike && p.pendingBout.spares > 0) ? (p.pendingBout.spares * 8.5) : 0;
+            p.rangeTimer = baseRangeTime + spareTime;
+            p.pendingBout.baseTime = baseRangeTime;
+            p.pendingBout.totalTime = p.rangeTimer;
           }
         }
 
@@ -3627,7 +3711,7 @@
       if (allFinished) finishRace();
     }
 
-    function resolveAutoBout(p, cfg) {
+    function prepareBoutPlan(p, cfg, totalTime) {
       const isRelayLike = isRelayDiscipline(cfg.discipline);
       const boutType = isRelayLike
         ? (p.boutsDone % 2 === 0 ? 'prone' : 'standing')
@@ -3636,10 +3720,12 @@
       const rawAcc = boutType === 'prone' ? p.athlete.prone : p.athlete.standing;
       const baseAcc = rawAcc + (boutType === 'prone' ? 4.2 : 3.2);
       const rifleId = p.nation === state.userNation ? (state.equipment?.rifle || 'base_rifle') : 'base_rifle';
-      const windMult = rifleId === 'steyr' ? 0.75 : 1.0;
+      const windMult = (rifleId === 'steyr' ? 0.75 : 1.0) * (hasTrait(p.athlete, 'wind_tamer') ? 0.80 : 1.0);
       const windPenalty = race.wind * (boutType === 'prone' ? 0.55 : 0.90) * windMult;
       const hrPenalty = Math.max(0, (p.heartRate - 160) * 0.14);
-      const composureBonus = (p.athlete.composure - 78) * 0.12;
+      const isLastBout = p.boutsDone === (cfg.bouts || 2) - 1;
+      const traitAccBonus = (isLastBout && hasTrait(p.athlete, 'clutch')) ? 1.5 : 0;
+      const composureBonus = (p.athlete.composure - 78) * 0.12 + traitAccBonus;
 
       let stratAcc = 0;
       let coachBonus = 0;
@@ -3647,7 +3733,6 @@
         if (race.shootingStrategy === 'careful') stratAcc = 2.6;
         else if (race.shootingStrategy === 'fast') stratAcc = -3.2;
         const rifleAcc = rifleId === 'anschutz' ? 0.6 : 0;
-        if (rifleId === 'anschutz') p.timeSec = Math.max(0, p.timeSec - 0.5);
         const _se = getStaffEffects(); coachBonus = _se.shootingAcc + _se.psychAcc + rifleAcc;
       } else {
         const tierStr = getNationStrength(p.nation);
@@ -3658,25 +3743,48 @@
 
       const hitProb = Math.max(0.55, Math.min(0.985, (baseAcc - windPenalty - hrPenalty + composureBonus + stratAcc + coachBonus) / 100));
 
+      const shots = [];
       let hits = 0;
       for (let i = 0; i < 5; i++) {
-        if (Math.random() < hitProb) hits++;
+        const hit = Math.random() < hitProb;
+        shots.push(hit);
+        if (hit) hits++;
       }
 
       let misses = 5 - hits;
       let spares = 0;
+      const spareHits = [];
 
       if (isRelayLike && misses > 0) {
         let remaining = misses;
         for (let s = 0; s < 3 && remaining > 0; s++) {
           spares++;
-          p.timeSec += 8.5;
-          p.rangeTimeSec += 8.5;
-          if (Math.random() < hitProb * 0.96) remaining--;
+          const sh = Math.random() < hitProb * 0.96;
+          spareHits.push(sh);
+          if (sh) remaining--;
         }
         misses = remaining;
       }
 
+      return { boutType, shots, spares, spareHits, misses, totalTime: Math.max(1, totalTime || 22) };
+    }
+
+    function resolveAutoBout(p, cfg) {
+      const isRelayLike = isRelayDiscipline(cfg.discipline);
+      const rifleId = p.nation === state.userNation ? (state.equipment?.rifle || 'base_rifle') : 'base_rifle';
+      if (hasTrait(p.athlete, 'fast_trigger')) p.timeSec = Math.max(0, p.timeSec - 1.4);
+      if (p.nation === state.userNation && rifleId === 'anschutz') p.timeSec = Math.max(0, p.timeSec - 0.5);
+
+      const hadPlan = Boolean(p.pendingBout);
+      const plan = p.pendingBout || prepareBoutPlan(p, cfg, 22);
+      const misses = plan.misses;
+      const spares = plan.spares;
+      if (!hadPlan && isRelayLike && spares > 0) {
+        p.timeSec += spares * 8.5;
+        p.rangeTimeSec += spares * 8.5;
+      }
+
+      p.pendingBout = null;
       p.inRange = false;
       p.boutsDone++;
       p.misses += misses;
@@ -3738,7 +3846,8 @@
       ROU: ['#1d4ed8', '#facc15', '#dc2626'],
       BEL: ['#18181b', '#facc15', '#dc2626'],
       MDA: ['#1d4ed8', '#facc15', '#dc2626'],
-      CHN: ['#dc2626', '#facc15', '#991b1b']
+      CHN: ['#dc2626', '#facc15', '#991b1b'],
+      JPN: ['#f8fafc', '#e11d48', '#1e293b']
     };
 
     function buildBiathletePortraitSvg(ath) {
@@ -3868,7 +3977,7 @@
                 const missesSum = matched.reduce((s, x) => s + (Number(x.lp.misses) || 0), 0);
                 out.push({
                   cfg,
-                  series: cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС',
+                  series: state.careerLeague === 'ibu' ? 'IBU' : (cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС'),
                   isRelay: true,
                   legLabel: matched.length > 1 ? `Ет. ${matched.map(x => x.legNum).join(',')}` : `Етап ${matched[0].legNum}`,
                   pos: row.pos,
@@ -3884,7 +3993,7 @@
             if (row) {
               out.push({
                 cfg,
-                series: cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС',
+                series: state.careerLeague === 'ibu' ? 'IBU' : (cfg.isOlympic ? 'ОІ' : cfg.isWorldChamp ? 'ЧС' : 'КС'),
                 isRelay: false,
                 legLabel: '',
                 pos: row.pos,
@@ -3898,7 +4007,8 @@
         const iRes = ibuRes[cfg.id];
         if (Array.isArray(iRes) && !isRelayDiscipline(cfg.discipline)) {
           const iRow = iRes.find(r => r && !r.isRelay && r.id === ath.id);
-          if (iRow) {
+          const alreadyLogged = out.some(x => x.cfg && x.cfg.id === cfg.id && !x.isRelay);
+          if (iRow && !alreadyLogged) {
             out.push({
               cfg,
               series: 'IBU',
@@ -4124,6 +4234,7 @@
                   ${ath.isRegen ? '<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] font-extrabold">РЕГЕН</span>' : ''}
                 </div>
                 <div class="text-[10px] text-slate-400 mt-1">Потенціал: <strong class="text-emerald-300">${ath.pot}</strong></div>
+                ${(Array.isArray(ath.traits) && ath.traits.length) ? `<div class="space-y-1 mt-1.5"><div class="flex flex-wrap gap-1">${ath.traits.map(tk => { const tr = ATHLETE_TRAITS[tk]; return tr ? `<button type="button" onclick="showToast('${tr.icon} ${tr.name}: ${tr.desc}', 'info')" class="px-1.5 py-0.5 rounded-md border text-[9px] font-bold ${tr.cls}">${tr.icon} ${tr.name}</button>` : ''; }).join('')}</div><div class="text-[9px] text-slate-400 leading-snug">${ath.traits.map(tk => { const tr = ATHLETE_TRAITS[tk]; return tr ? `${tr.icon} ${tr.desc}` : ''; }).filter(Boolean).join(' • ')}</div></div>` : ''}
               </div>
 
               <div class="shrink-0 text-center">
@@ -4347,7 +4458,8 @@
           const ageMod = (p.athlete.age || 25) >= 31 ? 1.1 : (p.athlete.age || 25) <= 23 ? 0.92 : 1.0;
           const paceMod = p.pace === 'aggressive' ? 1.15 : p.pace === 'conservative' ? 0.88 : 1.0;
           const randMod = 0.92 + Math.random() * 0.16;
-          const fatigueGain = Math.max(8, Math.round(baseFatigue * stamMod * ageMod * paceMod * randMod));
+          const traitFatMult = hasTrait(p.athlete, 'iron_lungs') ? 0.85 : hasTrait(p.athlete, 'fragile') ? 1.12 : 1.0;
+          const fatigueGain = Math.max(8, Math.round(baseFatigue * stamMod * ageMod * paceMod * randMod * traitFatMult));
           p.athlete.fatigue = Math.min(95, p.athlete.fatigue + fatigueGain);
           if (idx < 10) p.athlete.form = Math.min(4, p.athlete.form + 1);
           else if (idx > 45) p.athlete.form = Math.max(-3, p.athlete.form - 1);
@@ -4417,6 +4529,16 @@
           const aiRec = a.fatigue > 55 ? 24 : a.fatigue > 35 ? 18 : 14;
           a.fatigue = Math.max(0, a.fatigue - aiRec);
         }
+      });
+      (state.reserveAthletes || []).forEach(a => {
+        const restFocusBonus = a.trainFocus === 'rest' ? 6 : 0;
+        if (a.rested) { a.fatigue = Math.max(0, (a.fatigue || 0) - physioRecovery * 2.2 - restFocusBonus); a.rested = false; }
+        else a.fatigue = Math.max(0, (a.fatigue || 0) - physioRecovery * 0.55 - restFocusBonus);
+      });
+      (state.ibuCupAthletes || []).forEach(a => {
+        const curF = a.fatigue || 0;
+        const aiRec = curF > 55 ? 24 : curF > 35 ? 18 : 14;
+        a.fatigue = Math.max(0, curF - aiRec);
       });
 
       // Automatic focus-based training progression after every race
@@ -4870,10 +4992,37 @@
       showPostRaceModal(cfg, summary, earnedBudget, earnedTp, eventMsg);
     }
 
+    function tryUnlockAthleteTrait(a, logNews = false) {
+      if (!a) return null;
+      if (!Array.isArray(a.traits)) a.traits = [];
+      if (a.traits.length >= 2) return null;
+      const hasSuccess = (a.wins || 0) > 0 || (a.podiums || 0) > 0 || (a.ibuPodiums || 0) > 0;
+      let chance = a.age <= 23 ? 0.32 : a.age <= 28 ? 0.22 : 0.10;
+      if (hasSuccess) chance += 0.18;
+      if (Math.random() > chance) return null;
+      const candidates = [];
+      if ((a.finishSprint || 0) >= 80) candidates.push('finisher');
+      if ((a.composure || 0) >= 80) candidates.push('clutch');
+      if ((a.rangeSpeed || 0) >= 80) candidates.push('fast_trigger');
+      if ((a.climbing || 0) >= 80) candidates.push('climber');
+      if ((a.stamina || 0) >= 80) candidates.push('iron_lungs');
+      const fallback = ['clutch', 'finisher', 'cold_lover', 'wind_tamer', 'iron_lungs', 'fast_trigger', 'climber'];
+      const pool = (candidates.length && Math.random() < 0.7 ? candidates : fallback).filter(k => !a.traits.includes(k));
+      if (!pool.length) return null;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      a.traits.push(picked);
+      if (logNews && a.nation === state.userNation && ATHLETE_TRAITS[picked]) {
+        const tr = ATHLETE_TRAITS[picked];
+        addNews('career', `✨ Нова риса: ${a.name}`, `${NATIONS[state.userNation]?.flag || ''} ${a.name} здобув(ла) нову рису «${tr.icon} ${tr.name}» (${tr.desc}).`, true);
+      }
+      return picked;
+    }
+
     function processOffseasonList(list, gender, retiredLog, regensLog, progressedLog, collectLogs) {
       return list.map((a, idx) => {
         a.age += 1;
         a.u23 = a.age <= 23;
+        tryUnlockAthleteTrait(a, collectLogs);
         const oldOvr = getOvr(a);
 
         // Check retirement or career-ending injury
@@ -5100,6 +5249,7 @@
 
           r.age += 1;
           r.u23 = r.age <= 23;
+          tryUnlockAthleteTrait(r, collectResLogs);
           r.seasonTrains = 0;
           r.fatigue = 0;
           r.ibuPoints = 0;
@@ -5245,7 +5395,9 @@
 
       syncStage6Host();
 
-      const userTeam = state.athletes.filter(a => a.nation === state.userNation);
+      const userTeam = state.careerLeague === 'ibu'
+        ? (state.reserveAthletes || [])
+        : state.athletes.filter(a => a.nation === state.userNation);
       if (!userTeam.some(a => a.id === state.focusAthleteId) && userTeam.length) {
         state.focusAthleteId = userTeam[0].id;
       }
@@ -5480,10 +5632,10 @@
 
       const html = `
         <div class="space-y-3">
-          ${(modalEarnedBudget > 0 || modalEarnedTp > 0) ? `
-            <div class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold flex items-center justify-between gap-2">
-              <span>💰 +€${formatMoney(modalEarnedBudget)}</span>
-              <span>🏋️ +${modalEarnedTp} оч. підг.</span>
+          ${modalEarnedBudget !== 0 ? `
+            <div class="px-3 py-1.5 rounded-xl ${modalEarnedBudget >= 0 ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300' : 'bg-rose-500/15 border-rose-500/30 text-rose-300'} border text-[11px] font-bold flex items-center justify-between gap-2">
+              <span>💰 ${modalEarnedBudget >= 0 ? '+' : '-'}€${formatMoney(Math.abs(modalEarnedBudget))}</span>
+              <span class="text-[10px] opacity-80">Баланс етапу</span>
             </div>
           ` : ''}
           ${modalEventMsg ? `
@@ -5622,349 +5774,737 @@
       ctx.closePath();
     }
 
+    function drawBiathleteSprite(ctx, x, y, dpr, opts) {
+      const { color, scale = 1, phase = 0, isFocus = false, inRange = false, boutType = 'prone', finished = false, isPodium = false, firing = false } = opts;
+      const s = dpr * scale;
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Soft ground shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
+      ctx.beginPath();
+      ctx.ellipse(0, 1 * s, (inRange && boutType === 'prone' ? 11 : 7) * s, 2.2 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (inRange) {
+        if (boutType === 'prone') {
+          // Shooting mat
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(-10 * s, -1.2 * s, 18 * s, 2.4 * s);
+          // Prone body
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(-8 * s, -4.5 * s, 11 * s, 3.6 * s, 1.8 * s);
+          ctx.fill();
+          // Head
+          ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(4.2 * s, -4.5 * s, 2.1 * s, 0, Math.PI * 2);
+          ctx.fill();
+          // Rifle
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.6 * s;
+          ctx.beginPath();
+          ctx.moveTo(2 * s, -4.5 * s);
+          ctx.lineTo(11.5 * s, -5.2 * s);
+          ctx.stroke();
+          if (firing) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(12.2 * s, -5.3 * s, (2.2 + Math.random() * 1.4) * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // Standing pose aiming rifle
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(-6 * s, -1.1 * s, 12 * s, 1.6 * s); // skis
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.6 * s;
+          ctx.beginPath();
+          ctx.moveTo(-2.5 * s, -1 * s); ctx.lineTo(-1 * s, -6.5 * s);
+          ctx.moveTo(2.5 * s, -1 * s); ctx.lineTo(1 * s, -6.5 * s);
+          ctx.stroke();
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.roundRect(-2.8 * s, -12.5 * s, 5.6 * s, 6.5 * s, 2 * s);
+          ctx.fill();
+          ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+          ctx.beginPath();
+          ctx.arc(0.4 * s, -14.8 * s, 2.3 * s, 0, Math.PI * 2);
+          ctx.fill();
+          // Rifle horizontal
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.6 * s;
+          ctx.beginPath();
+          ctx.moveTo(-1 * s, -11 * s);
+          ctx.lineTo(10.5 * s, -11.4 * s);
+          ctx.stroke();
+          if (firing) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(11.3 * s, -11.5 * s, (2.2 + Math.random() * 1.5) * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+        return;
+      }
+
+      // Skiing / Finishing pose
+      const swing = (finished || waiting) ? 0 : Math.sin(phase);
+      const lean = finished ? 0 : 0.22;
+
+      // Skis (two blades with slight stride offset)
+      ctx.strokeStyle = isFocus ? '#fbbf24' : '#e2e8f0';
+      ctx.lineWidth = 1.6 * s;
+      ctx.lineCap = 'round';
+      const ski1 = swing * 2.8 * s;
+      const ski2 = -swing * 2.8 * s;
+      ctx.beginPath();
+      ctx.moveTo(-6.5 * s + ski1, 0.2 * s);
+      ctx.lineTo(6.5 * s + ski1, 0.2 * s);
+      ctx.moveTo(-5.5 * s + ski2, 1.4 * s);
+      ctx.lineTo(7.5 * s + ski2, 1.4 * s);
+      ctx.stroke();
+
+      // Tiny snow kick behind active skier
+      if (!finished && Math.abs(swing) > 0.72) {
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.65)';
+        ctx.beginPath();
+        ctx.arc(-8 * s, -0.5 * s, 1.2 * s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Back rifle diagonal
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5 * s;
+      ctx.beginPath();
+      ctx.moveTo(-2.5 * s, -7.5 * s);
+      ctx.lineTo(-5.8 * s, -16.2 * s);
+      ctx.stroke();
+
+      // Legs
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1.9 * s;
+      ctx.beginPath();
+      ctx.moveTo(0, -6.5 * s);
+      ctx.lineTo(-2.2 * s + ski1 * 0.6, -0.2 * s);
+      ctx.moveTo(0, -6.5 * s);
+      ctx.lineTo(2.4 * s + ski2 * 0.6, 0.8 * s);
+      ctx.stroke();
+
+      // Torso (slightly leaning forward)
+      ctx.save();
+      ctx.translate(0, -6.5 * s);
+      ctx.rotate(lean);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(-2.6 * s, -6.6 * s, 5.2 * s, 7.0 * s, 2 * s);
+      ctx.fill();
+      // Suit accent stripe
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.fillRect(-2.4 * s, -4.0 * s, 4.8 * s, 1.2 * s);
+      // Head / helmet
+      ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+      ctx.beginPath();
+      ctx.arc(0.6 * s, -8.8 * s, 2.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 0.8 * s;
+      ctx.stroke();
+
+      // Arms & poles
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.15 * s;
+      if (finished && isPodium) {
+        // Celebratory raised arms crossing finish line!
+        ctx.beginPath();
+        ctx.moveTo(-2.2 * s, -5.2 * s); ctx.lineTo(-5.5 * s, -13.5 * s);
+        ctx.moveTo(2.2 * s, -5.2 * s); ctx.lineTo(5.8 * s, -13.5 * s);
+        ctx.stroke();
+      } else {
+        const armPush = swing * 4.2 * s;
+        ctx.beginPath();
+        ctx.moveTo(1.6 * s, -5.2 * s);
+        ctx.lineTo(-5.5 * s + armPush, 6.2 * s);
+        ctx.moveTo(-0.8 * s, -5.0 * s);
+        ctx.lineTo(-7.2 * s - armPush * 0.8, 6.5 * s);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Focus glow ring
+      if (isFocus) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = 1.3 * s;
+        ctx.beginPath();
+        ctx.arc(0, -8 * s, 11.5 * s, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+
+    // =========================================================================
+    // TOP-DOWN 2D BIATHLON STADIUM & LIVE RACE VISUALIZER
+    // Uses 100% real simulation data from race.participants (zero parallel sim)
+    // =========================================================================
+    const TD_WORLD_W = 1200;
+    const TD_WORLD_H = 680;
+    const TD_CAM = { x: TD_WORLD_W / 2, y: TD_WORLD_H / 2, zoom: 1.0, mode: 'overview' };
+
+    const TD_RAW_TRACK = [
+      [340, 505], [600, 505], [840, 505], // Stadium Start/Finish straight
+      [995, 492], [1075, 425], [1085, 325], // Turn 1
+      [1045, 220], [950, 145], [815, 118], // Uphill Climb
+      [635, 130], [495, 195], [355, 135], // Forest S-curve
+      [205, 135], [120, 220], [115, 340], // Fast Downhill
+      [148, 445], [225, 498]              // Final curve into stadium
+    ];
+
+    function buildSmoothTrack(pts, segs = 12) {
+      const out = [];
+      const n = pts.length;
+      const cr = (p0, p1, p2, p3, t) => {
+        const t2 = t * t, t3 = t2 * t;
+        return [
+          0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+          0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+        ];
+      };
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+        for (let s = 0; s < segs; s++) out.push(cr(p0, p1, p2, p3, s / segs));
+      }
+      const cum = [0];
+      let total = 0;
+      for (let i = 1; i <= out.length; i++) {
+        const a = out[i - 1], b = out[i % out.length];
+        total += Math.hypot(b[0] - a[0], b[1] - a[1]);
+        cum.push(total);
+      }
+      return { pts: out, cum, total };
+    }
+
+    const TD_TRACK = buildSmoothTrack(TD_RAW_TRACK, 12);
+
+    function getTrackSample(u) {
+      const uu = ((u % 1) + 1) % 1;
+      const target = uu * TD_TRACK.total;
+      const pts = TD_TRACK.pts, cum = TD_TRACK.cum;
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (cum[mid] <= target) lo = mid; else hi = mid - 1;
+      }
+      const a = pts[lo], b = pts[(lo + 1) % pts.length];
+      const segLen = Math.max(0.001, cum[lo + 1] - cum[lo]);
+      const t = (target - cum[lo]) / segLen;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const angle = Math.atan2(dy, dx);
+      return { x: a[0] + dx * t, y: a[1] + dy * t, angle, nx: -Math.sin(angle), ny: Math.cos(angle) };
+    }
+
+    // Deterministic forest trees outside the track
+    const TD_TREES = (() => {
+      const list = [];
+      const minDist = (x, y) => {
+        let best = 9999;
+        for (let i = 0; i < TD_TRACK.pts.length; i += 3) {
+          const d = Math.hypot(x - TD_TRACK.pts[i][0], y - TD_TRACK.pts[i][1]);
+          if (d < best) best = d;
+        }
+        return best;
+      };
+      for (let i = 0; i < 82; i++) {
+        const x = 42 + ((i * 197 + 53) % 1116);
+        const y = 38 + ((i * 131 + 29) % 604);
+        // Keep stadium interior, range entry/exit lanes, and east-side penalty loop clear
+        if (x > 195 && x < 985 && y > 275 && y < 605) continue;
+        if (minDist(x, y) < 42) continue;
+        list.push({ x, y, r: 13 + (i % 5) * 3.2, shade: i % 3 });
+      }
+      return list;
+    })();
+
+    const TD_SNOW_FLAKES = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 173) % TD_WORLD_W,
+      y: (i * 97) % TD_WORLD_H,
+      r: 1.5 + (i % 3) * 0.9,
+      sp: 22 + (i % 4) * 14
+    }));
+
+    function drawTopDownTree(ctx, t) {
+      ctx.save();
+      ctx.translate(t.x, t.y);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+      ctx.beginPath(); ctx.ellipse(4, 5, t.r * 0.92, t.r * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+      const cols = [['#0f3d2e', '#166534'], ['#113b36', '#15803d'], ['#134e4a', '#16a34a']][t.shade];
+      ctx.fillStyle = cols[0];
+      ctx.beginPath(); ctx.arc(0, 0, t.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = cols[1];
+      ctx.beginPath(); ctx.arc(-1.5, -1.5, t.r * 0.66, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.78)';
+      ctx.beginPath(); ctx.arc(-2.5, -2.5, t.r * 0.32, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawTopDownBiathlete(ctx, x, y, angle, opts) {
+      const { color, bib = '', phase = 0, isFocus = false, isKey = false, inRange = false, boutType = 'prone', finished = false, waiting = false, countdownSec = 0, firing = false } = opts;
+      ctx.save();
+      ctx.translate(x, y);
+
+      if (inRange) {
+        // Facing north toward targets
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-10, -4, 20, 8); // shooting mat
+        if (boutType === 'prone') {
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.roundRect(-4, -3, 8, 12, 3); ctx.fill();
+          ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+          ctx.beginPath(); ctx.arc(0, -4, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(0, -14); ctx.stroke();
+          if (firing) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(0, -16, 4 + Math.random() * 2, 0, Math.PI * 2); ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.roundRect(-5, -5, 10, 8, 3); ctx.fill();
+          ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+          ctx.beginPath(); ctx.arc(0, -1, 3.4, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.1;
+          ctx.beginPath(); ctx.moveTo(2, -1); ctx.lineTo(2, -14); ctx.stroke();
+          if (firing) {
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(2, -16, 4 + Math.random() * 2, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        if (isFocus) {
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+
+      ctx.rotate(angle);
+      const s = isFocus ? 1.18 : isKey ? 1.0 : 0.78;
+      ctx.scale(s, s);
+      const swing = finished ? 0 : Math.sin(phase);
+
+      // Shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.30)';
+      ctx.beginPath(); ctx.ellipse(-1, 3, 10, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+
+      // Skis (two long blades gliding along tangent)
+      ctx.strokeStyle = isFocus ? '#fbbf24' : '#0f172a';
+      ctx.lineWidth = 2.1; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-12 + swing * 3.5, -4.5); ctx.lineTo(13 + swing * 3.5, -4.5);
+      ctx.moveTo(-12 - swing * 3.5, 4.5);  ctx.lineTo(13 - swing * 3.5, 4.5);
+      ctx.stroke();
+
+      // Ski poles
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(2, -6.5); ctx.lineTo(-10 - swing * 4.5, -8.5);
+      ctx.moveTo(2, 6.5);  ctx.lineTo(-10 + swing * 4.5, 8.5);
+      ctx.stroke();
+
+      // Shoulders / torso in national suit color
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.roundRect(-5, -6.5, 9.5, 13, 4); ctx.fill();
+      ctx.strokeStyle = 'rgba(15,23,42,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+
+      // Back rifle diagonal
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-4, -5); ctx.lineTo(-7, 6); ctx.stroke();
+
+      // Helmet / head
+      ctx.fillStyle = isFocus ? '#fbbf24' : '#f8fafc';
+      ctx.beginPath(); ctx.arc(3.5, 0, 4.1, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1; ctx.stroke();
+
+      if (isFocus) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)'; ctx.lineWidth = 2.1;
+        ctx.beginPath(); ctx.arc(0, 0, 14.5, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Upright readable BIB tag for focus / top athletes
+      if ((isFocus || isKey) && (bib !== '' || (waiting && countdownSec > 0))) {
+        ctx.save();
+        ctx.translate(x, y - 16);
+        ctx.font = '800 9px Inter, sans-serif';
+        const txt = (waiting && isFocus && countdownSec > 0) ? `${bib} (-${Math.ceil(countdownSec)}с)` : String(bib);
+        const tw = ctx.measureText(txt).width + 7;
+        ctx.fillStyle = isFocus ? '#fbbf24' : 'rgba(15, 23, 42, 0.88)';
+        ctx.beginPath(); ctx.roundRect(-tw / 2, -6.5, tw, 12.5, 3.5); ctx.fill();
+        ctx.fillStyle = isFocus ? '#0f172a' : '#f8fafc';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(txt, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    let _tdStaticCache = null;
+    function getTdStaticCache() {
+      if (_tdStaticCache) return _tdStaticCache;
+      const off = document.createElement('canvas');
+      off.width = TD_WORLD_W;
+      off.height = TD_WORLD_H;
+      const c = off.getContext('2d');
+
+      const bgGrad = c.createLinearGradient(0, 0, 0, TD_WORLD_H);
+      bgGrad.addColorStop(0, '#c8dff0');
+      bgGrad.addColorStop(0.5, '#dbeaf5');
+      bgGrad.addColorStop(1, '#e8f2f9');
+      c.fillStyle = bgGrad;
+      c.fillRect(0, 0, TD_WORLD_W, TD_WORLD_H);
+
+      c.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      c.beginPath(); c.ellipse(260, 210, 190, 95, -0.2, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(890, 290, 220, 110, 0.15, 0, Math.PI * 2); c.fill();
+
+      c.fillStyle = '#edf5fb';
+      c.beginPath(); c.roundRect(325, 360, 620, 145, 24); c.fill();
+
+      const traceTrack = () => {
+        c.beginPath();
+        TD_TRACK.pts.forEach((pt, i) => i === 0 ? c.moveTo(pt[0], pt[1]) : c.lineTo(pt[0], pt[1]));
+        c.closePath();
+      };
+      traceTrack();
+      c.strokeStyle = '#64748b'; c.lineWidth = 42; c.lineJoin = 'round'; c.stroke();
+      traceTrack();
+      c.strokeStyle = '#94a3b8'; c.lineWidth = 37; c.stroke();
+      traceTrack();
+      c.strokeStyle = '#f8fafc'; c.lineWidth = 33; c.stroke();
+      c.save();
+      c.setLineDash([12, 12]);
+      traceTrack();
+      c.strokeStyle = 'rgba(148, 163, 184, 0.45)'; c.lineWidth = 1.6; c.stroke();
+      c.restore();
+
+      [0.14, 0.40, 0.72].forEach(uStart => {
+        c.beginPath();
+        for (let k = 0; k <= 14; k++) {
+          const s = getTrackSample(uStart + k * 0.008);
+          const fx = s.x - s.nx * 24, fy = s.y - s.ny * 24;
+          k === 0 ? c.moveTo(fx, fy) : c.lineTo(fx, fy);
+        }
+        c.strokeStyle = uStart === 0.40 ? '#0284c7' : '#f97316';
+        c.lineWidth = 3.2; c.stroke();
+      });
+
+      const upS = getTrackSample(0.32);
+      c.save(); c.translate(upS.x - 10, upS.y - 28);
+      c.fillStyle = 'rgba(225, 29, 72, 0.9)';
+      c.beginPath(); c.roundRect(-30, -9, 60, 17, 5); c.fill();
+      c.fillStyle = '#fff'; c.font = '800 9px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('▲ ПІДЙОМ', 0, 0); c.restore();
+
+      const dnS = getTrackSample(0.76);
+      c.save(); c.translate(dnS.x + 28, dnS.y);
+      c.fillStyle = 'rgba(2, 132, 199, 0.9)';
+      c.beginPath(); c.roundRect(-28, -9, 56, 17, 5); c.fill();
+      c.fillStyle = '#fff'; c.font = '800 9px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('▼ СПУСК', 0, 0); c.restore();
+
+      // Shooting Range apron hugging the main stadium track (y=476, right above y=505)
+      const traceRangeEntry = () => {
+        c.beginPath();
+        c.moveTo(335, 494);
+        c.quadraticCurveTo(362, 478, 394, 476);
+      };
+      const traceRangeApron = () => {
+        c.beginPath();
+        c.moveTo(392, 476);
+        c.lineTo(790, 476);
+      };
+      const traceRangeExit = () => {
+        c.beginPath();
+        c.moveTo(788, 476);
+        c.quadraticCurveTo(820, 478, 845, 494);
+      };
+      [[traceRangeEntry, 20], [traceRangeApron, 22], [traceRangeExit, 20]].forEach(([fn, lw]) => {
+        fn(); c.strokeStyle = '#64748b'; c.lineWidth = lw; c.lineCap = 'round'; c.stroke();
+      });
+      [[traceRangeEntry, 15], [traceRangeApron, 17], [traceRangeExit, 15]].forEach(([fn, lw]) => {
+        fn(); c.strokeStyle = '#f8fafc'; c.lineWidth = lw; c.lineCap = 'round'; c.stroke();
+      });
+
+      // Penalty Loop RIGHT behind/beside the range exit (connected directly to mats & exit)
+      c.save();
+      c.beginPath(); c.moveTo(788, 470); c.quadraticCurveTo(816, 444, 838, 438);
+      c.strokeStyle = '#64748b'; c.lineWidth = 15; c.stroke();
+      c.strokeStyle = '#e0f2fe'; c.lineWidth = 10; c.stroke();
+
+      c.strokeStyle = '#64748b'; c.lineWidth = 16;
+      c.beginPath(); c.ellipse(870, 436, 36, 22, 0, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = '#e0f2fe'; c.lineWidth = 11;
+      c.beginPath(); c.ellipse(870, 436, 36, 22, 0, 0, Math.PI * 2); c.stroke();
+
+      c.beginPath(); c.moveTo(892, 456); c.quadraticCurveTo(912, 476, 922, 496);
+      c.strokeStyle = '#64748b'; c.lineWidth = 15; c.stroke();
+      c.strokeStyle = '#e0f2fe'; c.lineWidth = 10; c.stroke();
+
+      c.fillStyle = '#0369a1'; c.font = '900 8px Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText('ШТРАФ', 870, 439);
+      c.restore();
+
+      // Dedicated Shooting Range Pad & 12 firing mats right along the main track
+      c.fillStyle = '#334155';
+      c.beginPath(); c.roundRect(390, 414, 400, 56, 7); c.fill();
+      c.fillStyle = '#0f172a';
+      c.fillRect(400, 418, 380, 12);
+      for (let m = 0; m < 12; m++) {
+        const mx = 408 + m * 33;
+        c.fillStyle = 'rgba(248, 250, 252, 0.24)';
+        c.fillRect(mx - 10, 452, 20, 14);
+        c.fillStyle = '#cbd5e1'; c.font = '700 7px Inter, sans-serif'; c.textAlign = 'center';
+        c.fillText(String(m + 1), mx, 442);
+      }
+
+      c.fillStyle = '#1e293b';
+      c.beginPath(); c.roundRect(455, 536, 300, 34, 6); c.fill();
+      for (let row = 0; row < 3; row++) {
+        c.fillStyle = row % 2 === 0 ? '#334155' : '#475569';
+        c.fillRect(465, 542 + row * 9, 280, 6);
+      }
+      c.fillStyle = '#cbd5e1'; c.font = '800 9px Inter, sans-serif'; c.textAlign = 'center';
+      c.fillText('ТРИБУНИ СТАДІОНУ', 605, 582);
+
+      const sf = getTrackSample(0.0);
+      for (let r = -4; r <= 3; r++) {
+        c.fillStyle = Math.abs(r) % 2 === 0 ? '#0f172a' : '#f8fafc';
+        c.fillRect(sf.x - 4, sf.y + r * 4.2, 8, 4.2);
+      }
+      c.fillStyle = '#059669';
+      c.beginPath(); c.roundRect(sf.x - 36, sf.y - 34, 72, 15, 4); c.fill();
+      c.fillStyle = '#fff'; c.font = '900 8.5px Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('СТАРТ / ФІНІШ', sf.x, sf.y - 26.5);
+
+      TD_TREES.forEach(t => drawTopDownTree(c, t));
+
+      _tdStaticCache = off;
+      return off;
+    }
+
     function drawRaceCanvas() {
       const canvas = document.getElementById('raceCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = canvas.width, h = canvas.height;
       if (!w || !h) return;
       const dpr = window.devicePixelRatio || 1;
       const cfg = RACES_CALENDAR[state.currentRaceIdx];
+      const isRelayLike = isRelayDiscipline(cfg.discipline);
       const now = performance.now() / 1000;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // 1. Nordic twilight broadcast sky
-      const sky = ctx.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, '#040a16');
-      sky.addColorStop(0.55, '#0c1f3d');
-      sky.addColorStop(1, '#122c50');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle horizon glow
-      const glow = ctx.createRadialGradient(w * 0.5, h * 0.58, 10 * dpr, w * 0.5, h * 0.58, w * 0.6);
-      glow.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
-      glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      // 2. Layered alpine silhouettes
-      ctx.fillStyle = '#09182e';
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.68);
-      ctx.lineTo(w * 0.14, h * 0.34);
-      ctx.lineTo(w * 0.28, h * 0.52);
-      ctx.lineTo(w * 0.45, h * 0.26);
-      ctx.lineTo(w * 0.63, h * 0.50);
-      ctx.lineTo(w * 0.80, h * 0.28);
-      ctx.lineTo(w * 0.92, h * 0.46);
-      ctx.lineTo(w, h * 0.38);
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#0d2240';
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.72);
-      ctx.lineTo(w * 0.22, h * 0.46);
-      ctx.lineTo(w * 0.39, h * 0.62);
-      ctx.lineTo(w * 0.58, h * 0.42);
-      ctx.lineTo(w * 0.74, h * 0.60);
-      ctx.lineTo(w * 0.91, h * 0.44);
-      ctx.lineTo(w, h * 0.58);
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // 3. Drifting snow & wind particles
-      const snowMult = race.weatherEvent === 'snow' ? 1.0 : 0.45;
-      const windPush = (race.wind || 1) * (race.windDir || 1) * 0.025;
-      ctx.fillStyle = race.weatherEvent === 'snow' ? 'rgba(226,232,240,0.55)' : 'rgba(186,230,253,0.28)';
-      const count = Math.floor(TV_SNOW.length * snowMult);
-      for (let i = 0; i < count; i++) {
-        const s = TV_SNOW[i];
-        const sx = ((s.x + now * windPush * s.sp) % 1 + 1) % 1 * w;
-        const sy = ((s.y + now * 0.09 * s.sp) % 1) * h;
-        ctx.beginPath();
-        ctx.arc(sx, sy, s.r * dpr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 4. Track profile geometry
-      const padX = 24 * dpr;
-      const trackW = w - padX * 2;
-      const getTrackY = (progress) => h * 0.77 - Math.sin(progress * Math.PI * 3.5) * (h * 0.065) - Math.sin(progress * Math.PI) * (h * 0.025);
-
-      // Vertical range dashed lines
-      for (const cp of race.checkpoints) {
-        if (cp.id === 'finish' || cp.id === 'l4_end') continue;
-        const pr = Math.max(0, Math.min(1, cp.distM / cfg.distanceM));
-        const rx = padX + pr * trackW;
-        const ry = getTrackY(pr);
-        const isRange = cp.id.includes('_r') || cp.id.startsWith('r');
-        if (isRange) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
-          ctx.lineWidth = 1 * dpr;
-          ctx.setLineDash([3 * dpr, 3 * dpr]);
-          ctx.beginPath();
-          ctx.moveTo(rx, h * 0.28);
-          ctx.lineTo(rx, ry);
-          ctx.stroke();
-          ctx.restore();
-
-          // Small range badge on track
-          const lbl = cp.label || 'Р';
-          ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
-          const tw = Math.max(20 * dpr, ctx.measureText(lbl).width + 8 * dpr);
-          drawRoundRect(ctx, rx - tw / 2, ry + 8 * dpr, tw, 13 * dpr, 4 * dpr);
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(248, 113, 113, 0.65)';
-          ctx.lineWidth = 0.8 * dpr;
-          ctx.stroke();
-          ctx.fillStyle = '#fecaca';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(lbl, rx, ry + 14.5 * dpr);
-        }
-      }
-
-      // Snow track body
-      const snowGrad = ctx.createLinearGradient(0, h * 0.66, 0, h);
-      snowGrad.addColorStop(0, '#cbd5e1');
-      snowGrad.addColorStop(0.28, '#475569');
-      snowGrad.addColorStop(1, '#0f172a');
-      ctx.fillStyle = snowGrad;
-      ctx.beginPath();
-      ctx.moveTo(0, getTrackY(0));
-      for (let i = 0; i <= 60; i++) {
-        const pr = i / 60;
-        ctx.lineTo(padX + pr * trackW, getTrackY(pr));
-      }
-      ctx.lineTo(w, getTrackY(1));
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      // Crisp cyan broadcast line
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2.6 * dpr;
-      ctx.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const pr = i / 60;
-        const x = padX + pr * trackW;
-        const y = getTrackY(pr);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      // Progress glow for focus athlete
-      const focusP = getFocusParticipant();
-      if (focusP && focusP.distance > 0) {
-        const fpr = Math.min(1, focusP.distance / cfg.distanceM);
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 3 * dpr;
-        ctx.beginPath();
-        const steps = Math.max(2, Math.round(fpr * 60));
-        for (let i = 0; i <= steps; i++) {
-          const pr = (i / steps) * fpr;
-          const x = padX + pr * trackW;
-          const y = getTrackY(pr);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-
-      // Finish line marker
-      const fx = padX + trackW;
-      const fy = getTrackY(1);
-      ctx.fillStyle = '#10b981';
-      ctx.fillRect(fx - 1.5 * dpr, fy - 24 * dpr, 3 * dpr, 24 * dpr);
-      ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
-      ctx.fillStyle = '#6ee7b7';
-      ctx.fillText('ФІНІШ', fx - 4 * dpr, fy - 12 * dpr);
-
-      // Subtle peloton dots (non-cluttering)
-      for (const p of race.participants) {
-        if (focusP && p.id === focusP.id) continue;
-        const pr = Math.min(1, p.distance / cfg.distanceM);
-        const ax = padX + pr * trackW;
-        const ay = getTrackY(pr);
-        ctx.fillStyle = p.nation === state.userNation ? 'rgba(56, 189, 248, 0.72)' : 'rgba(226, 232, 240, 0.25)';
-        ctx.beginPath();
-        ctx.arc(ax, ay - 2.5 * dpr, (p.nation === state.userNation ? 3 : 2) * dpr, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 5. Key TV pins: Top 4 + focus athlete (staggered to avoid overlap)
       const sorted = getSortedForDisplay();
-      const keyPins = [];
-      for (let i = 0; i < Math.min(4, sorted.length); i++) {
-        keyPins.push({ p: sorted[i], rank: i + 1, isFocus: Boolean(focusP && sorted[i].id === focusP.id) });
-      }
-      if (focusP && !keyPins.some(k => k.isFocus)) {
-        const fIdx = sorted.findIndex(x => x.id === focusP.id);
-        keyPins.push({ p: focusP, rank: fIdx >= 0 ? fIdx + 1 : '-', isFocus: true });
-      }
+      const rankMap = new Map();
+      for (let i = 0; i < sorted.length; i++) rankMap.set(sorted[i].id, i);
+      const focusP = getFocusParticipant();
+      const leaderP = sorted[0] || focusP;
 
-      // Draw focus last so it sits on top
-      keyPins.sort((a, b) => (a.isFocus ? 1 : 0) - (b.isFocus ? 1 : 0));
-      const usedX = [];
-      keyPins.forEach(({ p, rank, isFocus }) => {
-        const pr = Math.min(1, p.distance / cfg.distanceM);
-        const ax = padX + pr * trackW;
-        const ay = getTrackY(pr);
-        const color = isFocus ? '#fbbf24' : (NATIONS[p.nation]?.color || '#38bdf8');
-        let stackLevel = 0;
-        for (const ux of usedX) {
-          if (Math.abs(ux - ax) < 42 * dpr) stackLevel++;
+      // Correct lap mapping for relays (4 legs * 3 sub-laps = 12) vs individual disciplines
+      const totalLaps = isRelayLike ? 12 : Math.max(2, (cfg.bouts ? cfg.bouts.length : 2) + 1);
+      const lapDist = Math.max(1, cfg.distanceM / totalLaps);
+
+      // Build ordered waiting queue & unique firing lane map (prevents Mass Start/Relay overlap)
+      const waitingQueue = [];
+      const activeShooters = [];
+      for (let i = 0; i < race.participants.length; i++) {
+        const xp = race.participants[i];
+        if (!xp.started && !xp.finished) waitingQueue.push(xp);
+        else if (xp.inRange && !xp.finished) activeShooters.push(xp);
+      }
+      waitingQueue.sort((a, b) => (a.startDelay - b.startDelay) || (a.bib - b.bib));
+      activeShooters.sort((a, b) => (a.nation === state.userNation ? -1 : 1) - (b.nation === state.userNation ? -1 : 1) || (a.bib - b.bib));
+      const waitingIdxMap = new Map();
+      waitingQueue.forEach((wp, wi) => waitingIdxMap.set(wp.id, wi));
+      const rangeLaneMap = new Map();
+      activeShooters.forEach((sp, si) => rangeLaneMap.set(sp.id, si));
+
+      // Compute world coordinate for any participant directly from real simulation fields
+      const getAthleteWorldPos = (p, rankIdx) => {
+        const laneHash = (p.bib || rankIdx) * 2654435761 >>> 0;
+        const laneOff = ((laneHash % 5) - 2) * 5.2;
+
+        if (!p.started && !p.finished) {
+          const qi = Math.min(18, waitingIdxMap.get(p.id) || 0);
+          const uWait = 0.992 - qi * 0.0048;
+          const s = getTrackSample(uWait);
+          const qLane = ((qi % 3) - 1) * 7.5;
+          return { x: s.x + s.nx * qLane, y: s.y + s.ny * qLane, angle: s.angle, inRange: false, waiting: true };
         }
-        usedX.push(ax);
-        const pinLift = (isFocus ? 32 : 18 + Math.min(2, stackLevel) * 16) * dpr;
+        if (p.inRange) {
+          const li = rangeLaneMap.get(p.id) || 0;
+          const matIdx = li % 12;
+          const row = Math.floor(li / 12);
+          const matX = 408 + matIdx * 33;
+          const matY = 460 + Math.min(row, 1) * 10;
+          const pb = p.pendingBout;
+          const totT = pb ? pb.totalTime : 22;
+          const prog = 1 - Math.max(0, Math.min(1, (p.rangeTimer || 0) / totT));
+          // 0.00..0.10: short smooth pull-off from track [340,494] onto mat
+          if (prog < 0.10) {
+            const t = prog / 0.10;
+            const ex = (1 - t) * 340 + t * matX;
+            const ey = (1 - t) * 494 + t * 474;
+            return { x: ex, y: ey, angle: Math.atan2(474 - 494, matX - 340), inRange: false, waiting: false };
+          }
+          // 0.90..1.00: if clean (0 misses), glide right back onto main track [842,494]
+          if (prog > 0.90 && pb && pb.misses === 0) {
+            const t = (prog - 0.90) / 0.10;
+            const ex = (1 - t) * matX + t * 842;
+            const ey = (1 - t) * 474 + t * 494;
+            return { x: ex, y: ey, angle: Math.atan2(494 - 474, 842 - matX), inRange: false, waiting: false };
+          }
+          return { x: matX, y: matY, angle: -Math.PI / 2, inRange: true, waiting: false };
+        }
+        if ((p.penaltyLoopsLeft || 0) > 0) {
+          const lp = 1 - Math.max(0, Math.min(1, (p.rangeTimer || 0) / 22));
+          const pa = Math.PI + lp * Math.PI * 2;
+          return { x: 870 + Math.cos(pa) * 36, y: 436 + Math.sin(pa) * 22, angle: pa + Math.PI / 2, inRange: false, waiting: false };
+        }
+        if (p.finished) {
+          const slide = 0.015 + Math.min(0.06, rankIdx * 0.004);
+          const s = getTrackSample(slide);
+          return { x: s.x + s.nx * laneOff, y: s.y + s.ny * laneOff, angle: s.angle, inRange: false, waiting: false };
+        }
+        const u = ((p.distance % lapDist) / lapDist);
+        const s = getTrackSample(u);
+        return { x: s.x + s.nx * laneOff, y: s.y + s.ny * laneOff, angle: s.angle, inRange: false, waiting: false };
+      };
 
-        // Vertical stem
-        ctx.strokeStyle = isFocus ? 'rgba(251,191,36,0.9)' : 'rgba(148,163,184,0.65)';
-        ctx.lineWidth = (isFocus ? 1.8 : 1.1) * dpr;
-        ctx.beginPath();
-        ctx.moveTo(ax, ay - 3 * dpr);
-        ctx.lineTo(ax, ay - pinLift);
-        ctx.stroke();
+      // Update smooth camera target
+      let tX = TD_WORLD_W / 2, tY = TD_WORLD_H / 2, tZ = 1.0;
+      if (TD_CAM.mode === 'leader' && leaderP) {
+        const lp = getAthleteWorldPos(leaderP, 0);
+        tX = lp.x; tY = lp.y; tZ = 1.85;
+      } else if (TD_CAM.mode === 'focus' && focusP) {
+        const fi = Math.max(0, sorted.findIndex(x => x.id === focusP.id));
+        const fp = getAthleteWorldPos(focusP, fi);
+        tX = fp.x; tY = fp.y; tZ = 1.9;
+      }
+      TD_CAM.x += (tX - TD_CAM.x) * 0.1;
+      TD_CAM.y += (tY - TD_CAM.y) * 0.1;
+      TD_CAM.zoom += (tZ - TD_CAM.zoom) * 0.1;
 
-        // Dot on track
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(ax, ay - 3 * dpr, (isFocus ? 5 : 3.4) * dpr, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 1.2 * dpr;
-        ctx.stroke();
+      const baseScale = Math.min(w / TD_WORLD_W, h / TD_WORLD_H) * 1.04;
+      const effScale = baseScale * TD_CAM.zoom;
 
-        // TV Pill label
-        const label = `#${rank} ${p.nation}`;
-        ctx.font = `800 ${(isFocus ? 9.5 : 8.2) * dpr}px Inter, sans-serif`;
-        const bw = ctx.measureText(label).width + 10 * dpr;
-        const bh = (isFocus ? 16 : 13.5) * dpr;
-        const bx = Math.max(4 * dpr, Math.min(w - bw - 4 * dpr, ax - bw / 2));
-        const by = Math.max(28 * dpr, ay - pinLift - bh);
-        drawRoundRect(ctx, bx, by, bw, bh, 5 * dpr);
-        ctx.fillStyle = isFocus ? '#fbbf24' : 'rgba(15, 23, 42, 0.9)';
-        ctx.fill();
-        ctx.strokeStyle = isFocus ? '#fef3c7' : color;
-        ctx.lineWidth = (isFocus ? 1.3 : 1) * dpr;
-        ctx.stroke();
-        ctx.fillStyle = isFocus ? '#0f172a' : '#f8fafc';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, bx + bw / 2, by + bh / 2 + 0.3 * dpr);
+      // Fast background clear & cached static stadium blit (60fps smooth on mobile)
+      ctx.fillStyle = '#d3e5f3';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(effScale, effScale);
+      ctx.translate(-TD_CAM.x, -TD_CAM.y);
+
+      ctx.drawImage(getTdStaticCache(), 0, 0);
+
+      // Dynamic 5 Live Targets mirroring focusP's current or last shooting bout
+      const fPb = (focusP && focusP.inRange && focusP.pendingBout) ? focusP.pendingBout : null;
+      const fProg = fPb ? (1 - Math.max(0, Math.min(1, (focusP.rangeTimer || 0) / (fPb.baseTime || fPb.totalTime)))) : 0;
+      const fRev = fPb ? Math.min(5, Math.floor(fProg / 0.18)) : 0;
+      const lastBout = focusP && focusP.boutHistory && focusP.boutHistory.length
+        ? focusP.boutHistory[focusP.boutHistory.length - 1]
+        : null;
+      const hitsLast = lastBout ? Math.max(0, 5 - (lastBout.misses || 0)) : 0;
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath(); ctx.roundRect(536, 380, 108, 26, 6); ctx.fill();
+      for (let t = 0; t < 5; t++) {
+        let colT = '#0f172a', strokeT = '#64748b';
+        if (fPb) {
+          if (t < fRev) { colT = fPb.shots[t] ? '#f8fafc' : '#ef4444'; strokeT = fPb.shots[t] ? '#10b981' : '#fca5a5'; }
+        } else if (lastBout) {
+          colT = t < hitsLast ? '#f8fafc' : '#0f172a';
+          strokeT = t < hitsLast ? '#10b981' : '#64748b';
+        }
+        ctx.fillStyle = colT;
+        ctx.beginPath(); ctx.arc(552 + t * 19, 393, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = strokeT; ctx.lineWidth = 1.6; ctx.stroke();
+      }
+      ctx.fillStyle = '#0f172a'; ctx.font = '900 9px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('СТРІЛЬБИЩЕ • 5 МІШЕНЕЙ', 590, 373);
+
+      // Fluttering nation flags near stadium
+      const wave = Math.sin(now * 4) * 3;
+      [['#38bdf8', 385, 530], ['#facc15', 405, 530], ['#ef4444', 790, 530], ['#22c55e', 810, 530]].forEach(([fc, fx, fy]) => {
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(fx, fy + 16); ctx.lineTo(fx, fy - 10); ctx.stroke();
+        ctx.fillStyle = fc;
+        ctx.beginPath(); ctx.moveTo(fx, fy - 10); ctx.lineTo(fx + 14, fy - 6 + wave); ctx.lineTo(fx, fy - 1); ctx.closePath(); ctx.fill();
       });
 
-      // 6. Top TV Graphics Bar (LIVE badge + focus info)
-      const isLive = race.status === 'running';
-      const statusText = race.status === 'finished' ? 'ФІНІШ' : isLive ? 'LIVE' : race.status === 'paused' ? 'ПАУЗА' : 'СТАРТ';
-      const statusBg = race.status === 'finished' ? '#10b981' : isLive ? '#ef4444' : '#334155';
-      ctx.font = `900 ${8.5 * dpr}px Inter, sans-serif`;
-      const stW = ctx.measureText(statusText).width + 14 * dpr;
-      drawRoundRect(ctx, 10 * dpr, 9 * dpr, stW, 18 * dpr, 5 * dpr);
-      ctx.fillStyle = statusBg;
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(statusText, 10 * dpr + stW / 2, 18.2 * dpr);
+      // 5. Animated 2D Biathletes on real coordinates (O(1) rankMap, focus drawn last on top)
+      const keyIds = new Set();
+      for (let i = 0; i < Math.min(6, sorted.length); i++) keyIds.add(sorted[i].id);
 
-      if (focusP) {
-        const fIdx = sorted.findIndex(x => x.id === focusP.id);
-        const fName = focusP.isRelay ? focusP.athlete.name.split(' ')[1] || focusP.nation : (focusP.athlete.name.split(' ')[1] || focusP.athlete.name);
-        const topText = `${fIdx >= 0 ? fIdx + 1 : '—'} • ${focusP.nation} ${fName}`;
-        ctx.font = `800 ${9 * dpr}px Inter, sans-serif`;
-        const tw = ctx.measureText(topText).width + 14 * dpr;
-        const tx = 10 * dpr + stW + 6 * dpr;
-        drawRoundRect(ctx, tx, 9 * dpr, Math.min(tw, w - tx - 72 * dpr), 18 * dpr, 5 * dpr);
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-        ctx.lineWidth = 1 * dpr;
-        ctx.stroke();
-        ctx.fillStyle = '#f8fafc';
-        ctx.textAlign = 'left';
-        ctx.fillText(topText, tx + 7 * dpr, 18.2 * dpr);
+      const drawOne = (p) => {
+        const isFocus = Boolean(focusP && p.id === focusP.id);
+        if (!p.started && !p.finished && !isFocus && (waitingIdxMap.get(p.id) || 0) > 16) return;
+        const rk = rankMap.get(p.id) || 0;
+        const pos = getAthleteWorldPos(p, rk);
+        const isKey = keyIds.has(p.id);
+        const bType = isRelayLike
+          ? ((p.boutsDone || 0) % 2 === 0 ? 'prone' : 'standing')
+          : ((cfg.bouts && cfg.bouts[Math.min(cfg.bouts.length - 1, p.boutsDone || 0)]) || 'prone');
+        const col = (NATION_SUIT_COLORS[p.nation] && NATION_SUIT_COLORS[p.nation][0]) || (NATIONS[p.nation]?.color || '#38bdf8');
+        const isFiring = Boolean(pos.inRange && p.pendingBout && ((Math.floor(now * 6 + (p.bib || 0)) % 9) === 0));
+        drawTopDownBiathlete(ctx, pos.x, pos.y, pos.angle, {
+          color: col,
+          bib: p.bib || '',
+          phase: now * (p.pace === 'aggressive' ? 11 : p.pace === 'conservative' ? 6.5 : 8.5) + (p.bib || 1),
+          isFocus,
+          isKey,
+          inRange: pos.inRange,
+          boutType: bType,
+          finished: Boolean(p.finished),
+          waiting: Boolean(pos.waiting),
+          countdownSec: pos.waiting ? Math.max(0, (p.startDelay || 0) - (race.elapsedSimSec || 0)) : 0,
+          firing: isFiring
+        });
+      };
+
+      for (let i = 0; i < race.participants.length; i++) {
+        const p = race.participants[i];
+        if (focusP && p.id === focusP.id) continue;
+        drawOne(p);
       }
+      if (focusP) drawOne(focusP);
 
-      // Wind ribbon badge top-right
-      const windTxt = `${(race.wind || 0).toFixed(1)} м/с ${race.windDir > 0 ? '→' : '←'}`;
-      ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
-      const ww = ctx.measureText(windTxt).width + 14 * dpr;
-      drawRoundRect(ctx, w - ww - 10 * dpr, 9 * dpr, ww, 18 * dpr, 5 * dpr);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
-      ctx.lineWidth = 1 * dpr;
-      ctx.stroke();
-      ctx.fillStyle = '#7dd3fc';
-      ctx.textAlign = 'center';
-      ctx.fillText(windTxt, w - ww / 2 - 10 * dpr, 18.2 * dpr);
-
-      // 7. Close-up Shooting Range overlay when focus athlete is on range / penalty loop
-      if (focusP && (focusP.inRange || focusP.penaltyLoopsLeft > 0)) {
-        const panelW = Math.min(w - 28 * dpr, 230 * dpr);
-        const panelH = 66 * dpr;
-        const px = (w - panelW) / 2;
-        const py = 36 * dpr;
-        drawRoundRect(ctx, px, py, panelW, panelH, 10 * dpr);
-        ctx.fillStyle = 'rgba(7, 15, 31, 0.90)';
-        ctx.fill();
-        ctx.strokeStyle = focusP.penaltyLoopsLeft > 0 ? 'rgba(244,63,94,0.85)' : 'rgba(56,189,248,0.75)';
-        ctx.lineWidth = 1.4 * dpr;
-        ctx.stroke();
-
-        const hdr = focusP.penaltyLoopsLeft > 0
-          ? `ШТРАФНЕ КОЛО (${focusP.penaltyLoopsLeft})`
-          : `ВОГНЕВИЙ РУБІЖ • ${Math.round(focusP.heartRate)} уд/хв`;
-        ctx.font = `900 ${8.5 * dpr}px Inter, sans-serif`;
-        ctx.fillStyle = focusP.penaltyLoopsLeft > 0 ? '#fda4af' : '#7dd3fc';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(hdr, px + panelW / 2, py + 15 * dpr);
-
-        const gap = 34 * dpr;
-        const startX = px + panelW / 2 - gap * 2;
-        const cy = py + 43 * dpr;
-        const lastBout = focusP.boutHistory && focusP.boutHistory.length ? focusP.boutHistory[focusP.boutHistory.length - 1] : null;
-        for (let i = 0; i < 5; i++) {
-          const cx = startX + i * gap;
-          ctx.beginPath();
-          ctx.arc(cx, cy, 11 * dpr, 0, Math.PI * 2);
-          if (focusP.inRange) {
-            const shotProgress = Math.max(0, Math.min(1, 1 - (focusP.rangeTimer || 0) / 24));
-            const aimed = shotProgress * 5 > i;
-            ctx.fillStyle = aimed ? '#e2e8f0' : '#0f172a';
-            ctx.fill();
-            ctx.strokeStyle = aimed ? '#38bdf8' : '#64748b';
-          } else {
-            const hits = lastBout ? 5 - Math.max(0, Math.min(5, lastBout.misses || 0)) : 5;
-            const isHit = i < hits;
-            ctx.fillStyle = isHit ? '#34d399' : '#f43f5e';
-            ctx.fill();
-            ctx.strokeStyle = isHit ? '#d1fae5' : '#fecdd3';
-          }
-          ctx.lineWidth = 2 * dpr;
-          ctx.stroke();
-        }
+      // Snowfall overlay inside world if snowing
+      if (race.weatherEvent === 'snow') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        TD_SNOW_FLAKES.forEach(fl => {
+          const sx = (fl.x + now * 16 * (race.wind || 1)) % TD_WORLD_W;
+          const sy = (fl.y + now * fl.sp) % TD_WORLD_H;
+          ctx.beginPath(); ctx.arc(sx, sy, fl.r, 0, Math.PI * 2); ctx.fill();
+        });
       }
+      ctx.restore();
+
+      // 6. Compact Top TV Broadcast Bar
+      const pad = 8 * dpr;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
+      ctx.beginPath(); ctx.roundRect(pad, pad, Math.min(w - pad * 2, 235 * dpr), 22 * dpr, 7 * dpr); ctx.fill();
+      const pulse = race.status === 'running' ? (0.65 + 0.35 * Math.sin(now * 6)) : 0.9;
+      ctx.fillStyle = race.status === 'running' ? `rgba(239,68,68,${pulse})` : race.status === 'finished' ? '#10b981' : '#f59e0b';
+      ctx.beginPath(); ctx.roundRect(pad + 5 * dpr, pad + 5 * dpr, 38 * dpr, 12 * dpr, 4 * dpr); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `900 ${7.5 * dpr}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(race.status === 'running' ? 'LIVE' : race.status === 'finished' ? 'ФІНІШ' : 'СТАРТ', pad + 24 * dpr, pad + 11.2 * dpr);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = `800 ${8.5 * dpr}px Inter, sans-serif`;
+      const fRank = focusP ? (sorted.findIndex(x => x.id === focusP.id) + 1) : 0;
+      const fTxt = focusP ? `${NATIONS[focusP.nation]?.flag || ''} #${fRank || '-'} ${focusP.name.split(' ')[1] || focusP.name}` : cfg.city;
+      ctx.fillText(fTxt, pad + 49 * dpr, pad + 11.5 * dpr);
     }
-    // =========================================================================
-    // UI RENDERERS
-    // =========================================================================
+
     function renderSeasonBadges() {
       const lbl = getSeasonLabel();
       document.getElementById('seasonBadge').textContent = isOlympicSeason() ? `ОІ ${lbl}` : lbl;
@@ -6139,30 +6679,31 @@
     }
 
     function updateWaxFeedbackUI() {
-      const cfg = RACES_CALENDAR[state.currentRaceIdx];
-      const curTempC = typeof race.tempC === 'number' ? race.tempC : cfg.tempC;
-      const optWax = race.optimalWax || getOptimalWaxByTemp(curTempC);
-      const waxSel = document.getElementById('waxSelect');
-      const choice = waxSel ? waxSel.value : (race.waxChoice || optWax);
-      const diff = getWaxDiff(choice, optWax);
       const badge = document.getElementById('waxFeedbackBadge');
-      if (badge) {
-        if (diff === 0) {
-          badge.textContent = '✅ Ідеально';
+      if (!badge) return;
+      const r = getStaffRating('wax');
+      if (typeof race.autoWaxDiff === 'number' && race.status !== 'idle') {
+        if (race.autoWaxDiff === 0) {
+          badge.textContent = '✅ Топ-лижі';
           badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
-        } else if (diff === 1) {
-          badge.textContent = '🟡 Сусідня';
+        } else if (race.autoWaxDiff === 1) {
+          badge.textContent = '🟡 Нормальні лижі';
           badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-amber-500/15 text-amber-300 border-amber-500/35';
         } else {
-          badge.textContent = '⚠️ Ризик';
+          badge.textContent = '❌ Промах сервісу';
           badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-rose-500/15 text-rose-300 border-rose-500/35';
         }
+        return;
       }
-      const waxRecBadge = document.getElementById('waxRecBadge');
-      if (waxRecBadge) {
-        const mark = (state.staff?.wax || 1) >= 2 ? '✓' : '≈';
-        waxRecBadge.textContent = mark;
-        waxRecBadge.title = `Рекомендовано: ${WAX_META[optWax]?.name || optWax} (${WAX_META[optWax]?.range || ''})`;
+      if (r <= 0) {
+        badge.textContent = '⚠️ Без сервісу';
+        badge.className = 'shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap bg-rose-500/15 text-rose-300 border-rose-500/35';
+      } else {
+        const hitPct = r >= 88 ? 90 : r >= 79 ? 78 : r >= 69 ? 58 : 35;
+        badge.textContent = `🎿 Авто-лижі: ~${hitPct}%`;
+        badge.className = `shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap ${
+          hitPct >= 78 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : 'bg-sky-500/15 text-sky-300 border-sky-500/35'
+        }`;
       }
     }
 
@@ -6177,15 +6718,8 @@
       document.getElementById('weatherBadge').textContent = `${wIcon} • ${curTempC > 0 ? '+' : ''}${curTempC}°C • ${snowInfo.short} • Вітер ${race.wind.toFixed(1)} м/с`;
       document.getElementById('stageTitle').textContent = `${cfg.city}, ${cfg.country}`;
       document.getElementById('stageDesc').textContent = cfg.desc;
-      document.getElementById('waxLevelLabel').textContent = `Сервіс рів. ${state.staff.wax}`;
-      const recWax = race.optimalWax || getOptimalWaxByTemp(curTempC);
-      const waxSel = document.getElementById('waxSelect');
-      if (waxSel) {
-        Array.from(waxSel.options).forEach(opt => {
-          const meta = WAX_META[opt.value];
-          opt.textContent = opt.value === recWax ? `${meta.name} ✓` : meta.name;
-        });
-      }
+      const _wR = getStaffRating('wax'); document.getElementById('waxLevelLabel').textContent = _wR > 0 ? `Сервіс: ${_wR}` : 'Сервіс: вакансія';
+
       const grindSel = document.getElementById('grindSelect');
       if (grindSel && race.grindChoice) grindSel.value = race.grindChoice;
       updateWaxFeedbackUI();
@@ -6199,6 +6733,7 @@
       if (isRelayDiscipline(cfg.discipline)) {
         const isMixed = cfg.discipline === 'mixed_relay';
         const isSingleMixed = cfg.discipline === 'single_mixed';
+        document.getElementById('focusLabel').classList.remove('hidden');
         document.getElementById('focusLabel').innerHTML = isSingleMixed
           ? `<i data-lucide="users" class="w-4 h-4 text-emerald-400"></i> Сингл-мікст (1Ж + 1Ч)`
           : isMixed
@@ -6287,8 +6822,8 @@
           document.getElementById('focusAthleteStats').textContent = '4 етапи по 7.5 км • До 3 додаткових патронів на рубежі';
         }
       } else {
-        document.getElementById('focusLabel').innerHTML = `<i data-lucide="user-check" class="w-4 h-4 text-sky-400"></i> Ваш лідер у гонці`;
-        select.classList.remove('hidden');
+        document.getElementById('focusLabel').classList.add('hidden');
+        select.classList.add('hidden');
         relayBox.classList.add('hidden');
 
         const activeTeam = teamAthletes.filter(a => !a.rested);
@@ -6392,19 +6927,200 @@
         document.getElementById('hudMisses').textContent = focusP.isRelay ? `${focusP.misses}+${focusP.sparesUsed}` : focusP.misses;
         const targetsEl = document.getElementById('hudTargets');
         if (targetsEl) {
-          const lastBout = focusP.boutHistory && focusP.boutHistory.length ? focusP.boutHistory[focusP.boutHistory.length - 1] : null;
-          if (!lastBout) {
-            targetsEl.innerHTML = Array.from({ length: 5 }, () => '<span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-600"></span>').join('');
+          if (focusP.inRange && focusP.pendingBout) {
+            const pb = focusP.pendingBout;
+            const prog = 1 - Math.max(0, Math.min(1, (focusP.rangeTimer || 0) / pb.totalTime));
+            const revealed = Math.min(5, Math.floor(prog / 0.18));
+            targetsEl.innerHTML = Array.from({ length: 5 }, (_, i) => {
+              if (i >= revealed) return '<span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-500"></span>';
+              return pb.shots[i]
+                ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_5px_rgba(52,211,153,0.85)]"></span>'
+                : '<span class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_4px_rgba(244,63,94,0.7)]"></span>';
+            }).join('');
           } else {
-            const misses = Math.max(0, Math.min(5, lastBout.misses || 0));
-            const hits = 5 - misses;
-            targetsEl.innerHTML = Array.from({ length: 5 }, (_, i) =>
-              i < hits
-                ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_4px_rgba(52,211,153,0.7)]"></span>'
-                : '<span class="w-2 h-2 rounded-full bg-rose-500"></span>'
-            ).join('');
+            const lastBout = focusP.boutHistory && focusP.boutHistory.length ? focusP.boutHistory[focusP.boutHistory.length - 1] : null;
+            if (!lastBout) {
+              targetsEl.innerHTML = Array.from({ length: 5 }, () => '<span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-600"></span>').join('');
+            } else {
+              const misses = Math.max(0, Math.min(5, lastBout.misses || 0));
+              const hits = 5 - misses;
+              targetsEl.innerHTML = Array.from({ length: 5 }, (_, i) =>
+                i < hits
+                  ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_4px_rgba(52,211,153,0.7)]"></span>'
+                  : '<span class="w-2 h-2 rounded-full bg-rose-500"></span>'
+              ).join('');
+            }
           }
         }
+      }
+      renderMyAthletesBar(sorted);
+      renderLiveRangeBoard();
+    }
+
+    function selectFocusAthlete(athId) {
+      if (!athId) return;
+      state.focusAthleteId = athId;
+      const sel = document.getElementById('focusAthleteSelect');
+      if (sel && sel.value !== athId) sel.value = athId;
+      saveState();
+      renderStageHeader();
+      renderLiveLeaderboard();
+      renderFocusSplits();
+      updateFocusHud();
+      drawRaceCanvas();
+    }
+
+    let rangeBoardFilter = 'all';
+    function renderMyAthletesBar(sorted) {
+      const bar = document.getElementById('myAthletesBar');
+      if (!bar) return;
+      if (!bar.dataset.bound) {
+        bar.dataset.bound = '1';
+        bar.addEventListener('click', (e) => {
+          const btn = e.target.closest('.my-ath-chip');
+          if (btn && btn.dataset.focusId) selectFocusAthlete(btn.dataset.focusId);
+        });
+      }
+      const cfg = RACES_CALENDAR[state.currentRaceIdx];
+      if (!cfg || isRelayDiscipline(cfg.discipline)) {
+        if (!bar.classList.contains('hidden')) bar.classList.add('hidden');
+        if (bar.dataset.lastHtml) { bar.innerHTML = ''; bar.dataset.lastHtml = ''; }
+        return;
+      }
+      const mine = race.participants.filter(p => p.nation === state.userNation);
+      if (mine.length <= 1) {
+        if (!bar.classList.contains('hidden')) bar.classList.add('hidden');
+        if (bar.dataset.lastHtml) { bar.innerHTML = ''; bar.dataset.lastHtml = ''; }
+        return;
+      }
+      const rankMap = new Map();
+      (sorted || []).forEach((p, idx) => rankMap.set(p.id, idx + 1));
+
+      bar.classList.remove('hidden');
+      const html = mine
+        .sort((a, b) => (a.bib || 0) - (b.bib || 0))
+        .map(p => {
+          const active = p.id === state.focusAthleteId;
+          const shortName = (p.name || '').split(' ').slice(-1)[0];
+          const rk = rankMap.get(p.id);
+          let badge = rk ? `${rk}.` : '';
+          let badgeCls = active ? 'text-sky-100' : 'text-slate-400';
+          if (p.inRange) { badge = '🎯'; badgeCls = 'text-amber-300'; }
+          else if ((p.penaltyLoopsLeft || 0) > 0) { badge = '↻'; badgeCls = 'text-rose-400'; }
+          else if (p.finished) { badge = '🏁'; badgeCls = 'text-emerald-300'; }
+          else if (!p.started) { badge = '⏱'; badgeCls = 'text-slate-400'; }
+
+          return `<button type="button" data-focus-id="${p.id}" class="my-ath-chip shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition active:scale-95 ${
+            active
+              ? 'bg-sky-600/90 border-sky-400 text-white shadow-sm'
+              : 'bg-slate-900/90 border-slate-700/80 text-slate-200 hover:border-sky-500/50'
+          }">
+            <span class="font-mono text-[10px] ${active ? 'text-sky-200' : 'text-sky-400'}">#${p.bib}</span>
+            <span class="whitespace-nowrap">${shortName}</span>
+            <span class="text-[10px] font-bold ${badgeCls}">${badge}</span>
+          </button>`;
+        }).join('');
+      if (bar.dataset.lastHtml !== html) {
+        bar.dataset.lastHtml = html;
+        bar.innerHTML = html;
+      }
+    }
+
+    function renderLiveRangeBoard() {
+      const board = document.getElementById('liveRangeBoard');
+      const listEl = document.getElementById('liveRangeList');
+      const countEl = document.getElementById('liveRangeCount');
+      if (!board || !listEl) return;
+
+      if (!board.dataset.bound) {
+        board.dataset.bound = '1';
+        listEl.addEventListener('click', (e) => {
+          const el = e.target.closest('[data-range-mine="1"]');
+          if (el && el.dataset.rangeFocus) selectFocusAthlete(el.dataset.rangeFocus);
+        });
+        const fMine = document.getElementById('rangeFilterMineBtn');
+        const fAll = document.getElementById('rangeFilterAllBtn');
+        const syncBtns = () => {
+          if (fMine) fMine.className = `px-1.5 py-0.5 rounded text-[9px] font-extrabold border transition ${rangeBoardFilter === 'mine' ? 'border-emerald-500/60 bg-emerald-600/30 text-emerald-200' : 'border-slate-700 text-slate-400 hover:text-white'}`;
+          if (fAll) fAll.className = `px-1.5 py-0.5 rounded text-[9px] font-extrabold border transition ${rangeBoardFilter === 'all' ? 'border-sky-500/60 bg-sky-600/30 text-sky-200' : 'border-slate-700 text-slate-400 hover:text-white'}`;
+        };
+        if (fMine) fMine.addEventListener('click', () => { rangeBoardFilter = 'mine'; syncBtns(); listEl.dataset.lastHtml = ''; renderLiveRangeBoard(); });
+        if (fAll) fAll.addEventListener('click', () => { rangeBoardFilter = 'all'; syncBtns(); listEl.dataset.lastHtml = ''; renderLiveRangeBoard(); });
+      }
+
+      const allShooting = race.participants.filter(p => p.inRange && !p.finished);
+      const shooting = rangeBoardFilter === 'mine'
+        ? allShooting.filter(p => p.nation === state.userNation)
+        : allShooting;
+
+      if (allShooting.length === 0) {
+        if (!board.classList.contains('hidden')) board.classList.add('hidden');
+        if (listEl.dataset.lastHtml) { listEl.innerHTML = ''; listEl.dataset.lastHtml = ''; }
+        return;
+      }
+
+      board.classList.remove('hidden');
+      if (countEl) countEl.textContent = `(${allShooting.length})`;
+
+      shooting.sort((a, b) => {
+        const aMine = a.nation === state.userNation ? 0 : 1;
+        const bMine = b.nation === state.userNation ? 0 : 1;
+        if (aMine !== bMine) return aMine - bMine;
+        return (a.bib || 0) - (b.bib || 0);
+      });
+
+      const cfg = RACES_CALENDAR[state.currentRaceIdx];
+      const html = shooting.length === 0
+        ? '<span class="text-[10px] text-slate-500 py-0.5">Ваших зараз немає на рубежі</span>'
+        : shooting.slice(0, 12).map(p => {
+          const isMine = p.nation === state.userNation;
+          const isFocus = p.id === state.focusAthleteId;
+          const pb = p.pendingBout;
+          const baseT = pb ? (pb.baseTime || pb.totalTime) : 22;
+          const totalT = pb ? pb.totalTime : 22;
+          const elapsed = Math.max(0, totalT - (p.rangeTimer || 0));
+          const revealed = pb ? Math.min(5, Math.floor((elapsed / baseT) / 0.18)) : 0;
+          const spareElapsed = Math.max(0, elapsed - baseT);
+          const sparesShown = (p.isRelay && pb && pb.spares > 0) ? Math.min(pb.spares, Math.floor(spareElapsed / 8.5) + 1) : 0;
+          const boutType = pb ? pb.boutType : (cfg?.bouts?.[p.boutsDone] || 'prone');
+          const stance = boutType === 'prone' ? 'Л' : 'С';
+          const displayName = p.isRelay ? (p.athlete?.name || p.name) : p.name;
+          const shortName = String(displayName || '').split(' ').slice(-1)[0];
+          const flag = (NATIONS[p.nation]?.flag || '');
+
+          const dots = Array.from({ length: 5 }, (_, i) => {
+            if (!pb || i >= revealed) {
+              return '<span class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-600 inline-block"></span>';
+            }
+            if (pb.shots[i]) {
+              return '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>';
+            }
+            return '<span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>';
+          }).join('');
+
+          const spareTag = (p.isRelay && elapsed >= baseT && sparesShown > 0)
+            ? `<span class="text-[9px] font-black text-amber-300">+${sparesShown}</span>`
+            : '';
+
+          const pillCls = isFocus
+            ? 'bg-sky-900/55 border-sky-400/80'
+            : isMine
+              ? 'bg-emerald-950/55 border-emerald-500/60'
+              : 'bg-slate-900/85 border-slate-800';
+
+          return `<div data-range-focus="${p.id}" data-range-mine="${isMine && !p.isRelay ? '1' : '0'}" class="shrink-0 inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border ${pillCls} ${isMine && !p.isRelay ? 'cursor-pointer' : ''}">
+            <span class="text-[11px] leading-none">${flag}</span>
+            <span class="text-[10px] font-mono font-bold text-sky-400">#${p.bib}</span>
+            <span class="text-[10px] font-extrabold text-white whitespace-nowrap">${shortName}</span>
+            <span class="text-[9px] font-bold ${stance === 'Л' ? 'text-sky-300' : 'text-amber-300'}">${stance}</span>
+            <span class="inline-flex items-center gap-0.5">${dots}</span>
+            ${spareTag}
+          </div>`;
+        }).join('');
+
+      if (listEl.dataset.lastHtml !== html) {
+        listEl.dataset.lastHtml = html;
+        listEl.innerHTML = html;
       }
     }
 
@@ -7424,19 +8140,89 @@
 
     const PARTNER_SLOTS = { title: 1, main: 2, support: 3 };
     const PARTNER_CATALOG = [
+      // TITLE (10)
       { id: 'nordbank', name: 'Nordic Bank', mono: 'NB', bg: 'from-sky-500 to-blue-700', tier: 'title', scope: 'intl', industry: 'фінанси', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 56000, maxFee: 68000, reqRep: 72, goal: 'Топ-5 у Кубку націй' },
       { id: 'alpine_energy', name: 'Alpen Energie', mono: 'AE', bg: 'from-amber-500 to-orange-700', tier: 'title', scope: 'intl', industry: 'енергетика', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 46000, maxFee: 58000, reqRep: 66, goal: 'Мінімум 3 подіуми за сезон' },
       { id: 'carpathia', name: 'Карпатія Банк', mono: 'КБ', bg: 'from-emerald-500 to-teal-700', tier: 'title', scope: 'local', industry: 'фінанси', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 32000, maxFee: 42000, reqRep: 48, goal: 'Топ-10 у загальному заліку' },
+      { id: 'kronos_watch', name: 'Kronos Geneve', mono: 'KG', bg: 'from-yellow-500 to-amber-700', tier: 'title', scope: 'intl', industry: 'годинники', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 60000, maxFee: 74000, reqRep: 76, goal: 'Мінімум 2 перемоги за сезон' },
+      { id: 'aero_north', name: 'SkandAir', mono: 'SA', bg: 'from-blue-600 to-indigo-800', tier: 'title', scope: 'intl', industry: 'авіація', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 52000, maxFee: 64000, reqRep: 70, goal: 'Топ-6 у Кубку націй' },
+      { id: 'vertex_tech', name: 'Vertex Cloud', mono: 'VC', bg: 'from-violet-600 to-purple-800', tier: 'title', scope: 'intl', industry: 'технології', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 54000, maxFee: 66000, reqRep: 68, goal: 'Топ-5 у чоловічому або жіночому заліку' },
+      { id: 'solar_grid', name: 'ЕкоЕнерго', mono: 'ЕЕ', bg: 'from-lime-500 to-emerald-700', tier: 'title', scope: 'local', industry: 'енергетика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 34000, maxFee: 44000, reqRep: 46, goal: '10+ фінішів у топ-15' },
+      { id: 'bavaria_auto', name: 'Bavaria Drive', mono: 'BD', bg: 'from-slate-600 to-blue-800', tier: 'title', scope: 'intl', industry: 'авто', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 50000, maxFee: 62000, reqRep: 69, goal: 'Мінімум 4 подіуми за сезон' },
+      { id: 'helvetia_ins', name: 'Helvetia Shield', mono: 'HS', bg: 'from-red-500 to-rose-700', tier: 'title', scope: 'intl', industry: 'страхування', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 40000, maxFee: 50000, reqRep: 58, goal: 'Топ-8 у Кубку націй' },
+      { id: 'dnipro_group', name: 'Дніпро Холдинг', mono: 'ДХ', bg: 'from-cyan-600 to-blue-800', tier: 'title', scope: 'local', industry: 'будівництво', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 30000, maxFee: 40000, reqRep: 42, goal: 'Топ-12 у Кубку націй' },
+
+      // MAIN (14)
       { id: 'velox_sport', name: 'Velox Sport', mono: 'VS', bg: 'from-rose-500 to-red-700', tier: 'main', scope: 'intl', industry: 'екіпірування', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 30000, maxFee: 38000, reqRep: 62, goal: 'Мінімум 2 перемоги за сезон' },
       { id: 'snowline_log', name: 'SnowLine Transit', mono: 'SL', bg: 'from-indigo-500 to-slate-700', tier: 'main', scope: 'intl', industry: 'логістика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 24000, maxFee: 32000, reqRep: 50, goal: 'Топ-8 у Кубку націй' },
       { id: 'clearview_opt', name: 'ClearView Optik', mono: 'CV', bg: 'from-violet-500 to-purple-700', tier: 'main', scope: 'intl', industry: 'оптика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 22000, maxFee: 29000, reqRep: 46, goal: 'Влучність команди > 78%' },
       { id: 'aqua_peak', name: 'Aqua Peak', mono: 'AP', bg: 'from-cyan-500 to-sky-700', tier: 'main', scope: 'local', industry: 'мінеральна вода', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 16000, maxFee: 22000, reqRep: 32, goal: '20+ стартів у гонках сезону' },
+      { id: 'polar_ski', name: 'Polaris Skis', mono: 'PS', bg: 'from-sky-600 to-cyan-800', tier: 'main', scope: 'intl', industry: 'лижне спорядження', diff: 'hard', diffLabel: 'ДУЖЕ ВАЖКІ', minFee: 28000, maxFee: 36000, reqRep: 60, goal: '5+ потраплянь у топ-10' },
+      { id: 'glacier_fuel', name: 'Glacier Iso', mono: 'GI', bg: 'from-orange-500 to-red-600', tier: 'main', scope: 'intl', industry: 'спортивні напої', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 21000, maxFee: 28000, reqRep: 44, goal: '15+ фінішів у топ-25' },
+      { id: 'nord_tel', name: 'FjordLink', mono: 'FL', bg: 'from-blue-500 to-teal-700', tier: 'main', scope: 'intl', industry: 'зв’язок', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 23000, maxFee: 30000, reqRep: 49, goal: '6+ фінішів у топ-15' },
+      { id: 'bukovel_res', name: 'Вершина Резорт', mono: 'ВР', bg: 'from-emerald-600 to-green-800', tier: 'main', scope: 'local', industry: 'готелі', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 17000, maxFee: 23000, reqRep: 34, goal: '12+ фінішів у топ-30' },
+      { id: 'medcore', name: 'MedCore Clinic', mono: 'MC', bg: 'from-teal-500 to-cyan-700', tier: 'main', scope: 'local', industry: 'медицина', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 18000, maxFee: 24000, reqRep: 36, goal: 'Не більше 2 травм за сезон' },
+      { id: 'apex_chrono', name: 'Apex Chrono', mono: 'AC', bg: 'from-zinc-600 to-slate-800', tier: 'main', scope: 'intl', industry: 'годинники', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 25000, maxFee: 33000, reqRep: 54, goal: '2+ подіуми в спринті або гонці переслідування' },
+      { id: 'euro_cargo', name: 'EuroCargo Express', mono: 'EC', bg: 'from-amber-600 to-yellow-700', tier: 'main', scope: 'intl', industry: 'логістика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 22000, maxFee: 29000, reqRep: 47, goal: 'Топ-10 у естафетах сезону' },
+      { id: 'vital_nutri', name: 'VitalPeak Nutrition', mono: 'VN', bg: 'from-green-500 to-emerald-700', tier: 'main', scope: 'intl', industry: 'харчування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 19000, maxFee: 26000, reqRep: 39, goal: '10+ фінішів в очковій зоні' },
+      { id: 'nova_build', name: 'Скеля Девелопмент', mono: 'СД', bg: 'from-stone-500 to-slate-700', tier: 'main', scope: 'local', industry: 'будівництво', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 20000, maxFee: 27000, reqRep: 41, goal: '8+ фінішів у топ-20' },
+      { id: 'alps_tour', name: 'AlpsTour Travel', mono: 'AT', bg: 'from-fuchsia-600 to-purple-700', tier: 'main', scope: 'intl', industry: 'туризм', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 18000, maxFee: 25000, reqRep: 38, goal: 'Мінімум 1 подіум в естафеті' },
+
+      // SUPPORT (18)
       { id: 'shield_ins', name: 'Гарт Страхування', mono: 'ГС', bg: 'from-blue-500 to-indigo-700', tier: 'support', scope: 'local', industry: 'страхування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 11000, maxFee: 15000, reqRep: 24, goal: 'Не більше 3 травм у складі' },
       { id: 'polar_tel', name: 'Polar Telecom', mono: 'PT', bg: 'from-fuchsia-500 to-pink-700', tier: 'support', scope: 'intl', industry: 'зв’язок', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 12000, maxFee: 16000, reqRep: 34, goal: '4+ фініші в очковій зоні' },
       { id: 'timber_pro', name: 'Смерека Груп', mono: 'СГ', bg: 'from-lime-600 to-green-800', tier: 'support', scope: 'local', industry: 'деревообробка', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 8000, maxFee: 12000, reqRep: 18, goal: '10+ фінішів у топ-25' },
       { id: 'auto_nord', name: 'Nordic Motors', mono: 'NM', bg: 'from-slate-500 to-zinc-700', tier: 'support', scope: 'intl', industry: 'авто', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 14000, maxFee: 19000, reqRep: 44, goal: '5+ фінішів у топ-15' },
-      { id: 'thermo_wear', name: 'FrostTex Wear', mono: 'FT', bg: 'from-teal-500 to-emerald-700', tier: 'support', scope: 'local', industry: 'термобілизна', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 9000, maxFee: 13000, reqRep: 20, goal: '8+ фінішів у топ-20' }
+      { id: 'thermo_wear', name: 'FrostTex Wear', mono: 'FT', bg: 'from-teal-500 to-emerald-700', tier: 'support', scope: 'local', industry: 'термобілизна', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 9000, maxFee: 13000, reqRep: 20, goal: '8+ фінішів у топ-20' },
+      { id: 'frost_wax', name: 'FrostGrip Wax', mono: 'FG', bg: 'from-sky-500 to-indigo-600', tier: 'support', scope: 'intl', industry: 'лижне спорядження', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 10000, maxFee: 14000, reqRep: 26, goal: '6+ фінішів у топ-25' },
+      { id: 'mountain_tea', name: 'Гірський Чай', mono: 'ГЧ', bg: 'from-emerald-500 to-lime-700', tier: 'support', scope: 'local', industry: 'харчування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 7500, maxFee: 11000, reqRep: 15, goal: '12+ стартів у сезоні' },
+      { id: 'ice_clinic', name: 'OrthoIce Rehab', mono: 'OI', bg: 'from-cyan-500 to-blue-600', tier: 'support', scope: 'intl', industry: 'медицина', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 11500, maxFee: 15500, reqRep: 30, goal: 'Повернення без пропущених етапів' },
+      { id: 'peak_glass', name: 'PeakLens', mono: 'PL', bg: 'from-purple-500 to-indigo-700', tier: 'support', scope: 'intl', industry: 'оптика', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 12500, maxFee: 17000, reqRep: 38, goal: 'Влучність на стійці > 75%' },
+      { id: 'krona_coffee', name: 'Krona Roasters', mono: 'KR', bg: 'from-amber-700 to-stone-800', tier: 'support', scope: 'local', industry: 'харчування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 8500, maxFee: 12000, reqRep: 19, goal: '5+ фінішів у топ-30' },
+      { id: 'nord_gloves', name: 'PolarHands', mono: 'PH', bg: 'from-rose-600 to-pink-700', tier: 'support', scope: 'intl', industry: 'екіпірування', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 10500, maxFee: 14500, reqRep: 28, goal: '8+ фінішів у топ-25' },
+      { id: 'trans_west', name: 'ЗахідТранс', mono: 'ЗТ', bg: 'from-blue-600 to-slate-700', tier: 'support', scope: 'local', industry: 'логістика', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 9000, maxFee: 13000, reqRep: 22, goal: '15+ командних фінішів' },
+      { id: 'eco_wood', name: 'Boreal Timber', mono: 'BT', bg: 'from-green-700 to-emerald-900', tier: 'support', scope: 'intl', industry: 'деревообробка', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 10000, maxFee: 14000, reqRep: 27, goal: '7+ фінішів в очковій зоні' },
+      { id: 'hydro_pure', name: 'Джерельна Сила', mono: 'ДС', bg: 'from-sky-400 to-cyan-600', tier: 'support', scope: 'local', industry: 'мінеральна вода', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 8000, maxFee: 11500, reqRep: 16, goal: '10+ стартів у Кубку світу або IBU' },
+      { id: 'pine_lodge', name: 'Сосновий Двір', mono: 'СД', bg: 'from-teal-600 to-green-800', tier: 'support', scope: 'local', industry: 'готелі', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 8500, maxFee: 12000, reqRep: 20, goal: 'Топ-15 у Кубку націй' },
+      { id: 'byte_track', name: 'ByteTrack Telemetry', mono: 'BT', bg: 'from-indigo-600 to-violet-800', tier: 'support', scope: 'intl', industry: 'технології', diff: 'mid', diffLabel: 'ВАЖКІ', minFee: 13000, maxFee: 18000, reqRep: 42, goal: '3+ фініші в топ-12' },
+      { id: 'aurora_tour', name: 'Aurora Trips', mono: 'AT', bg: 'from-pink-500 to-fuchsia-700', tier: 'support', scope: 'intl', industry: 'туризм', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 10500, maxFee: 14500, reqRep: 29, goal: '6+ фінішів у топ-20' },
+      { id: 'volt_energy', name: 'VoltBar Energy', mono: 'VB', bg: 'from-yellow-500 to-orange-600', tier: 'support', scope: 'intl', industry: 'спортивні напої', diff: 'easy', diffLabel: 'ЗВИЧАЙНІ', minFee: 11000, maxFee: 15000, reqRep: 31, goal: '5+ фінішів в очковій зоні' }
     ];
+
+    function getSeasonPartnerPool() {
+      const seedStr = `${state.seasonStartYear || 2026}_${state.userNation || 'UKR'}`;
+      let seed = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        seed ^= seedStr.charCodeAt(i);
+        seed = Math.imul(seed, 16777619) >>> 0;
+      }
+      const rand = () => {
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const pick = (arr, n) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy.slice(0, n);
+      };
+      const chosen = [
+        ...pick(PARTNER_CATALOG.filter(p => p.tier === 'title'), 4),
+        ...pick(PARTNER_CATALOG.filter(p => p.tier === 'main'), 6),
+        ...pick(PARTNER_CATALOG.filter(p => p.tier === 'support'), 6)
+      ];
+      const chosenIds = new Set(chosen.map(p => p.id));
+      // Always keep currently signed partners visible
+      (state.partners || []).forEach(sp => {
+        if (!chosenIds.has(sp.id)) {
+          const full = PARTNER_CATALOG.find(x => x.id === sp.id);
+          if (full) chosen.push(full);
+        }
+      });
+      return chosen;
+    }
 
     let _partnerScopeFilter = 'all';
     let _partnerTierFilter = 'all';
@@ -7526,7 +8312,7 @@
         `;
       };
 
-      const filtered = PARTNER_CATALOG.filter(p => {
+      const filtered = getSeasonPartnerPool().filter(p => {
         if (_partnerScopeFilter !== 'all' && p.scope !== _partnerScopeFilter) return false;
         if (_partnerTierFilter !== 'all' && p.tier !== _partnerTierFilter) return false;
         return true;
@@ -8450,7 +9236,7 @@
         const pool = setupPendingLeague === 'ibu'
           ? window._setupIbuPoolCache[setupPendingGender]
           : (setupPendingGender === 'women' ? createInitialWomenAthletes() : createInitialAthletes());
-        const playableCodes = ['UKR', 'NOR', 'FRA', 'SWE', 'GER', 'ITA', 'CZE', 'SUI', 'FIN', 'USA', 'AUT', 'POL', 'SLO', 'SVK', 'EST'];
+        const playableCodes = ['UKR', 'NOR', 'FRA', 'SWE', 'GER', 'ITA', 'CZE', 'SUI', 'FIN', 'USA', 'AUT', 'POL', 'SLO', 'SVK', 'EST', 'LAT', 'LTU', 'BEL', 'BUL', 'KAZ', 'CAN', 'ROU', 'MDA', 'CHN', 'JPN'];
         document.getElementById('setupNationsGrid').innerHTML = playableCodes.map(code => {
           const team = pool.filter(a => a.nation === code).sort((a, b) => getOvr(b) - getOvr(a));
           const avg = team.length ? Math.round(team.slice(0, 4).reduce((s, a) => s + getOvr(a), 0) / Math.min(4, team.length)) : 65;
@@ -8657,6 +9443,17 @@
 
       document.getElementById('advanceSeasonBtn').addEventListener('click', advanceToNextSeason);
 
+      document.querySelectorAll('.cam-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          TD_CAM.mode = btn.dataset.cam || 'overview';
+          document.querySelectorAll('.cam-mode-btn').forEach(b => {
+            const act = b.dataset.cam === TD_CAM.mode;
+            b.className = `cam-mode-btn px-2 py-1 rounded-md text-[10px] font-extrabold transition ${act ? 'bg-sky-600 text-white' : 'text-slate-300 hover:text-white'}`;
+          });
+          drawRaceCanvas();
+        });
+      });
+
       document.querySelectorAll('.speed-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           race.speedMult = Number(btn.dataset.speed);
@@ -8668,13 +9465,7 @@
       });
 
       document.getElementById('focusAthleteSelect').addEventListener('change', (e) => {
-        state.focusAthleteId = e.target.value;
-        saveState();
-        renderStageHeader();
-        renderLiveLeaderboard();
-        renderFocusSplits();
-        updateFocusHud();
-        drawRaceCanvas();
+        selectFocusAthlete(e.target.value);
       });
 
       document.getElementById('relayLineupBox').addEventListener('change', (e) => {
@@ -9230,8 +10021,8 @@
         btn.textContent = collapsed ? 'Змінити' : 'Згорнути';
         sum.classList.toggle('hidden', !collapsed);
         if (collapsed) {
-          const waxVal = document.getElementById('waxSelect')?.value || race.waxChoice;
-          const waxLbl = WAX_META[waxVal]?.name || '—';
+          const rW = getStaffRating('wax');
+          const waxLbl = rW > 0 ? `Авто (${rW})` : 'Без сервісу';
           const grindVal = document.getElementById('grindSelect')?.value || race.grindChoice || 'standard';
           const grindLbl = GRIND_META[grindVal] || 'Звичайна';
           const paceLbl = { conservative: 'Економ', balanced: 'Оптимум', aggressive: 'Спурт' }[race.livePace || document.getElementById('initialPaceSelect')?.value] || '—';
@@ -9404,10 +10195,7 @@
         state.selectedSeason = 'current';
         renderStandings();
       });
-      document.getElementById('waxSelect')?.addEventListener('change', (e) => {
-        race.waxChoice = e.target.value;
-        updateWaxFeedbackUI();
-      });
+
       document.getElementById('grindSelect')?.addEventListener('change', (e) => {
         race.grindChoice = e.target.value;
       });
@@ -9870,7 +10658,9 @@
         const applyTgSafeArea = () => {
           const hdr = document.getElementById('appHeader');
           const safeTop = (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0);
+          const safeBottom = Math.max(tg.safeAreaInset?.bottom || 0, tg.contentSafeAreaInset?.bottom || 0);
           document.documentElement.style.setProperty('--tg-safe-area-top', `${safeTop}px`);
+          document.documentElement.style.setProperty('--tg-safe-area-bottom', `${safeBottom}px`);
           if (hdr) {
             if (safeTop > 0) {
               hdr.style.paddingTop = `${safeTop + 6}px`;
@@ -9890,6 +10680,7 @@
       }
       const hasSave = loadState();
       ensureAllAthletesStats();
+      ensureStaffProfiles();
       bindEvents();
       renderHeaderBudget();
       resizeCanvas(document.getElementById('raceCanvas'));
