@@ -2671,17 +2671,22 @@
 
     function enforceUserQuotaRest() {
       const quota = getNationQuota(state.userNation);
-      const userMembers = state.athletes.filter(a => a.nation === state.userNation);
+      const isIbu = state.careerLeague === 'ibu';
+      const maxQ = isIbu ? quota.ibuStart : quota.wc;
+      const userMembers = isIbu
+        ? (state.reserveAthletes || [])
+        : state.athletes.filter(a => a.nation === state.userNation);
       const active = userMembers.filter(a => !a.rested);
-      if (active.length > quota.wc) {
+      if (active.length > maxQ) {
         active.sort((a, b) => getOvr(b) - getOvr(a));
-        active.slice(quota.wc).forEach(a => { a.rested = true; });
+        active.slice(maxQ).forEach(a => { a.rested = true; });
       }
     }
 
     function renderQuotasSection() {
       const box = document.getElementById('quotasSection');
       if (!box) return;
+      enforceUserQuotaRest();
       const ranks = ensurePrevNationsRanks(state.gender);
       const uq = getNationQuota(state.userNation);
       const isIbuCareer = state.careerLeague === 'ibu';
@@ -3082,10 +3087,11 @@
     }
 
     function initIndividualParticipants(cfg) {
-      if (state.careerLeague !== 'ibu') enforceUserQuotaRest();
+      enforceUserQuotaRest();
       let pool = [];
       if (state.careerLeague === 'ibu') {
-        const userIbu = (state.reserveAthletes || []).filter(a => !a.rested);
+        const ibuCap = getNationQuota(state.userNation).ibuStart;
+        const userIbu = (state.reserveAthletes || []).filter(a => !a.rested).slice(0, ibuCap);
         const aiIbu = (state.ibuCupAthletes || []).filter(a => a.nation !== state.userNation);
         pool = [...userIbu, ...aiIbu];
       } else {
@@ -4611,15 +4617,16 @@
       const grossBudget = Math.round(earnedBudget * leaguePrizeMult * (1 + getStaffEffects().mediaBonusPct / 100));
       // Поточні витрати на штаб та логістику за гонку
       let staffSalary = 0;
+      const salLeagueMult = state.careerLeague === 'ibu' ? 0.45 : 1.0;
       if (state.staffProfiles) {
         Object.values(state.staffProfiles).forEach(p => {
           if (p && !p.vacant) {
             const r = Number(p.rating) || 60;
-            staffSalary += Math.round(700 + Math.pow(Math.max(0, r - 52), 1.38) * 24);
+            staffSalary += Math.round((300 + Math.pow(Math.max(0, r - 52), 1.25) * 10) * salLeagueMult);
           }
         });
       }
-      const baseLogistics = state.careerLeague === 'ibu' ? 1500 : 4000;
+      const baseLogistics = state.careerLeague === 'ibu' ? 800 : 2000;
       const raceUpkeep = staffSalary + baseLogistics;
       earnedBudget = grossBudget - raceUpkeep;
       state.budget = Math.max(0, state.budget + earnedBudget);
@@ -8519,7 +8526,7 @@
           </div>
           <div class="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-rose-950/35 border border-rose-500/25 mb-1 text-[10px]">
             <span class="text-rose-200/90 font-bold">Зарплата штабу / гонку</span>
-            <span class="font-black text-rose-300 tabular-nums">-€${formatMoney(Object.values(state.staffProfiles || {}).reduce((acc, p) => (p && !p.vacant) ? acc + Math.round(700 + Math.pow(Math.max(0, (Number(p.rating) || 60) - 52), 1.38) * 24) : acc, 0))}</span>
+            <span class="font-black text-rose-300 tabular-nums">-€${formatMoney(Object.values(state.staffProfiles || {}).reduce((acc, p) => (p && !p.vacant) ? acc + Math.round((300 + Math.pow(Math.max(0, (Number(p.rating) || 60) - 52), 1.25) * 10) * (state.careerLeague === 'ibu' ? 0.45 : 1.0)) : acc, 0))}</span>
           </div>
           ${pills.map(p =>
             `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${p.active ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-900/80 text-slate-400 border-slate-800'}">${p.label}</span>`
